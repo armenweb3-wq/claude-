@@ -515,7 +515,13 @@
     document.querySelectorAll(".cd").forEach((el) => {
       const t = new Date(el.dataset.kick).getTime();
       let s = Math.floor((t - now) / 1000);
-      if (s <= 0) { el.textContent = "kicking off"; return; }
+      if (s <= 0) {
+        // Past kick-off: replace the whole "Kicks off in …" line (it used to read "Kicks off in kicking off").
+        const line = el.closest(".cd-line");
+        if (line) line.textContent = "Kicking off now";
+        else el.textContent = "kicking off";
+        return;
+      }
       const d = Math.floor(s / 86400); s -= d * 86400;
       const h = Math.floor(s / 3600); s -= h * 3600;
       const m = Math.floor(s / 60); s -= m * 60;

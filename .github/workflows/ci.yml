@@ -20,5 +20,6 @@ jobs:
           node --check scripts/ai-autopilot.mjs
           node --check scripts/fetch-odds.mjs
           node --check scripts/fetch-scores.mjs
+          node --check lib/teams.js
       - name: Unit tests (money logic)
         run: node --test

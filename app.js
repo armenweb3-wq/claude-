@@ -69,17 +69,9 @@
   //  AUTO-SETTLEMENT ENGINE
   // =====================================================================
   const MANUAL_TYPES = ["corners", "cards", "shots", "shot_on_target", "player", "other"];
-  function matchFor(bet, matches) {
-    const parts = norm(bet.match).split(/\s+vs\.?\s+|\s+-\s+/).map((s) => s.trim()).filter(Boolean);
-    if (parts.length < 2) return null;
-    return matches.find((m) => parts.every((p) => norm(m.home).includes(p) || norm(m.away).includes(p) || p.includes(norm(m.home)) || p.includes(norm(m.away))));
-  }
-  function teamSide(m, team) {
-    const t = norm(team); if (!t) return null;
-    if (norm(m.home).includes(t) || t.includes(norm(m.home))) return "home";
-    if (norm(m.away).includes(t) || t.includes(norm(m.away))) return "away";
-    return null;
-  }
+  // Team-name matching lives in lib/teams.js (shared with the bots).
+  const matchFor = (bet, matches) => globalThis.Teams.findMatch(bet.match, matches, bet.kickoff);
+  const teamSide = (m, team) => globalThis.Teams.side(m, team);
   function legState(sel, m) {
     if (!sel || typeof sel === "string") return "manual";
     if (sel.manual || MANUAL_TYPES.includes(sel.type)) return "manual";
@@ -364,8 +356,8 @@
   }
 
   function renderLiveList(matches, watch) {
-    const watchTeams = watch ? norm(watch.match).split(/\s+vs\.?\s+|\s+-\s+/).map((s) => s.trim()).filter(Boolean) : [];
-    const isMine = (m) => watchTeams.length >= 2 && watchTeams.every((t) => norm(m.home).includes(t) || norm(m.away).includes(t) || t.includes(norm(m.home)) || t.includes(norm(m.away)));
+    const mine = watch ? globalThis.Teams.findMatch(watch.match, matches, watch.kickoff) : null;
+    const isMine = (m) => m === mine;
     const meta = (s) => s === "IN_PLAY" || s === "PAUSED" ? { c: "live", l: "Live" } : s === "FINISHED" ? { c: "ft", l: "FT" } : { c: "soon", l: "Soon" };
     $("liveSection").style.display = "";
     const order = { IN_PLAY: 0, PAUSED: 0, TIMED: 1, SCHEDULED: 1, FINISHED: 2 };
@@ -702,6 +694,7 @@
       leg: bets.length + 1,
       date: new Date().toISOString().slice(0, 10),
       match: m.home + " vs " + m.away,
+      kickoff: m.commence,
       selections: draftLegs.slice(),
       stake: stake, odds: odds, result: "pending", returnAmount: 0,
     });

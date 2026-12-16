@@ -16,12 +16,7 @@ const read = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } cat
 
 const matches = (read("live.json", { matches: [] }).matches) || [];
 
-const matchFor = (name) => {
-  const parts = norm(name).split(/\s+vs\.?\s+|\s+-\s+/).map((s) => s.trim()).filter(Boolean);
-  if (parts.length < 2) return null;
-  return matches.find((m) => parts.every((p) =>
-    norm(m.home).includes(p) || norm(m.away).includes(p) || p.includes(norm(m.home)) || p.includes(norm(m.away))));
-};
+const matchFor = (name, kickoff) => globalThis.Teams.findMatch(name, matches, kickoff);
 
 // Self-healing: re-check already-settled bets against the current final score.
 // If the feed corrected a score (so a logged "won" is really "lost", or vice-versa),
@@ -30,7 +25,7 @@ function reVerify(bets) {
   let ch = false;
   for (const b of bets) {
     if (b.result !== "won" && b.result !== "lost") continue;
-    const m = matchFor(b.match);
+    const m = matchFor(b.match, b.kickoff);
     if (!m || m.status !== "FINISHED" || m.homeScore == null) continue;
     const should = betResult(b.selections, m);
     if (should && should !== b.result) {
@@ -101,7 +96,7 @@ function processTrack(trackFile, queueFile, fallbackOdds) {
   // 1) settle pending — a combo wins only if EVERY selection wins (tested in engine)
   const pending = bets.find((b) => b.result === "pending");
   if (pending) {
-    const res = betResult(pending.selections, matchFor(pending.match));
+    const res = betResult(pending.selections, matchFor(pending.match, pending.kickoff));
     if (res !== null) {
       const won = res === "won";
       pending.result = res;
@@ -170,7 +165,7 @@ function processFlat(trackFile, queueFile, fallbackOdds) {
 
   const pending = bets.find((b) => b.result === "pending");
   if (pending) {
-    const res = betResult(pending.selections, matchFor(pending.match));
+    const res = betResult(pending.selections, matchFor(pending.match, pending.kickoff));
     if (res !== null) {
       pending.result = res;
       pending.returnAmount = res === "won" ? Math.round(pending.stake * pending.odds * 100) / 100 : 0;

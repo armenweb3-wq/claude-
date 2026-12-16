@@ -1,6 +1,6 @@
 /*
- * Fetches World Cup match scores from football-data.org (free tier) and writes
- * them to live.json. Runs in GitHub Actions on a schedule — NOT in the browser.
+ * Fetches scores for five football competitions from football-data.org (free tier)
+ * and writes them to live.json. Runs in GitHub Actions on a schedule — NOT in the browser.
  *
  * Requires env var FOOTBALL_DATA_TOKEN (a free API key from football-data.org),
  * stored as a GitHub repo secret.
@@ -13,13 +13,14 @@ if (!TOKEN) {
   process.exit(1);
 }
 
-// Window: yesterday .. tomorrow (catches finished + upcoming, UTC).
+// Window: the last week plus the next two days (the API allows 10 days in one request).
 const day = (offset) => {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + offset);
   return d.toISOString().slice(0, 10);
 };
-const url = `https://api.football-data.org/v4/competitions/WC/matches?dateFrom=${day(-4)}&dateTo=${day(2)}`;
+// Premier League, Champions League, La Liga, Bundesliga, Serie A: same five as the odds.
+const url = `https://api.football-data.org/v4/matches?competitions=PL,CL,PD,BL1,SA&dateFrom=${day(-7)}&dateTo=${day(3)}`;
 
 async function main() {
   const res = await fetch(url, { headers: { "X-Auth-Token": TOKEN } });
@@ -32,9 +33,12 @@ async function main() {
   const matches = (data.matches || []).map((m) => ({
     home: m.homeTeam?.shortName || m.homeTeam?.name || "TBD",
     away: m.awayTeam?.shortName || m.awayTeam?.name || "TBD",
+    homeFull: m.homeTeam?.name || "",
+    awayFull: m.awayTeam?.name || "",
+    competition: m.competition?.name || "",
     status: m.status, // SCHEDULED | TIMED | IN_PLAY | PAUSED | FINISHED
-    homeScore: m.score?.fullTime?.home ?? null,
-    awayScore: m.score?.fullTime?.away ?? null,
+    homeScore: m.score?.regularTime?.home ?? m.score?.fullTime?.home ?? null, // 90 minutes, as bookmakers settle
+    awayScore: m.score?.regularTime?.away ?? m.score?.fullTime?.away ?? null,
     utcDate: m.utcDate,
   }));
 

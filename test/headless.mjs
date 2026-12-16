@@ -63,6 +63,7 @@ globalThis.prompt = prompt;
 const data = fs.readFileSync("data.js", "utf8");
 const app = fs.readFileSync("app.js", "utf8");
 try {
+  eval(fs.readFileSync("lib/teams.js", "utf8")); // sets globalThis.Teams
   eval(data);                 // sets window.BETTING_DATA
   globalThis.window.BETTING_DATA = window.BETTING_DATA;
   eval(app);                  // runs the IIFE -> render([]) etc.

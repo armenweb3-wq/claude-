@@ -313,23 +313,44 @@
     $("attemptSwitch").querySelectorAll(".attbtn").forEach((b) => { b.onclick = () => { viewIdx = +b.dataset.i; render(lastMatches); }; });
   }
 
-  // Picks board reads the curated queue (picks.json) — the same source the AI follows.
+  // Today and tomorrow's bets priced near 1.20 or 1.40. Prices only: no form, injuries or line-ups.
+  const BANDS = { 1.2: [1.15, 1.29], 1.4: [1.33, 1.49] };
+  let band = 1.2;
+  function betsInBand(events, lo, hi) {
+    const out = [];
+    events.forEach((e) => {
+      const add = (price, label, extra) => { const p = +oddPrice(price); if (p >= lo && p <= hi) out.push({ e, price: p, sel: { label, ...extra } }); };
+      Object.entries(e.best || {}).forEach(([team, v]) => team === "Draw" ? add(v, "Draw", { type: "draw" }) : add(v, team + " to win", { type: "team_win", team }));
+      Object.entries(e.totals || {}).forEach(([line, t]) => {
+        if (t.over) add(t.over, `Over ${line} goals`, { type: "over_goals", line: +line });
+        if (t.under) add(t.under, `Under ${line} goals`, { type: "under_goals", line: +line });
+      });
+    });
+    return out.sort((x, y) => new Date(x.e.commence) - new Date(y.e.commence) || x.price - y.price);
+  }
   function renderPicks() {
-    const list = curated && curated.picks ? curated.picks : null;
-    if (!list || !list.length) { $("pick").innerHTML = `<div class="r">No picks queued.</div>`; return; }
-    const cands = list.map((c, i) => {
-      const risk = (c.risk || "medium").toLowerCase();
-      const market = c.market || (c.selection ? c.selection.label + (c.odds ? "  (~" + c.odds + ")" : "") : "");
-      return `<details class="cand" ${i === 0 ? "open" : ""}>
-        <summary><span class="cand-title">${i === 0 ? "⭐ " : ""}${c.match}</span><span class="risk ${risk}">${risk} risk</span></summary>
-        <div class="cand-body">
-          <div class="m">SINGLE MARKET → ${market}</div>
-          ${c.summary ? `<div class="r">${c.summary}</div>` : ""}
-          ${c.why ? `<div class="why"><b>Why this bet:</b> ${c.why}</div>` : ""}
-          ${c.whyRisk ? `<div class="whyrisk"><b>Risk — ${risk}:</b> ${c.whyRisk}</div>` : ""}
-        </div></details>`;
-    }).join("");
-    $("pick").innerHTML = `<div class="pick-head"><span class="tag">Today's curated picks</span></div>` + cands;
+    const now = Date.now(), end = new Date(); end.setDate(end.getDate() + 1); end.setHours(23, 59, 59, 999);
+    const upcoming = ((odds && odds.sports && odds.sports.football) || []).filter((e) => new Date(e.commence).getTime() > now);
+    const soon = upcoming.filter((e) => new Date(e.commence) <= end);
+    const [lo, hi] = BANDS[band];
+    let list = betsInBand(soon, lo, hi), note = "";
+    if (!list.length) {
+      list = betsInBand(upcoming, lo, hi).slice(0, 15);
+      if (list.length) note = `<div class="hint">Nothing near ${band.toFixed(2)} today or tomorrow. These are the next ones coming.</div>`;
+    }
+    const rows = list.map((c, i) => `<button class="gamebtn" data-idea="${i}">
+        <span><span class="g-teams">${c.sel.label}</span>
+        <span class="g-meta">${c.e.home} v ${c.e.away}<br>${fmtKick(c.e.commence)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}</span></span>
+        <span class="price"><b>${c.price.toFixed(2)}</b><small>about ${Math.round(100 / c.price)}%</small></span>
+      </button>`).join("");
+    $("pick").innerHTML = `<div class="sporttabs">${Object.keys(BANDS).map((k) => `<button class="sporttab ${+k === band ? "active" : ""}" data-band="${k}">Near ${(+k).toFixed(2)}</button>`).join("")}</div>
+      <p class="fine">Listed by kick-off time, from bookmaker prices only. It does not look at injuries or line-ups. The % is what the price implies, and none of these is certain.</p>
+      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap a bet, or <button class="link-btn inline" data-other>choose another game</button>.</div>` : ""}
+      ${note}${rows || `<div class="hint">No games with prices yet. They update once a day.</div>`}`;
+    const other = $("pick").querySelectorAll("[data-other]");
+    other.forEach((x) => { x.onclick = () => showView("bet"); });
+    $("pick").querySelectorAll("[data-band]").forEach((x) => { x.onclick = () => { band = +x.dataset.band; renderPicks(); }; });
+    $("pick").querySelectorAll("[data-idea]").forEach((x) => { x.onclick = () => { const c = list[+x.dataset.idea]; openBuilder(c.e); draftLegs = [c.sel]; renderDraft(); }; });
   }
   function firstCandidate() {
     const list = curated && curated.picks;
@@ -495,6 +516,7 @@
       btn.addEventListener("click", () => {
         const v = btn.dataset.view;
         planFor = null;
+        renderPicks();
         showView(v);
         close();
       });
@@ -560,7 +582,7 @@
     }
     return { bank, won, lost, pending };
   }
-  document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; showView(b.dataset.view); }; });
+  document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; renderPicks(); showView(b.dataset.view); }; });
   function renderPlans() {
     const plans = loadPlans();
     const standalone = typeof matchMedia === "function" && (matchMedia("(display-mode: standalone)").matches || navigator.standalone);
@@ -591,7 +613,7 @@
     }).join("");
     $("plans").querySelectorAll("[data-target]").forEach((b) => { b.onclick = () => { const p = loadPlans(); p[b.dataset.plan].target = +b.dataset.target; savePlans(p); renderPlans(); }; });
     $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); }; });
-    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; showView("bet"); }; });
+    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; band = loadPlans()[planFor].target; renderPicks(); showView("picks"); }; });
   }
   function showView(v) {
     document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));

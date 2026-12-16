@@ -10,14 +10,14 @@
   <title>Matchday</title>
   <meta name="description" content="Matchday: daily football picks, live results, and performance tracking." />
   <!-- installable app (Add to Home Screen) -->
-  <link rel="manifest" href="manifest.json?v=39" />
+  <link rel="manifest" href="manifest.json?v=41" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Matchday" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <!-- top app bar -->
@@ -48,7 +48,8 @@
     </div>
 
     <div class="drawer-label">Sections</div>
-    <button class="navitem active" data-view="home"><span class="ic">▦</span> Dashboard</button>
+    <button class="navitem" data-view="home"><span class="ic">▦</span> Dashboard</button>
+    <button class="navitem active" data-view="plans"><span class="ic">$</span> $10 · $50 · $100</button>
     <button class="navitem" data-view="picks"><span class="ic">★</span> Picks</button>
     <button class="navitem" data-view="bet"><span class="ic">＋</span> Add a bet</button>
     <button class="navitem" data-view="live"><span class="ic">●</span> Live scores</button>
@@ -60,7 +61,7 @@
 
   <div class="wrap">
     <!-- DASHBOARD -->
-    <section class="view active" id="view-home">
+    <section class="view" id="view-home">
       <div class="card hero">
         <div class="leg" id="legLabel">—</div>
         <div class="bankroll" id="bankroll">—</div>
@@ -81,6 +82,14 @@
       <div class="section">
         <h2>Balance vs. target</h2>
         <div class="chart-box"><canvas id="bankrollChart" height="200"></canvas></div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="view active" id="view-plans">
+      <div class="section">
+        <h2>My plans <span class="live-updated">· saved on this phone only</span></h2>
+        <div id="plans"></div>
       </div>
     </section>
 
@@ -160,12 +169,19 @@
     <footer>Matchday · updated automatically</footer>
   </div>
 
+  <nav class="tabbar" aria-label="Sections">
+    <button class="tab active" data-view="plans"><span>💵</span>Plans</button>
+    <button class="tab" data-view="bet"><span>➕</span>Add bet</button>
+    <button class="tab" data-view="live"><span>⚽</span>Scores</button>
+    <button class="tab" data-view="home"><span>📊</span>Runs</button>
+  </nav>
+
   <!-- bet builder modal -->
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=39"></script>
-  <script src="data.js?v=39"></script>
-  <script src="app.js?v=39"></script>
+  <script src="lib/teams.js?v=41"></script>
+  <script src="data.js?v=41"></script>
+  <script src="app.js?v=41"></script>
 </body>
 </html>

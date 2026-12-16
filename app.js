@@ -281,6 +281,7 @@
 
     if (lastMatches.length) renderLiveList(lastMatches, activeEff ? activeEff.bet : firstCandidate());
     renderBuilder(lastMatches);
+    renderPlans();
     renderInsights(lastMatches);
     renderArbScan();
     updateCountdowns();
@@ -493,10 +494,9 @@
     document.querySelectorAll(".navitem").forEach((btn) => {
       btn.addEventListener("click", () => {
         const v = btn.dataset.view;
-        document.querySelectorAll(".navitem").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
+        planFor = null;
+        showView(v);
         close();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
   }
@@ -536,6 +536,67 @@
       else if (b.result === "lost") { bank = 0; break; }
     }
     return bank;
+  }
+
+  // ---- the three $ plans: each compounds its own money, saved on this phone ----
+  const PLAN_KEY = "md_plans_v1";
+  const STAKES = [10, 50, 100], TARGETS = [1.2, 1.4];
+  let planFor = null; // stake of the plan the next bet goes into (null = the normal run)
+  const usd = (n) => "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function loadPlans() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(PLAN_KEY)) || {}; } catch {}
+    STAKES.forEach((s) => { if (!saved[s]) saved[s] = { target: 1.2, bets: [] }; });
+    return saved;
+  }
+  const savePlans = (p) => localStorage.setItem(PLAN_KEY, JSON.stringify(p));
+  function planState(stake, plan) {
+    let bank = stake, won = 0, lost = false, pending = null;
+    for (const b of plan.bets) {
+      const e = effectiveResult(b, lastMatches);
+      if (e.result === "won") { bank = Math.round(e.ret * 100) / 100; won++; }
+      else if (e.result === "lost") { bank = 0; lost = true; }
+      else pending = b;
+    }
+    return { bank, won, lost, pending };
+  }
+  document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; showView(b.dataset.view); }; });
+  function renderPlans() {
+    const plans = loadPlans();
+    const standalone = typeof matchMedia === "function" && (matchMedia("(display-mode: standalone)").matches || navigator.standalone);
+    const hint = standalone ? "" : `<div class="hint"><b>Use it like an app.</b> iPhone: Share, then “Add to Home Screen”. Android: menu ⋮, then “Add to Home screen”. Do this first, then place your bets.</div>`;
+    $("plans").innerHTML = hint + STAKES.map((s) => {
+      const plan = plans[s], st = planState(s, plan), t = plan.target;
+      const chance = (n) => Math.round(Math.pow(1 / t, n) * 100);
+      const dots = Array.from({ length: 10 }, (_, i) => `<i class="${i < st.won ? "on" : st.pending && i === st.won ? "wait" : st.lost && i === st.won ? "off" : ""}"></i>`).join("");
+      const state = st.lost
+        ? `<div class="verdict lost">Lost. Tap “Start again” to retry.</div>`
+        : st.pending
+          ? `<div class="verdict wait">⏳ ${st.pending.match}<br><span>${st.pending.selections.map((l) => l.label).join(" + ")} · ${st.pending.odds.toFixed(2)}</span></div>`
+          : `<button class="place-btn" data-planbet="${s}">Add a bet · ${usd(st.bank)}</button>`;
+      return `<article class="plan ${st.lost ? "is-lost" : ""}">
+        <header class="plan-head">
+          <div><div class="plan-name">$${s} plan</div><div class="plan-bank">${usd(st.bank)}</div></div>
+          <div class="seg">${TARGETS.map((x) => `<button class="${x === t ? "active" : ""}" data-plan="${s}" data-target="${x}">${x.toFixed(2)}</button>`).join("")}</div>
+        </header>
+        <div class="plan-dots">${dots}</div>
+        <div class="plan-stats">
+          <div><b>${st.won}</b><span>wins in a row</span></div>
+          <div><b>${usd(s * Math.pow(t, 10)).replace(/\.\d+$/, "")}</b><span>after 10 wins</span></div>
+          <div><b>${chance(10)}%</b><span>chance of 10</span></div>
+        </div>
+        ${state}
+        ${plan.bets.length ? `<button class="link-btn" data-planreset="${s}">Start again</button>` : ""}
+      </article>`;
+    }).join("");
+    $("plans").querySelectorAll("[data-target]").forEach((b) => { b.onclick = () => { const p = loadPlans(); p[b.dataset.plan].target = +b.dataset.target; savePlans(p); renderPlans(); }; });
+    $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); }; });
+    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; showView("bet"); }; });
+  }
+  function showView(v) {
+    document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+    document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
+    window.scrollTo({ top: 0 });
   }
 
   const SPORTS = [["football", "Football"], ["tennis", "Tennis"], ["basketball", "Basketball"], ["nfl", "NFL"], ["mma", "MMA"]];
@@ -652,9 +713,17 @@
     $("modalCard").innerHTML = html;
     $("modal").style.display = "flex";
 
-    const act = activeLocalAttempt();
+    const act = planFor ? null : activeLocalAttempt();
+    if (planFor) {
+      const plan = loadPlans()[planFor], bank = planState(planFor, plan).bank;
+      $("stakeIn").value = bank.toFixed(2);
+      $("stakeIn").readOnly = true;
+      const label = $("stakeIn").parentElement; if (label && label.firstChild) label.firstChild.textContent = "Stake ($)";
+      $("placeNote").textContent = `Placing into the $${planFor} plan: ${usd(bank)}. You chose odds of about ${plan.target.toFixed(2)}.`;
+    } else {
     $("stakeIn").value = act ? attemptBankroll(act.att).toFixed(2) : "";
     $("placeNote").textContent = act ? `Placing into ${act.att.label} (bankroll ${fmt(attemptBankroll(act.att))}).` : "Tip: tap “New run” first, then add bets.";
+    }
 
     $("modalCard").querySelectorAll(".mchip").forEach((b) => {
       b.onclick = () => {
@@ -687,6 +756,17 @@
     const stake = parseFloat(($("stakeIn").value || "").replace(",", "."));
     if (!(odds > 1)) { alert("Enter the odds, e.g. 1.40"); return; }
     if (!(stake > 0)) { alert("Enter a stake."); return; }
+    if (planFor) {
+      const plans = loadPlans(), plan = plans[planFor], st = planState(planFor, plan);
+      if (st.lost || st.pending) { alert("This plan can't take a bet right now."); return; }
+      plan.bets.push({ leg: plan.bets.length + 1, date: new Date().toISOString().slice(0, 10), match: m.home + " vs " + m.away, kickoff: m.commence, selections: draftLegs.slice(), stake: st.bank, odds: odds, result: "pending", returnAmount: 0 });
+      savePlans(plans);
+      closeModal();
+      planFor = null;
+      renderPlans();
+      showView("plans");
+      return;
+    }
     const act = activeLocalAttempt();
     if (!act) { alert("Tap “New run” (top-left) first, then add the bet."); return; }
     const bets = act.att.bets || (act.att.bets = []);

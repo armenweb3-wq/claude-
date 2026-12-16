@@ -4,7 +4,7 @@
   "targetLegs": 17,
   "targetMultiplierPerLeg": 1.4,
   "status": "active",
-  "updatedAt": "2026-07-16T00:00:46.565Z",
+  "updatedAt": "2026-12-16T18:40:07.439Z",
   "bets": [
     {
       "leg": 1,
@@ -123,6 +123,26 @@
       "oddsReal": true,
       "result": "won",
       "returnAmount": 3737.5,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 7,
+      "date": "2026-12-18",
+      "match": "Frosinone vs Lazio",
+      "kickoff": "2026-12-18T17:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 3737.5,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "pending",
+      "returnAmount": 0,
       "auto": true,
       "curated": false
     }

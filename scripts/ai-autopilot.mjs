@@ -41,23 +41,22 @@ function reVerify(bets) {
 // Real odds from odds.json (product of real single-market prices). Returns null if any
 // price is unavailable, so the curated estimate is used as a fallback.
 const oddsData = read("odds.json", { sports: {} });
-function evFor(name) {
+// The priced event for a results-feed match: same two clubs, same kick-off.
+function evFor(m) {
   const evs = (oddsData.sports && oddsData.sports.football) || [];
-  const parts = norm(name).split(/\s+vs\.?\s+|\s+-\s+/).map((s) => s.trim()).filter(Boolean);
-  if (parts.length < 2) return null;
-  return evs.find((e) => parts.every((p) =>
-    norm(e.home).includes(p) || norm(e.away).includes(p) || p.includes(norm(e.home)) || p.includes(norm(e.away))));
+  return evs.find((e) => Math.abs(new Date(e.commence) - new Date(m.utcDate)) <= 36 * 3600000
+    && globalThis.Teams.side(m, e.home) === "home" && globalThis.Teams.side(m, e.away) === "away");
 }
-function realOddsFor(name, selections) {
-  const e = evFor(name);
+function realOddsFor(m, selections) {
+  const e = evFor(m);
   if (!e) return null;
   let prod = 1;
   for (const s of selections) {
     let pr = null;
     if (s.type === "team_win") {
+      const want = globalThis.Teams.side(m, s.team);
       for (const [team, v] of Object.entries(e.best || {})) {
-        const t = norm(s.team);
-        if (norm(team).includes(t) || t.includes(norm(team))) { pr = (v && v.price) || v; break; }
+        if (want && globalThis.Teams.side(m, team) === want) { pr = (v && v.price) || v; break; }
       }
     } else if (s.type === "over_goals") {
       const L = e.totals && e.totals[String(s.line)];
@@ -131,7 +130,7 @@ function processTrack(trackFile, queueFile, fallbackOdds) {
     }
     if (pick && m) {
       const sels = pick.selections || (pick.selection ? [pick.selection] : [fallbackOdds.sel]);
-      const real = realOddsFor(pick.match, sels);
+      const real = realOddsFor(m, sels);
       bets.push({
         leg: bets.length + 1,
         date: new Date(m.utcDate).toISOString().slice(0, 10),
@@ -194,7 +193,7 @@ function processFlat(trackFile, queueFile, fallbackOdds) {
     }
     if (pick && m) {
       const sels = pick.selections || (pick.selection ? [pick.selection] : [fallbackOdds.sel]);
-      const real = realOddsFor(pick.match, sels);
+      const real = realOddsFor(m, sels);
       const stake = Math.max(1, Math.round(bank * (track.stakePct || 0.1) * 100) / 100);
       bets.push({ leg: bets.length + 1, date: new Date(m.utcDate).toISOString().slice(0, 10), match: pick.match, kickoff: m.utcDate, selections: sels, stake, odds: real || pick.odds || fallbackOdds.odds, oddsReal: !!real, result: "pending", returnAmount: 0, auto: true, curated: cands.length > 0 });
       changed = true;

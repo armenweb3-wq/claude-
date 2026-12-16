@@ -25,26 +25,6 @@
       "returnAmount": 1250,
       "auto": true,
       "curated": false
-    },
-    {
-      "leg": 2,
-      "date": "2026-07-18",
-      "match": "France vs TBD",
-      "kickoff": "2026-07-18T21:00:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 1250,
-      "odds": 2,
-      "oddsReal": false,
-      "result": "pending",
-      "returnAmount": 0,
-      "auto": true,
-      "curated": false
     }
   ],
   "history": [
@@ -1158,5 +1138,27 @@
       ]
     }
   ],
-  "run": 19
+  "run": 19,
+  "voided": [
+    {
+      "leg": 2,
+      "date": "2026-07-18",
+      "match": "France vs TBD",
+      "kickoff": "2026-07-18T21:00:00Z",
+      "selections": [
+        {
+          "label": "Over 2.5 total goals",
+          "type": "over_goals",
+          "line": 2.5
+        }
+      ],
+      "stake": 1250,
+      "odds": 2,
+      "oddsReal": false,
+      "result": "void",
+      "returnAmount": 0,
+      "auto": true,
+      "curated": false
+    }
+  ]
 }

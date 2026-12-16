@@ -1005,7 +1005,9 @@
       "returnAmount": 135.3,
       "auto": true,
       "curated": false
-    },
+    }
+  ],
+  "voided": [
     {
       "leg": 51,
       "date": "2026-07-18",
@@ -1021,7 +1023,7 @@
       "stake": 101.77,
       "odds": 1.4,
       "oddsReal": false,
-      "result": "pending",
+      "result": "void",
       "returnAmount": 0,
       "auto": true,
       "curated": false

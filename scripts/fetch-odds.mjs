@@ -6,19 +6,24 @@
  * QUOTA: free tier = 500 requests/month. Each sport key = 1 request per run.
  * Keep the schedule conservative (see odds.yml).
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+
+// The workflow wakes every 6 hours; we only spend quota once the saved prices are this old.
+const MIN_AGE_HOURS = 20;
 
 const KEY = process.env.ODDS_API_KEY;
 if (!KEY) { console.error("Missing ODDS_API_KEY"); process.exit(1); }
 
 // category -> list of The Odds API sport keys (out-of-season keys just return nothing)
-// FOOTBALL / WORLD CUP ONLY for now (1 request/run = tiny quota use).
-// Other sports + leagues are kept here, commented, to switch on later.
+// Five football competitions. Cost: h2h+totals in one region = 2 requests per key,
+// so 10 a day = about 310 a month of the free 500. Keep it to once a day.
 const SPORTS = {
   football: [
-    "soccer_fifa_world_cup",
-    // "soccer_epl", "soccer_uefa_champs_league", "soccer_spain_la_liga",
-    // "soccer_germany_bundesliga", "soccer_italy_serie_a",
+    "soccer_epl",
+    "soccer_uefa_champs_league",
+    "soccer_spain_la_liga",
+    "soccer_germany_bundesliga",
+    "soccer_italy_serie_a",
   ],
   tennis: [
     // "tennis_atp_wimbledon", "tennis_wta_wimbledon", "tennis_atp_us_open", "tennis_wta_us_open",
@@ -32,7 +37,7 @@ async function fetchSport(sportKey) {
   const url = `https://api.the-odds-api.com/v4/sports/${sportKey}/odds/?apiKey=${KEY}&regions=eu&markets=h2h,totals&oddsFormat=decimal`;
   const res = await fetch(url);
   const remaining = res.headers.get("x-requests-remaining");
-  if (!res.ok) { console.error(`${sportKey}: HTTP ${res.status}`); return { events: [], remaining }; }
+  if (!res.ok) { console.error(`${sportKey}: HTTP ${res.status}`); return { events: [], remaining, failed: true }; }
   const data = await res.json();
   const events = (data || []).map((ev) => {
     const best = {};      // h2h: outcome -> {price, book}
@@ -55,23 +60,37 @@ async function fetchSport(sportKey) {
     }
     return { id: ev.id, sportKey, home: ev.home_team, away: ev.away_team, commence: ev.commence_time, best, totals };
   });
-  return { events, remaining };
+  return { events, remaining, failed: false };
 }
 
 async function main() {
+  let old = null;
+  try { old = JSON.parse(readFileSync("odds.json", "utf8")); } catch {}
+  const oldFootball = old?.sports?.football || [];
+  const age = (Date.now() - new Date(old?.updatedAt || 0).getTime()) / 3600000;
+  if (oldFootball.length && age < MIN_AGE_HOURS) {
+    console.log(`odds are ${age.toFixed(1)}h old; not fetching yet.`);
+    return;
+  }
   const out = { updatedAt: new Date().toISOString(), remaining: null, sports: {} };
+  let asked = 0, failures = 0;
   for (const [cat, keys] of Object.entries(SPORTS)) {
     out.sports[cat] = [];
     for (const k of keys) {
-      try {
-        const { events, remaining } = await fetchSport(k);
-        if (remaining != null) out.remaining = remaining;
-        out.sports[cat].push(...events);
-      } catch (e) { console.error(k, e.message); }
+      asked++;
+      let res = { events: [], remaining: null, failed: true };
+      try { res = await fetchSport(k); } catch (e) { console.error(k, e.message); }
+      if (res.remaining != null) out.remaining = res.remaining;
+      if (res.failed) {
+        failures++;
+        res.events = (old?.sports?.[cat] || []).filter((e) => e.sportKey === k); // keep what we had
+      }
+      out.sports[cat].push(...res.events);
     }
     out.sports[cat].sort((a, b) => new Date(a.commence) - new Date(b.commence));
     console.log(`${cat}: ${out.sports[cat].length} events`);
   }
+  if (asked && failures === asked) { console.error("Every request failed; odds.json left as it was."); process.exit(1); }
   writeFileSync("odds.json", JSON.stringify(out, null, 2));
   console.log("odds.json written. Requests remaining:", out.remaining);
 }

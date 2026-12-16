@@ -487,7 +487,7 @@
           }).join("");
           return `<div class="card" style="margin-bottom:10px"><div class="bet-match">${a.e.home} v ${a.e.away}</div>${rows}<div class="verdict won">Stake €100 → guaranteed +€${(100 / a.sum - 100).toFixed(2)} (+${((1 / a.sum - 1) * 100).toFixed(2)}%)</div></div>`;
         }).join("")
-      : `<div class="card" style="font-size:.85rem;color:var(--muted)">No sure bets in the current World Cup odds right now. (Best prices come from one feed/region — real arbs need several bookmakers and rarely last more than minutes.)</div>`;
+      : `<div class="card" style="font-size:.85rem;color:var(--muted)">No sure bets in the current odds right now. (Best prices come from one feed/region — real arbs need several bookmakers and rarely last more than minutes.)</div>`;
   }
 
   // ---- menu drawer + view navigation ----
@@ -561,6 +561,34 @@
     const vals = Object.entries(best).map(([k, v]) => `${k.length > 12 ? k.slice(0, 12) + "…" : k} ${(+oddPrice(v)).toFixed(2)}`);
     return vals.slice(0, 3).join("  ·  ");
   }
+  const LEAGUES = { soccer_epl: "Premier League", soccer_uefa_champs_league: "Champions League", soccer_spain_la_liga: "La Liga", soccer_germany_bundesliga: "Bundesliga", soccer_italy_serie_a: "Serie A" };
+  // Real price for ONE pick from odds.json, or null. Two picks on the same game are not
+  // simply multiplied by bookmakers, so combined bets are left for you to type.
+  function priceFor(m, legs) {
+    if (legs.length !== 1) return null;
+    const l = legs[0];
+    let v = null;
+    if (l.type === "team_win") v = m.best && m.best[l.team];
+    else if (l.type === "draw") v = m.best && m.best.Draw;
+    else if (l.type === "over_goals" || l.type === "under_goals") {
+      const t = m.totals && m.totals[String(l.line)];
+      v = t && t[l.type === "over_goals" ? "over" : "under"];
+    }
+    return v && oddPrice(v) > 1 ? { price: +oddPrice(v), book: oddBook(v) } : null;
+  }
+  let draftMatch = null, autoOdds = "";
+  function fillOdds() {
+    const box = $("oddsIn"), note = $("oddsNote");
+    const p = draftMatch ? priceFor(draftMatch, draftLegs) : null;
+    const untouched = box.value === "" || box.value === autoOdds; // never overwrite what you typed
+    if (untouched) { autoOdds = p ? p.price.toFixed(2) : ""; box.value = autoOdds; }
+    if (p) {
+      const at = odds && odds.updatedAt ? new Date(odds.updatedAt).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+      note.textContent = `Best price ${p.price.toFixed(2)}${p.book ? " at " + p.book : ""}${at ? ", checked " + at : ""}. Check your bookmaker before you bet.`;
+    } else {
+      note.textContent = draftLegs.length ? "No real price for this bet. Type your bookmaker's odds." : "";
+    }
+  }
   function renderBuilder(matches) {
     // sport tab bar
     $("sportTabs").innerHTML = SPORTS.map(([k, label]) =>
@@ -568,7 +596,7 @@
     $("sportTabs").querySelectorAll(".sporttab").forEach((b) => { b.onclick = () => { sportView = b.dataset.s; renderBuilder(lastMatches); }; });
 
     // events for the selected sport: from odds.json; football falls back to the live (WC) feed
-    let events = (odds && odds.sports && odds.sports[sportView]) ? odds.sports[sportView].slice() : [];
+    let events = (odds && odds.sports && odds.sports[sportView]) ? odds.sports[sportView].filter((e) => new Date(e.commence).getTime() > Date.now()) : [];
     if (sportView === "football" && !events.length) {
       events = matches.filter((m) => m.status === "TIMED" || m.status === "SCHEDULED")
         .map((m) => ({ home: m.home, away: m.away, commence: m.utcDate, best: null }));
@@ -580,7 +608,7 @@
     $("builder").innerHTML = events.map((e, i) =>
       `<button class="gamebtn" data-i="${i}">
         <span><span class="g-teams">${e.home} <span class="sub">v</span> ${e.away}</span>
-        <span class="g-meta">${fmtKick(e.commence)}${e.best ? " · " + bestOddsStr(e.best) : ""}</span></span>
+        <span class="g-meta">${fmtKick(e.commence)}${LEAGUES[e.sportKey] ? " · " + LEAGUES[e.sportKey] : ""}${e.best ? " · " + bestOddsStr(e.best) : ""}</span></span>
         <span class="go">＋ bet</span>
       </button>`).join("");
     $("builder").querySelectorAll(".gamebtn").forEach((b) => { b.onclick = () => openBuilder(events[+b.dataset.i]); });
@@ -588,7 +616,7 @@
 
   let draftLegs = [];
   function openBuilder(m) {
-    draftLegs = [];
+    draftLegs = []; draftMatch = m; autoOdds = "";
     const chip = (label, attrs) => `<button class="mchip" ${attrs}>${label}</button>`;
     const html = `
       <div class="modal-head">
@@ -626,6 +654,7 @@
           <label>Stake (${cur})<input id="stakeIn" class="inp" inputmode="decimal" /></label>
         </div>
         <button id="placeBtn" class="place-btn">Place bet</button>
+        <div class="place-note" id="oddsNote"></div>
         <div class="place-note" id="placeNote"></div>
       </div>`;
     $("modalCard").innerHTML = html;
@@ -656,6 +685,7 @@
     el.innerHTML = draftLegs.length
       ? draftLegs.map((l, i) => `<span class="dchip">${l.label}<b data-i="${i}">✕</b></span>`).join("")
       : `<span class="sub">No legs yet — tap markets above.</span>`;
+    fillOdds();
     el.querySelectorAll("b[data-i]").forEach((x) => { x.onclick = () => { draftLegs.splice(+x.dataset.i, 1); renderDraft(); }; });
   }
   function closeModal() { $("modal").style.display = "none"; draftLegs = []; }

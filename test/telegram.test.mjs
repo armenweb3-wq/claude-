@@ -124,3 +124,30 @@ test("the track record counts each decided pick under its tag, and packages apar
   assert.equal(r.good.won + r.good.lost + r.ok.won + r.ok.lost + r.risky.won + r.risky.lost, 0);   // no analysis was given: untagged
   assert.match(r.since, /^2026-12-1[78]$/);
 });
+
+import { bankOf } from "../scripts/package-run.mjs";
+// the same three games, a day on: new prices that are still upcoming 12 hours later
+const later = () => ({ updatedAt: new Date(now.getTime() + 12 * 3600000).toISOString(), sports: { football: [ev("Iota FC", "Kappa FC", 1.22, 1.41, 25), ev("Lambda FC", "Mu FC", 1.25, 1.45, 27), ev("Nu FC", "Xi FC", 1.18, 1.4, 29)] } });
+test("the AI package run places a package, settles it, and compounds the bank", async () => {
+  const f = fake(), st0 = { ...emptyState(), hello: true, lastSignalDay: "2026-12-17" };
+  const a = await run({ odds, matches: [], state: st0, now, packageRun: true, send: f.send });
+  const run1 = a.state.packageRun;
+  assert.equal(run1.bets.length, 1); assert.ok(run1.bets[0].selections.length >= 2); assert.equal(run1.bets[0].stake, 100);
+  assert.match(f.sent[f.sent.length - 1], /AI package run · round 1 of 10/);
+  const b = await run({ odds: later(), matches: allWon, state: a.state, now: new Date(now.getTime() + 12 * 3600000), packageRun: true, send: f.send });
+  const r = b.state.packageRun;
+  assert.equal(r.bets[0].result, "won"); assert.equal(bankOf(r), Math.round(100 * r.bets[0].odds * 100) / 100);
+  assert.equal(r.bets.length, 2, "the next round is placed from the grown bank");
+  assert.equal(r.bets[1].stake, r.bets[0].returnAmount);
+});
+
+test("a lost package ends the run and a fresh one starts from the beginning", async () => {
+  const f = fake(), st0 = { ...emptyState(), hello: true, lastSignalDay: "2026-12-17" };
+  const a = await run({ odds, matches: [], state: st0, now, packageRun: true, send: f.send });
+  const lostAll = allWon.map((m) => ({ ...m, homeScore: 0, awayScore: 3 }));
+  const b = await run({ odds: later(), matches: lostAll, state: a.state, now: new Date(now.getTime() + 12 * 3600000), packageRun: true, send: f.send });
+  const r = b.state.packageRun;
+  assert.equal(r.history.length, 1); assert.equal(r.history[0].wins, 0); assert.equal(r.run, 2);
+  assert.equal(r.bets.length, 1); assert.equal(r.bets[0].stake, 100);
+  assert.ok(f.sent.some((m) => /LOST/.test(m) && /new run starts/.test(m)));
+});

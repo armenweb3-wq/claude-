@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { legResult } from "../lib/engine.mjs";
 import "../lib/picks.js";
 import "../lib/analysis.js";
+import { advancePackageRun } from "./package-run.mjs";
 
 const P = globalThis.Picks, T = globalThis.Teams;
 const STATE_FILE = new URL("../telegram-state.json", import.meta.url);
@@ -102,7 +103,7 @@ const count = (list) => ({ won: list.filter((s) => s.result === "won").length, l
 const nameOf = (s) => s.kind === "package" ? `Package of ${s.legs.length} games` : s.legs[0].label;
 
 // One pass. send(text, replyToMessageId) returns the Telegram message id. Never mutates its input.
-export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, send }) {
+export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, packageRun = false, send }) {
   const st = JSON.parse(JSON.stringify(state || emptyState()));
   const sent = [];
   const out = async (text, replyTo) => { const id = await send(text, replyTo); sent.push({ text, replyTo }); return id; };
@@ -163,6 +164,7 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
       }
       st.lastWeeklyDay = day;
     }
+    if (packageRun) await advancePackageRun(st, { odds, matches, analysis, now, tz, out });
   } catch (e) { return { state: st, sent, error: e }; }   // keep what did go out, so nothing is sent twice
   // forget decided signals older than two weeks so the file stays small
   for (const [k, s] of Object.entries(st.signals)) if (s.result && now - new Date(s.sent) > 14 * 86400000) delete st.signals[k];
@@ -187,7 +189,7 @@ async function main() {
     return j.result.message_id;
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
-  const result = await run({ odds, matches: live.matches || [], analysis: live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, send });
+  const result = await run({ odds, matches: live.matches || [], analysis: live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   if (result.error) { console.error(result.error.message); process.exitCode = 1; }   // what failed is tried again next run

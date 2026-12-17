@@ -283,6 +283,7 @@
     renderBuilder(lastMatches);
     renderPlans();
     renderResults();
+    renderPkgRun();
     renderInsights(lastMatches);
     renderArbScan();
     updateCountdowns();
@@ -689,6 +690,27 @@
     $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); renderResults(); }; });
     $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; dayOff = 0; renderPicks(); showView("picks"); }; });
   }
+  // The AI package run: 2-3 games together every round, compounding, from the state the job keeps.
+  function renderPkgRun() {
+    const el = $("pkgRun"); if (!el) return;
+    const r = pkgRun;
+    if (!r) { el.innerHTML = `<div class="card pkgrun"><div class="pk-title">AI package run</div><p class="fine">Starts with the next update. Each round the AI plays 2 to 3 games together, putting the whole bank on it, for up to 10 wins in a row. A single miss ends the run.</p></div>`; return; }
+    let bank = r.start; r.bets.forEach((b) => { if (b.result === "won") bank = b.returnAmount; else if (b.result === "lost") bank = 0; });
+    const wins = r.bets.filter((b) => b.result === "won").length, cur = r.bets.find((b) => b.result === "pending");
+    const past = (r.history || []).reduce((a, x) => a + 1, 0);
+    let curHtml = `<p class="fine">Waiting for the next round. A package is placed as soon as there are prices for 2 to 3 games kicking off soon.</p>`;
+    if (cur) {
+      const views = betView(cur, lastMatches), hit = views.filter((v) => v.cls === "hit").length;
+      curHtml = `<div class="pend"><div class="pend-head"><b>Round ${cur.leg}: ${views.length} games</b><span>odds ${cur.odds.toFixed(2)}</span></div>
+        <div class="pend-money">Stake ${usd(cur.stake)} · returns <b>${usd(cur.stake * cur.odds)}</b> if all win</div>
+        <div class="pend-sum">${hit} of ${views.length} won so far</div>${legRows(views)}</div>`;
+    }
+    const done = r.bets.filter((b) => b.result !== "pending").reverse().map((b) => `<div class="pk-row"><span>Round ${b.leg} · ${b.selections.length} games at ${b.odds.toFixed(2)}</span><b class="${b.result === "won" ? "w" : b.result === "lost" ? "l" : ""}">${b.result === "won" ? "Won " + usd(b.returnAmount) : b.result === "lost" ? "Lost " + usd(b.stake) : "Stake back"}</b></div>`).join("");
+    el.innerHTML = `<div class="card pkgrun"><div class="pk-title">AI package run <span>run ${r.run}</span></div>
+      <div class="pk-bank">${usd(bank)}</div><div class="pk-sub">${wins} of ${r.target} wins · started with ${usd(r.start)}${past ? " · " + past + " earlier run" + (past > 1 ? "s" : "") : ""}</div>
+      ${curHtml}${done ? `<details class="plan-hist"><summary>Rounds so far (${r.bets.filter((b) => b.result !== "pending").length})</summary>${done}</details>` : ""}
+      ${(r.history || []).length ? `<div class="pk-hist">Earlier runs: ${r.history.map((x) => x.wins + " win" + (x.wins === 1 ? "" : "s")).join(", ")}</div>` : ""}</div>`;
+  }
   // Results: every plan's finished and waiting bets, newest first, with a short total.
   function renderResults() {
     const el = $("planResults"); if (!el) return;
@@ -953,6 +975,7 @@
 
   // ---- boot + poll ----
   let analysis = null;   // table, form and goals, carried in live.json
+  let pkgRun = null;   // the AI package run, kept by the Telegram job
   let trackRecord = null;   // how each kind of pick did, kept by the Telegram job
   async function loadLive() {
     try {
@@ -961,7 +984,7 @@
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
       analysis = j.analysis || analysis;
-      try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) trackRecord = (await tr.json()).record || null; } catch {}
+      try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) { const st = await tr.json(); trackRecord = st.record || null; pkgRun = st.packageRun || null; } } catch {}
       return j.matches || [];
     } catch { return null; }
   }

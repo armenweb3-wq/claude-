@@ -371,3 +371,7 @@ button { touch-action: manipulation; }
 .track { background: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,23,42,.06); }
 .track h3 { margin: 0 0 8px; font-size: 1rem; }
 .tr-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); } .tr-row span { flex: 1; font-weight: 700; } .tr-row em { font-style: normal; color: #059669; font-weight: 800; min-width: 42px; text-align: right; }
+
+.pkgrun { margin-bottom: 18px; } .pk-title { font-weight: 800; font-size: 1.02rem; display: flex; justify-content: space-between; } .pk-title span { color: var(--muted); font-weight: 700; font-size: .85rem; }
+.pk-bank { font-size: 2.2rem; font-weight: 800; margin-top: 4px; } .pk-sub { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+.pk-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); font-size: .88rem; } .pk-hist { color: var(--muted); font-size: .8rem; margin-top: 10px; }

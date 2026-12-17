@@ -25,7 +25,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const LEAGUES = { soccer_epl: "Premier League", soccer_uefa_champs_league: "Champions League", soccer_spain_la_liga: "La Liga", soccer_germany_bundesliga: "Bundesliga", soccer_italy_serie_a: "Serie A" };
 const DISCLAIMER = "Good / OK / Risky is a rule of thumb from table, form and goals. No injuries or line-ups. None of these is certain. 18+.";
 
-export const emptyState = () => ({ hello: false, lastSignalDay: "", lastRecapDay: "", lastWeeklyDay: "", tally: { won: 0, lost: 0 }, signals: {} });
+export const emptyState = () => ({ hello: false, lastSignalDay: "", lastRecapDay: "", lastWeeklyDay: "", tally: { won: 0, lost: 0 }, record: { since: "", good: { won: 0, lost: 0 }, ok: { won: 0, lost: 0 }, risky: { won: 0, lost: 0 }, none: { won: 0, lost: 0 }, package: { won: 0, lost: 0 } }, signals: {} });
 
 const fmtTime = (iso, tz) => new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: tz }) + (tz === "UTC" ? " UTC" : "");
 const dayKey = (d) => d.toISOString().slice(0, 10);
@@ -45,7 +45,7 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null) {
     if (!picks.length) continue;
     lines.push(`<b>Near ${band.toFixed(2)}</b>`);
     picks.forEach((c, i) => {
-      items.push({ id: `${day}-s${band}-${i + 1}`, kind: "single", odds: c.price, legs: [c.sel] });
+      items.push({ id: `${day}-s${band}-${i + 1}`, kind: "single", odds: c.price, legs: [c.sel], level: (readOf(c) || {}).level || "none" });
       lines.push(`${i + 1}. <b>${esc(c.sel.label)}</b> · ${c.price.toFixed(2)} (about ${Math.round(100 / c.price)}%)`,
         `    ${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}`);
       const r = readOf(c);
@@ -122,6 +122,13 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
       await out(buildReply(sig, r, matches), sig.msgId);
       sig.result = r;
       if (r === "won") st.tally.won++; else if (r === "lost") st.tally.lost++;
+      if (r === "won" || r === "lost") {   // the track record: how each kind of pick really did
+        st.record = st.record || emptyState().record;
+        const bucket = sig.kind === "package" ? "package" : (sig.level || "none");
+        st.record[bucket] = st.record[bucket] || { won: 0, lost: 0 };
+        st.record[bucket][r]++;
+        st.record.since = st.record.since || now.toISOString().slice(0, 10);
+      }
     }
 
     // one morning message a day, once the morning is here and the prices are fresh

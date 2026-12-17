@@ -29,7 +29,19 @@ export function buildAnalysis({ standings, finished }, now = new Date()) {
       });
       const pts = (r) => r.points;
       const at = (pos) => (table[pos - 1] ? pts(table[pos - 1]) : null);
+      const split = (home) => {
+        const r = { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+        games.forEach((m) => {
+          if ((home ? m.homeTeam.id : m.awayTeam.id) !== row.team.id) return;
+          const gf = home ? m.score?.fullTime?.home : m.score?.fullTime?.away, ga = home ? m.score?.fullTime?.away : m.score?.fullTime?.home;
+          if (gf == null || ga == null) return;
+          r.p++; r.gf += gf; r.ga += ga; if (gf > ga) r.w++; else if (gf === ga) r.d++; else r.l++;
+        });
+        return r;
+      };
+      const all = games.filter((m) => m.homeTeam.id === row.team.id || m.awayTeam.id === row.team.id);
       const rec = {
+        home: split(true), away: split(false), lastGame: all.length ? all[all.length - 1].utcDate : null,
         id, name: row.team.name, short: row.team.shortName, comp: code, domestic: code !== "CL",
         position: row.position, of: n, played, points: row.points, gd: row.goalDifference,
         toTop: at(1) != null ? at(1) - row.points : null,        // points behind the leaders
@@ -43,7 +55,15 @@ export function buildAnalysis({ standings, finished }, now = new Date()) {
       [row.team.name, row.team.shortName].forEach((nm) => { const k = T.key(nm); if (k) byKey[k] = id; });
     });
   }
-  return { updatedAt: now.toISOString(), teams, byKey };
+  // meetings this season, newest last: key "smallerId-largerId" -> [[date, homeId, awayId, homeGoals, awayGoals]]
+  const meetings = {};
+  for (const code of COMPETITIONS) for (const m of finished[code] || []) {
+    if (m.status !== "FINISHED" || m.score?.fullTime?.home == null) continue;
+    const a = m.homeTeam.id, b = m.awayTeam.id, k = Math.min(a, b) + "-" + Math.max(a, b);
+    (meetings[k] = meetings[k] || []).push([m.utcDate.slice(0, 10), a, b, m.score.fullTime.home, m.score.fullTime.away]);
+  }
+  for (const k of Object.keys(meetings)) meetings[k].sort((x, y) => x[0].localeCompare(y[0]));
+  return { updatedAt: now.toISOString(), teams, byKey, meetings };
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

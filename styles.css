@@ -366,3 +366,8 @@ button { touch-action: manipulation; }
 .res-sum { display: flex; gap: 10px; margin-bottom: 14px; } .res-sum div { flex: 1; background: #fff; border-radius: 16px; padding: 14px 8px; text-align: center; box-shadow: 0 2px 10px rgba(15,23,42,.06); }
 .res-sum b { display: block; font-size: 1.4rem; } .res-sum span { font-size: .78rem; color: var(--muted); } .res-sum .pos { color: #059669; } .res-sum .neg { color: #b91c1c; }
 .hr-top { display: flex; justify-content: space-between; gap: 10px; }
+
+.pc-facts { font-size: .84rem; line-height: 1.45; color: #334155; margin: 0 0 12px; } .pc-facts div { padding: 2px 0; }
+.track { background: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,23,42,.06); }
+.track h3 { margin: 0 0 8px; font-size: 1rem; }
+.tr-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); } .tr-row span { flex: 1; font-weight: 700; } .tr-row em { font-style: normal; color: #059669; font-weight: 800; min-width: 42px; text-align: right; }

@@ -361,8 +361,8 @@
       return `<div class="pick-card ${picked ? "picked" : ""}" data-idea="${i}" role="button" tabindex="0">
         <div class="pc-top"><div class="pc-name">${c.sel.label}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
         <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>
-        <div class="pc-foot">${r ? `<span class="tag ${r.level}">${LV[r.level]}</span><span class="why-btn" data-why="${i}">${whyOpen === key ? "Hide" : "Why?"}</span>` : "<span></span>"}<span class="pc-add">${picked ? "✓ Added" : "Tap to add"}</span></div>
-        ${r && whyOpen === key ? `<div class="pc-why">${r.notes.map((n) => `<div>${n}</div>`).join("")}</div>` : ""}
+        ${r ? `<div class="pc-facts">${(whyOpen === key ? r.notes : r.notes.slice(0, 3)).map((n) => `<div>${n}</div>`).join("")}</div>` : ""}
+        <div class="pc-foot">${r ? `<span class="tag ${r.level}">${LV[r.level]}</span>${r.notes.length > 3 ? `<span class="why-btn" data-why="${i}">${whyOpen === key ? "Fewer facts" : "All " + r.notes.length + " facts"}</span>` : ""}` : "<span></span>"}<span class="pc-add">${picked ? "✓ Added" : "Tap to add"}</span></div>
       </div>`;
     };
     const total = slip.length ? P.combined(slip) : 0;
@@ -697,13 +697,16 @@
     const won = rows.filter((r) => r.e.result === "won"), lost = rows.filter((r) => r.e.result === "lost");
     const net = won.reduce((a, r) => a + (r.e.ret - r.b.stake), 0) - lost.reduce((a, r) => a + r.b.stake, 0);
     rows.sort((x, y) => (y.b.date || "").localeCompare(x.b.date || "") || y.b.leg - x.b.leg);
-    el.innerHTML = !rows.length ? `<div class="hint">Nothing yet. Choose a bet in Today and it will show up here.</div>` : `
+    const tr = trackRecord, line = (name, r) => { const n = r ? r.won + r.lost : 0; return n ? `<div class="tr-row"><span>${name}</span><b>${r.won} of ${n} won</b><em>${Math.round((100 * r.won) / n)}%</em></div>` : ""; };
+    const trN = tr ? ["good", "ok", "risky", "none", "package"].reduce((a, k) => a + ((tr[k] && tr[k].won + tr[k].lost) || 0), 0) : 0;
+    const trackBox = `<div class="track"><h3>How the picks have done</h3>${trN ? `${line("Good", tr.good)}${line("OK", tr.ok)}${line("Risky", tr.risky)}${line("Untagged", tr.none)}${line("Packages", tr.package)}<p class="fine">${trN} picks since ${tr.since}. Telegram's morning picks only. Under about 30 picks this says very little. If Good doesn't beat Risky over time, the tag is not worth trusting.</p>` : `<p class="fine">Counting starts with the next morning's Telegram picks. Each pick is saved with its tag and its result, so you can see whether Good really beats Risky.</p>`}</div>`;
+    el.innerHTML = trackBox + (!rows.length ? `<div class="hint">Nothing yet. Choose a bet in Today and it will show up here.</div>` : `
       <div class="res-sum"><div><b>${won.length}</b><span>won</span></div><div><b>${lost.length}</b><span>lost</span></div><div><b class="${net < 0 ? "neg" : "pos"}">${net < 0 ? "-" : "+"}${usd(Math.abs(net))}</b><span>so far</span></div></div>
       ${rows.map(({ s, b, e }) => {
         const views = betView(b, lastMatches), when = b.date ? new Date(b.date + "T12:00:00").toLocaleDateString([], { day: "numeric", month: "short" }) : "";
         const out = e.result === "won" ? `<b class="w">Won ${usd(e.ret)}</b>` : e.result === "lost" ? `<b class="l">Lost ${usd(b.stake)}</b>` : `<b>Waiting</b>`;
         return `<div class="hist-row"><div class="hr-top"><b>${b.package ? "Package · " + views.length + " games" : (views[0] ? views[0].label : b.match)}</b>${out}</div><small>$${s} plan · ${when} · stake ${usd(b.stake)} at ${b.odds.toFixed(2)}</small><div class="hist-legs">${legRows(views)}</div></div>`;
-      }).join("")}`;
+      }).join("")}`);
   }
   function showView(v) {
     document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
@@ -950,6 +953,7 @@
 
   // ---- boot + poll ----
   let analysis = null;   // table, form and goals, carried in live.json
+  let trackRecord = null;   // how each kind of pick did, kept by the Telegram job
   async function loadLive() {
     try {
       const r = await fetch("./live.json?t=" + Date.now(), { cache: "no-store" });
@@ -957,6 +961,7 @@
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
       analysis = j.analysis || analysis;
+      try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) trackRecord = (await tr.json()).record || null; } catch {}
       return j.matches || [];
     } catch { return null; }
   }

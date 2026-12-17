@@ -24,9 +24,9 @@ test("a strong side on a winning run against a weak one reads Good", () => {
   assert.equal(r.level, "good"); assert.match(r.notes.join(" "), /title race/);
 });
 
-test("backing the side on a bad run reads Risky, and says why", () => {
+test("backing the side with a bad away record reads Risky, and the facts say why", () => {
   const r = A.assess({ type: "team_win", team: "Bottom FC" }, ev, data);
-  assert.equal(r.level, "risky"); assert.match(r.notes.join(" "), /poor run/);
+  assert.equal(r.level, "risky"); assert.match(r.notes.join(" "), /Bottom away: 0 won, 0 drawn, 5 lost/);
 });
 
 test("goals bets compare the line with recent goals", () => {
@@ -45,4 +45,14 @@ test("a club's own league beats its Champions League record", () => {
   const cl = [{ position: 30, team: { id: 1, name: "Top FC", shortName: "Top" }, playedGames: 6, points: 3, goalDifference: -4 }];
   const both = buildAnalysis({ standings: { PL: table, CL: cl }, finished: {} }, new Date());
   assert.equal(A.find(both, "Top FC").position, 1);
+});
+
+test("facts are checkable sentences: venue records, last five, rest days and the last meeting", () => {
+  const withMeet = buildAnalysis({ standings: { PL: table }, finished: { PL: [...games, game(900, 13, 1, 0, 3, 2), game(901, 13, 22, 0, 1, 8)] } }, new Date("2026-12-17T00:00:00Z"));
+  const f = A.facts({ home: "Top FC", away: "Bottom FC", commence: "2026-12-09T15:00:00Z" }, withMeet);
+  const text = f.facts.join(" | ");
+  assert.match(text, /Top at home: 5 won, 0 drawn, 0 lost \(10-0 goals\)/);
+  assert.match(text, /Last five: Top WWWWW/);
+  assert.match(text, /Last meeting \(2026-12-02\): Bottom 0-3 Top/);
+  assert.match(text, /Rest: /);
 });

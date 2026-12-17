@@ -113,3 +113,14 @@ test("with analysis, each pick gets a Good / OK / Risky line, and risky legs sta
   const pkg = s.items.find((i) => i.kind === "package");
   assert.ok(pkg && !pkg.legs.some((l) => l.label === "Gamma FC to win"));
 });
+
+test("the track record counts each decided pick under its tag, and packages apart", async () => {
+  const f = fake();
+  const a = await run({ odds, matches: [], state: emptyState(), now, send: f.send });                  // hello + morning picks
+  const b = await run({ odds, matches: allWon, state: a.state, now: new Date(now.getTime() + 12 * 3600000), send: f.send });
+  const st = b.state, r = st.record;
+  assert.equal(st.tally.won + st.tally.lost, r.none.won + r.none.lost + r.package.won + r.package.lost);
+  assert.equal(r.package.won, 1); assert.ok(r.none.won >= 1);
+  assert.equal(r.good.won + r.good.lost + r.ok.won + r.ok.lost + r.risky.won + r.risky.lost, 0);   // no analysis was given: untagged
+  assert.match(r.since, /^2026-12-1[78]$/);
+});

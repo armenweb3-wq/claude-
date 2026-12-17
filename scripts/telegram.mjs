@@ -200,7 +200,7 @@ async function main() {
     return j.result.message_id;
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
-  const result = await run({ odds, matches: live.matches || [], analysis: live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
+  const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   // A failed send must not stop the job: the scores and the new data still have to be saved. It is tried again next run,

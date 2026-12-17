@@ -43,14 +43,17 @@ async function main() {
     utcDate: m.utcDate,
   }));
 
-  // Table, form and goals for every team: refreshed twice a day, kept inside live.json so the page needs no new file.
+  // Table, form and goals for every team: its own file (analysis.json, ~180 KB), refreshed twice a day, so the
+  // scores file the phone reads every minute stays small. An older live.json that still carries it is read once.
   let analysis = null;
-  try { analysis = JSON.parse(readFileSync("live.json", "utf8")).analysis || null; } catch {}
+  try { analysis = JSON.parse(readFileSync("analysis.json", "utf8")); } catch {}
+  if (!analysis) { try { analysis = JSON.parse(readFileSync("live.json", "utf8")).analysis || null; } catch {} }
   if (!analysis || Date.now() - new Date(analysis.updatedAt) > 12 * 3600000) {
     try { analysis = await fetchAnalysis(TOKEN); console.log("Analysis refreshed."); }
     catch (e) { console.error("Analysis not refreshed:", e.message); }   // keep the old one; the scores still go out
   }
-  const out = { updatedAt: new Date().toISOString(), matches, analysis };
+  if (analysis) writeFileSync("analysis.json", JSON.stringify(analysis) + "\n");
+  const out = { updatedAt: new Date().toISOString(), matches };
   const json = JSON.stringify(out, null, 2);
 
   // Only report a change if content actually differs (lets the workflow skip empty commits).

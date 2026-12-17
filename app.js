@@ -974,7 +974,7 @@
   $("restartBtn").onclick = doRestart;
 
   // ---- boot + poll ----
-  let analysis = null;   // table, form and goals, carried in live.json
+  let analysis = null, analysisAt = 0;   // table, form and goals: analysis.json, read again only every 3 hours
   let pkgRun = null;   // the AI package run, kept by the Telegram job
   let trackRecord = null;   // how each kind of pick did, kept by the Telegram job
   async function loadLive() {
@@ -983,7 +983,8 @@
       if (!r.ok) return null;
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
-      analysis = j.analysis || analysis;
+      if (j.analysis) analysis = j.analysis;   // an older live.json still carried it
+      if (!analysis || Date.now() - analysisAt > 3 * 3600000) { try { const ar = await fetch("./analysis.json?t=" + Math.floor(Date.now() / 3600000)); if (ar.ok) { analysis = await ar.json(); analysisAt = Date.now(); } } catch {} }
       try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) { const st = await tr.json(); trackRecord = st.record || null; pkgRun = st.packageRun || null; } } catch {}
       return j.matches || [];
     } catch { return null; }

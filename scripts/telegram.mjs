@@ -192,7 +192,9 @@ async function main() {
   const result = await run({ odds, matches: live.matches || [], analysis: live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
-  if (result.error) { console.error(result.error.message); process.exitCode = 1; }   // what failed is tried again next run
+  // A failed send must not stop the job: the scores and the new data still have to be saved. It is tried again next run,
+  // and the reason shows as a red note on the run.
+  if (result.error) console.log(`::error title=Telegram did not send::${result.error.message}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

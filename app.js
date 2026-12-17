@@ -615,6 +615,29 @@
     return { bank, won, lost, pending };
   }
   document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; renderPicks(); showView(b.dataset.view); }; });
+  // What is happening with each game of a bet, from the same feed the app settles with.
+  function betView(bet, matches) {
+    return (bet.selections || []).map((s) => {
+      const sel = typeof s === "string" ? { label: s } : s;
+      const name = sel.match || bet.match, kick = sel.kickoff || bet.kickoff;
+      const m = name ? globalThis.Teams.findMatch(name, matches, kick) : null;
+      const state = legState(sel, m);
+      const live = !!m && (m.status === "IN_PLAY" || m.status === "PAUSED");
+      const score = m && m.homeScore != null && m.awayScore != null ? m.homeScore + "-" + m.awayScore : "";
+      const started = kick && new Date(kick).getTime() <= Date.now();
+      const overdue = kick && Date.now() - new Date(kick).getTime() > 3 * 3600000;
+      let cls = "wait", chip = "Kicks off " + (kick ? new Date(kick).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "");
+      if (state === "manual") { cls = "man"; chip = "Settle by hand"; }
+      else if (state === "hit") { cls = "hit"; chip = live ? "Hit so far " + score : "Won " + score; }
+      else if (state === "miss") { cls = "miss"; chip = "Lost " + score; }
+      else if (live) { cls = "live"; chip = "Live " + score; }
+      else if (!m && started) { cls = overdue ? "nf" : "wait"; chip = overdue ? "Game not found in results" : "Started, waiting for score"; }
+      else if (m && started && !live) { cls = "wait"; chip = "Waiting for result"; }
+      const gameName = (sel.match || bet.match || "").replace(" vs ", " v ");
+      return { label: sel.label, game: gameName, cls, chip, kick, nf: cls === "nf" || cls === "man" };
+    });
+  }
+  const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${v.game}</small></div><em>${v.chip}</em></div>`).join("");
   function renderPlans() {
     const plans = loadPlans();
     const standalone = typeof matchMedia === "function" && (matchMedia("(display-mode: standalone)").matches || navigator.standalone);
@@ -626,7 +649,17 @@
       const state = st.lost
         ? `<div class="verdict lost">Lost. Tap “Start again” to retry.</div>`
         : st.pending
-          ? `<div class="verdict wait">⏳ ${st.pending.package ? "Package of " + st.pending.selections.length + " games" : st.pending.match}<br><span>${st.pending.package ? st.pending.selections.map((l) => l.label + " (" + l.match.replace(" vs ", " v ") + ")").join("<br>") : st.pending.selections.map((l) => l.label).join(" + ")} · odds ${st.pending.odds.toFixed(2)}</span></div>`
+          ? (() => {
+              const pb = st.pending, views = betView(pb, lastMatches), hit = views.filter((v) => v.cls === "hit").length;
+              const upd = feedUpdatedAt ? new Date(feedUpdatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+              return `<div class="pend">
+                <div class="pend-head"><b>${pb.package ? "Package · " + views.length + " games" : pb.match}</b><span>odds ${pb.odds.toFixed(2)}</span></div>
+                <div class="pend-money">Stake ${usd(pb.stake)} · returns <b>${usd(pb.stake * pb.odds)}</b> if ${views.length > 1 ? "all win" : "it wins"}</div>
+                <div class="pend-sum">${hit} of ${views.length} won so far${upd ? " · scores as of " + upd : ""}</div>
+                ${legRows(views)}
+                ${views.some((v) => v.nf) ? `<div class="pend-hand">Can't settle it automatically? <button class="link-btn inline" data-hand="${s}|won">I won</button> · <button class="link-btn inline" data-hand="${s}|lost">I lost</button></div>` : ""}
+              </div>`;
+            })()
           : `<button class="place-btn" data-planbet="${s}">Add a bet · ${usd(st.bank)}</button>`;
       return `<article class="plan ${st.lost ? "is-lost" : ""}">
         <header class="plan-head">
@@ -644,12 +677,20 @@
           const e = effectiveResult(b, lastMatches);
           const out = e.result === "won" ? `<b class="w">Won ${usd(e.ret)}</b>` : e.result === "lost" ? `<b class="l">Lost ${usd(b.stake)}</b>` : `<b>Waiting</b>`;
           const what = b.package ? "Package: " + b.selections.map((l) => l.label).join(" + ") : b.match + ": " + b.selections.map((l) => l.label).join(" + ");
-          return `<div class="hist-row"><div>${what}</div><small>Stake ${usd(b.stake)} at ${b.odds.toFixed(2)}</small>${out}</div>`;
+          const views = betView(b, lastMatches);
+          const when = b.date ? new Date(b.date + "T12:00:00").toLocaleDateString([], { day: "numeric", month: "short" }) : "";
+          return `<div class="hist-row"><div><b>${b.package ? "Package · " + views.length + " games" : b.match}</b></div><small>${when} · Stake ${usd(b.stake)} at ${b.odds.toFixed(2)}</small>${out}<div class="hist-legs">${legRows(views)}</div></div>`;
         }).join("")}</details>` : ""}
         ${plan.bets.length ? `<button class="link-btn" data-planreset="${s}">Start again</button>` : ""}
       </article>`;
     }).join("");
     $("plans").querySelectorAll("[data-target]").forEach((b) => { b.onclick = () => { const p = loadPlans(); p[b.dataset.plan].target = +b.dataset.target; savePlans(p); renderPlans(); }; });
+    $("plans").querySelectorAll("[data-hand]").forEach((b) => { b.onclick = () => {
+      const [stake, res] = b.dataset.hand.split("|"), p = loadPlans(), bets = p[stake].bets, bet = bets[bets.length - 1];
+      if (!bet || !confirm("Mark this bet as " + res.toUpperCase() + "? This is final.")) return;
+      bet.result = res; bet.returnAmount = res === "won" ? Math.round(bet.stake * bet.odds * 100) / 100 : 0;
+      savePlans(p); renderPlans();
+    }; });
     $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); }; });
     $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; band = loadPlans()[planFor].target; dayOff = 0; renderPicks(); showView("picks"); }; });
   }

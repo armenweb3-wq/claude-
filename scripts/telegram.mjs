@@ -5,10 +5,12 @@
  *   node scripts/telegram.mjs --dry    print what would be sent, change nothing
  *
  * Secrets (GitHub repo secrets, never in code): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
- * Optional: TELEGRAM_TZ (a time zone name for kick-off times, default UTC), SIGNAL_HOUR_UTC (default 7).
+ * Optional: TELEGRAM_TZ (time zone name for kick-off times, default UTC),
+ *           SIGNAL_HOUR_UTC (morning picks, default 7), RECAP_HOUR_UTC (end-of-day recap, default 21).
  *
- * Signals: once a day, the next bets priced near 1.20 and 1.40 plus one package. Prices only.
- * Results: one message whenever signalled bets are decided (every leg of a package must win).
+ * Morning: "Good morning" with the next bets priced near 1.20 and 1.40, plus one package. Prices only.
+ * Results: each decided bet is a REPLY under the morning message that signalled it.
+ * Evening: a recap of the day and the running record; on Sundays, a weekly summary.
  * What was sent is remembered in telegram-state.json, so nothing is sent twice.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -22,18 +24,17 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const LEAGUES = { soccer_epl: "Premier League", soccer_uefa_champs_league: "Champions League", soccer_spain_la_liga: "La Liga", soccer_germany_bundesliga: "Bundesliga", soccer_italy_serie_a: "Serie A" };
 const DISCLAIMER = "Prices only: no injuries or line-ups. None of these is certain. 18+.";
 
-export const emptyState = () => ({ hello: false, lastSignalDay: "", tally: { won: 0, lost: 0 }, signals: {} });
+export const emptyState = () => ({ hello: false, lastSignalDay: "", lastRecapDay: "", lastWeeklyDay: "", tally: { won: 0, lost: 0 }, signals: {} });
 
 const fmtTime = (iso, tz) => new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: tz }) + (tz === "UTC" ? " UTC" : "");
 const dayKey = (d) => d.toISOString().slice(0, 10);
 
-// ---- signals ----
+// ---- morning picks ----
 export function buildSignals(odds, now, tz = "UTC") {
   const end = new Date(now); end.setUTCDate(end.getUTCDate() + 2); end.setUTCHours(0, 0, 0, 0);   // today and tomorrow
   const events = ((odds && odds.sports && odds.sports.football) || [])
     .filter((e) => new Date(e.commence) > now && new Date(e.commence) < end);
   const day = dayKey(now), items = [], lines = [];
-  const e = (label) => ({ label });
   for (const band of [1.2, 1.4]) {
     const cands = P.betsInBand(events, band), seen = new Set(), picks = [];
     for (const c of cands) { const k = P.gameKey(c.e); if (seen.has(k)) continue; seen.add(k); picks.push(c); if (picks.length === 3) break; }
@@ -54,8 +55,12 @@ export function buildSignals(odds, now, tz = "UTC") {
     pkg.forEach((c) => lines.push(`• ${esc(c.sel.label)} · ${c.price.toFixed(2)} (${esc(c.e.home)} v ${esc(c.e.away)}, ${fmtTime(c.e.commence, tz)})`));
     lines.push("All games must win.", "");
   }
-  if (!items.length) return null;
-  return { items, text: [`⚽ <b>Matchday picks · ${new Date(now).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: tz })}</b>`, "", ...lines, `<i>${DISCLAIMER}</i>`].join("\n") };
+  const head = `☀️ <b>Good morning! Matchday picks · ${new Date(now).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: tz })}</b>`;
+  if (!items.length) {
+    // prices exist but nothing near our targets: say so once; no prices at all: stay quiet
+    return events.length ? { items: [], text: `${head}\n\nNothing is priced near 1.20 or 1.40 today. No picks, back tomorrow.` } : null;
+  }
+  return { items, text: [head, "", ...lines, `<i>${DISCLAIMER}</i>`].join("\n") };
 }
 
 // ---- results ----
@@ -68,63 +73,83 @@ export function settle(sig, matches) {
   return null;
 }
 const scoreOf = (m) => m && m.homeScore != null && m.awayScore != null ? `${m.homeScore}-${m.awayScore}` : "";
+const recordLine = (t) => `Record since the channel started: <b>${t.won} won · ${t.lost} lost</b>`;
 
-export function buildResults(decided, tally, matches) {
-  const lines = ["📊 <b>Results</b>", ""];
-  for (const { sig, result } of decided) {
-    const icon = result === "won" ? "✅" : result === "void" ? "➖" : "❌";
-    if (sig.kind === "single") {
-      const m = gameOf(sig.legs[0], matches);
-      lines.push(`${icon} <b>${esc(sig.legs[0].label)}</b> · ${sig.odds.toFixed(2)}${m ? ` · ${esc(m.home)} ${scoreOf(m)} ${esc(m.away)}` : ""}${result === "void" ? " · no result found, not counted" : ""}`);
-    } else {
-      lines.push(`${icon} <b>Package · ${sig.legs.length} games · ${sig.odds.toFixed(2)}</b>${result === "void" ? " · no result found, not counted" : ""}`);
-      sig.legs.forEach((l) => {
-        const m = gameOf(l, matches), r = legResult(l, m);
-        lines.push(`    ${r === true ? "✅" : r === false ? "❌" : "⏳"} ${esc(l.label)}${m && scoreOf(m) ? ` (${scoreOf(m)})` : ""}`);
-      });
-    }
+// The reply sent under the morning message for ONE decided bet.
+export function buildReply(sig, result, matches) {
+  const icon = result === "won" ? "✅" : result === "void" ? "➖" : "❌";
+  const word = result === "won" ? "WON" : result === "void" ? "NO RESULT FOUND (not counted)" : "LOST";
+  if (sig.kind === "single") {
+    const m = gameOf(sig.legs[0], matches);
+    return `${icon} <b>${word}</b> · ${esc(sig.legs[0].label)} · ${sig.odds.toFixed(2)}${m && scoreOf(m) ? `\n${esc(m.home)} ${scoreOf(m)} ${esc(m.away)}` : ""}`;
   }
-  lines.push("", `Record since the channel started: <b>${tally.won} won · ${tally.lost} lost</b>`);
+  const lines = [`${icon} <b>${word}</b> · Package of ${sig.legs.length} games · ${sig.odds.toFixed(2)}`];
+  sig.legs.forEach((l) => {
+    const m = gameOf(l, matches), r = legResult(l, m);
+    lines.push(`${r === true ? "✅" : r === false ? "❌" : "⏳"} ${esc(l.label)}${m && scoreOf(m) ? ` (${scoreOf(m)})` : ""}`);
+  });
   return lines.join("\n");
 }
 
-// One pass. `send(text)` returns the Telegram message id. Returns { state, sent } and never mutates the input.
-export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, send }) {
+const todays = (st, day) => Object.values(st.signals).filter((s) => s.id.startsWith(day));
+const count = (list) => ({ won: list.filter((s) => s.result === "won").length, lost: list.filter((s) => s.result === "lost").length, wait: list.filter((s) => !s.result).length });
+const nameOf = (s) => s.kind === "package" ? `Package of ${s.legs.length} games` : s.legs[0].label;
+
+// One pass. send(text, replyToMessageId) returns the Telegram message id. Never mutates its input.
+export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, send }) {
   const st = JSON.parse(JSON.stringify(state || emptyState()));
   const sent = [];
-  const out = async (text) => { const id = await send(text); sent.push(text); return id; };
+  const out = async (text, replyTo) => { const id = await send(text, replyTo); sent.push({ text, replyTo }); return id; };
+  const day = dayKey(now);
   try {
-  if (!st.hello) {
-    await out("⚽ <b>Matchday signals are on.</b>\nYou will get the day's picks once a day, and a results message when the games end.");
-    st.hello = true;
-  }
-
-  // results first, so a morning with old games settles before the new picks
-  const decided = [];
-  for (const sig of Object.values(st.signals)) {
-    if (sig.result) continue;
-    let r = settle(sig, matches);
-    if (!r && now - new Date(sig.legs.map((l) => l.kickoff).sort().pop()) > 3 * 86400000) r = "void";   // never found: stop waiting
-    if (r) decided.push({ sig, result: r });
-  }
-  if (decided.length) {
-    const tally = { ...st.tally };
-    for (const d of decided) { if (d.result === "won") tally.won++; else if (d.result === "lost") tally.lost++; }
-    await out(buildResults(decided, tally, matches));
-    st.tally = tally;
-    decided.forEach((d) => { d.sig.result = d.result; });
-  }
-
-  // one picks message a day, once the morning is here and the prices are fresh
-  const fresh = odds && odds.updatedAt && now - new Date(odds.updatedAt) < 24 * 3600000;
-  if (fresh && st.lastSignalDay !== dayKey(now) && now.getUTCHours() >= signalHour) {
-    const sig = buildSignals(odds, now, tz);
-    if (sig) {
-      const msgId = await out(sig.text);
-      sig.items.forEach((it) => { st.signals[it.id] = { ...it, sent: now.toISOString(), msgId, result: null }; });
-      st.lastSignalDay = dayKey(now);
+    if (!st.hello) {
+      await out("⚽ <b>Matchday signals are on.</b>\nEach morning you get the day's picks. When a bet is decided, the result comes as a reply under it. In the evening, a recap.");
+      st.hello = true;
     }
-  }
+
+    // results first: one reply per decided bet, under the message that signalled it
+    for (const sig of Object.values(st.signals)) {
+      if (sig.result) continue;
+      let r = settle(sig, matches);
+      if (!r && now - new Date(sig.legs.map((l) => l.kickoff).sort().pop()) > 3 * 86400000) r = "void";   // never found: stop waiting
+      if (!r) continue;
+      await out(buildReply(sig, r, matches), sig.msgId);
+      sig.result = r;
+      if (r === "won") st.tally.won++; else if (r === "lost") st.tally.lost++;
+    }
+
+    // one morning message a day, once the morning is here and the prices are fresh
+    const fresh = odds && odds.updatedAt && now - new Date(odds.updatedAt) < 24 * 3600000;
+    if (fresh && st.lastSignalDay !== day && now.getUTCHours() >= signalHour) {
+      const sig = buildSignals(odds, now, tz);
+      if (sig) {
+        const msgId = await out(sig.text);
+        sig.items.forEach((it) => { st.signals[it.id] = { ...it, sent: now.toISOString(), msgId, result: null }; });
+        st.lastSignalDay = day;
+      }
+    }
+
+    // end of day: how today's picks went
+    if (st.lastRecapDay !== day && now.getUTCHours() >= recapHour && st.lastSignalDay === day) {
+      const list = todays(st, day), c = count(list);
+      if (list.length) {
+        const lines = [`🌙 <b>End of day</b>`, "", `Today: <b>${c.won} won · ${c.lost} lost${c.wait ? ` · ${c.wait} still waiting` : ""}</b>`, ""];
+        list.forEach((s) => lines.push(`${s.result === "won" ? "✅" : s.result === "lost" ? "❌" : s.result === "void" ? "➖" : "⏳"} ${esc(nameOf(s))} · ${s.odds.toFixed(2)}`));
+        lines.push("", recordLine(st.tally));
+        await out(lines.join("\n"), list[0].msgId);
+      }
+      st.lastRecapDay = day;
+    }
+
+    // Sundays, after the recap hour: the week
+    if (now.getUTCDay() === 0 && now.getUTCHours() >= recapHour && st.lastWeeklyDay !== day) {
+      const week = Object.values(st.signals).filter((s) => now - new Date(s.sent) < 7 * 86400000);
+      if (week.length) {
+        const c = count(week);
+        await out([`📅 <b>This week</b>`, "", `<b>${c.won} won · ${c.lost} lost${c.wait ? ` · ${c.wait} waiting` : ""}</b> from ${week.length} picks`, "", recordLine(st.tally)].join("\n"));
+      }
+      st.lastWeeklyDay = day;
+    }
   } catch (e) { return { state: st, sent, error: e }; }   // keep what did go out, so nothing is sent twice
   // forget decided signals older than two weeks so the file stays small
   for (const [k, s] of Object.entries(st.signals)) if (s.result && now - new Date(s.sent) > 14 * 86400000) delete st.signals[k];
@@ -137,20 +162,19 @@ async function main() {
   if (!dry && (!token || !chat)) { console.log("Telegram is not set up yet (no TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID). Nothing sent."); return; }
   const read = (f, dflt) => { try { return JSON.parse(readFileSync(new URL("../" + f, import.meta.url), "utf8")); } catch { return dflt; } };
   const odds = read("odds.json", null), live = read("live.json", { matches: [] });
-  const state = existsSync(STATE_FILE) ? JSON.parse(readFileSync(STATE_FILE, "utf8")) : emptyState();
+  const state = existsSync(STATE_FILE) ? { ...emptyState(), ...JSON.parse(readFileSync(STATE_FILE, "utf8")) } : emptyState();
   let n = 0;
-  const send = async (text) => {
-    if (dry) { console.log("---- would send ----\n" + text + "\n"); return ++n; }
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true }),
-    });
+  const send = async (text, replyTo) => {
+    if (dry) { console.log(`---- would send${replyTo ? " (reply)" : ""} ----\n` + text + "\n"); return ++n; }
+    const body = { chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true };
+    if (replyTo) body.reply_parameters = { message_id: replyTo, allow_sending_without_reply: true };
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || !j.ok) throw new Error(`Telegram refused the message (${res.status}): ${j.description || "no reason given"}`);
     return j.result.message_id;
   };
-  const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7);
-  const result = await run({ odds, matches: live.matches || [], state, now: new Date(), tz, signalHour, send });
+  const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
+  const result = await run({ odds, matches: live.matches || [], state, now: new Date(), tz, signalHour, recapHour, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   if (result.error) { console.error(result.error.message); process.exitCode = 1; }   // what failed is tried again next run

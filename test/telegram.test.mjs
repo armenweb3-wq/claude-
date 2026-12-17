@@ -6,61 +6,88 @@ const now = new Date("2026-12-17T08:00:00Z");
 const k = (h) => new Date(now.getTime() + h * 3600000).toISOString();
 const ev = (h, a, p, o, hrs) => ({ sportKey: "soccer_epl", home: h, away: a, commence: k(hrs), best: { [h]: { price: p }, [a]: { price: 9 }, Draw: { price: 6 } }, totals: { "2.5": { over: { price: o }, under: { price: 2.8 } } } });
 const odds = { updatedAt: now.toISOString(), sports: { football: [ev("Alpha FC", "Beta FC", 1.22, 1.41, 5), ev("Gamma FC", "Delta FC", 1.25, 1.45, 7), ev("Eps FC", "Zeta FC", 1.18, 1.4, 9)] } };
-const fake = () => { const sent = []; return { sent, send: async (t) => { sent.push(t); return sent.length; } }; };
+const fake = () => { const sent = [], replies = []; return { sent, replies, send: async (t, r) => { sent.push(t); replies.push(r); return sent.length; } }; };
+const done = (h, a, hs, as, hrs) => ({ home: h, away: a, homeFull: h, awayFull: a, status: "FINISHED", homeScore: hs, awayScore: as, utcDate: k(hrs) });
+const allWon = [done("Alpha FC", "Beta FC", 2, 0, 5), done("Gamma FC", "Delta FC", 1, 0, 7), done("Eps FC", "Zeta FC", 3, 1, 9)];
+const morning = async () => run({ odds, matches: [], state: emptyState(), now, send: fake().send });
 
-test("first run: hello, then one picks message with singles and a package", async () => {
+test("first run: hello, then a good-morning message with singles and a package", async () => {
   const f = fake();
   const r = await run({ odds, matches: [], state: emptyState(), now, send: f.send });
   assert.equal(f.sent.length, 2);
-  assert.match(f.sent[1], /Near 1\.20/); assert.match(f.sent[1], /Near 1\.40/); assert.match(f.sent[1], /Package · 3 games · odds 1\.80/);
+  assert.match(f.sent[1], /Good morning/); assert.match(f.sent[1], /Near 1\.20/); assert.match(f.sent[1], /Near 1\.40/); assert.match(f.sent[1], /Package · 3 games · odds 1\.80/);
   assert.equal(Object.keys(r.state.signals).length, 3 + 3 + 1);
 });
 
-test("a second run the same day sends nothing", async () => {
-  const f = fake();
-  const a = await run({ odds, matches: [], state: emptyState(), now, send: fake().send });
-  const b = await run({ odds, matches: [], state: a.state, now: new Date(now.getTime() + 3600000), send: f.send });
+test("a second run the same morning sends nothing", async () => {
+  const a = await morning(), f = fake();
+  await run({ odds, matches: [], state: a.state, now: new Date(now.getTime() + 3600000), send: f.send });
   assert.equal(f.sent.length, 0);
 });
 
 test("no picks before the morning hour, and none from stale prices", async () => {
-  const early = new Date("2026-12-17T05:00:00Z"), f = fake();
-  const s = { ...emptyState(), hello: true };
-  await run({ odds: { ...odds, updatedAt: "2026-12-17T04:00:00Z" }, matches: [], state: s, now: early, send: f.send });
-  assert.equal(f.sent.length, 0);
+  const f = fake(), s = { ...emptyState(), hello: true };
+  await run({ odds: { ...odds, updatedAt: "2026-12-17T04:00:00Z" }, matches: [], state: s, now: new Date("2026-12-17T05:00:00Z"), send: f.send });
   await run({ odds: { ...odds, updatedAt: "2026-12-10T04:00:00Z" }, matches: [], state: s, now, send: f.send });
   assert.equal(f.sent.length, 0);
 });
 
-const done = (h, a, hs, as, hrs) => ({ home: h, away: a, homeFull: h, awayFull: a, status: "FINISHED", homeScore: hs, awayScore: as, utcDate: k(hrs) });
+test("a day with prices but nothing near the targets says so once; no prices at all stays quiet", async () => {
+  const far = { updatedAt: now.toISOString(), sports: { football: [ev("A FC", "B FC", 2.5, 1.9, 5)] } };
+  const f = fake();
+  const r = await run({ odds: far, matches: [], state: { ...emptyState(), hello: true }, now, send: f.send });
+  assert.equal(f.sent.length, 1); assert.match(f.sent[0], /Nothing is priced near/);
+  assert.equal(r.state.lastSignalDay, "2026-12-17");
+  const q = fake();
+  await run({ odds: { updatedAt: now.toISOString(), sports: { football: [] } }, matches: [], state: { ...emptyState(), hello: true }, now, send: q.send });
+  assert.equal(q.sent.length, 0);
+});
 
-test("results: a package wins only when every game wins, and is reported once", async () => {
-  const first = await run({ odds, matches: [], state: emptyState(), now, send: fake().send });
-  const later = new Date(now.getTime() + 20 * 3600000), f = fake();
-  const all = [done("Alpha FC", "Beta FC", 2, 0, 5), done("Gamma FC", "Delta FC", 1, 0, 7), done("Eps FC", "Zeta FC", 3, 1, 9)];
-  const r = await run({ odds, matches: all, state: first.state, now: later, send: f.send });
-  assert.equal(f.sent.length, 1);
-  assert.match(f.sent[0], /Package · 3 games · 1\.80/); assert.match(f.sent[0], /won/);
-  assert.ok(r.state.tally.won >= 1); assert.match(f.sent[0], /✅ <b>Package/);
+test("results are replies under the morning message, one per decided bet, and only once", async () => {
+  const first = await morning(), f = fake(), later = new Date(now.getTime() + 20 * 3600000);
+  const r = await run({ odds, matches: allWon, state: first.state, now: later, send: f.send });
+  const results = f.sent.filter((t) => /WON|LOST/.test(t));
+  assert.equal(results.length, 7);
+  const morningId = first.state.signals[Object.keys(first.state.signals)[0]].msgId;
+  f.replies.slice(0, 7).forEach((x) => assert.equal(x, morningId));
+  assert.ok(f.sent.some((t) => /✅ <b>WON<\/b> · Package of 3 games · 1\.80/.test(t)));
+  assert.ok(r.state.tally.won >= 1);
   const again = fake();
-  await run({ odds, matches: all, state: r.state, now: later, send: again.send });
-  assert.equal(again.sent.length, 0);
+  await run({ odds, matches: allWon, state: r.state, now: later, send: again.send });
+  assert.equal(again.sent.filter((t) => /WON|LOST/.test(t)).length, 0);
 });
 
 test("one missed game loses the package at once", async () => {
-  const first = await run({ odds, matches: [], state: emptyState(), now, send: fake().send });
+  const first = await morning();
   const pkg = first.state.signals[Object.keys(first.state.signals).find((k) => k.includes("pkg"))];
-  const ms = [done("Alpha FC", "Beta FC", 0, 1, 5)];
-  assert.equal(settle(pkg, ms), "lost");
+  assert.equal(settle(pkg, [done("Alpha FC", "Beta FC", 0, 1, 5)]), "lost");
   assert.equal(settle(pkg, []), null);
 });
 
 test("a game that never gets a result is set aside after three days", async () => {
-  const first = await run({ odds, matches: [], state: emptyState(), now, send: fake().send });
-  const f = fake();
+  const first = await morning(), f = fake();
   const r = await run({ odds, matches: [], state: first.state, now: new Date(now.getTime() + 5 * 86400000), send: f.send });
-  assert.ok(f.sent.some((t) => /no result found/.test(t)));
+  assert.ok(f.sent.some((t) => /NO RESULT FOUND/.test(t)));
   assert.equal(r.state.tally.won + r.state.tally.lost, 0);
+});
+
+test("evening recap: once, after the recap hour, with the day's score and the record", async () => {
+  const first = await morning(), f = fake();
+  const r = await run({ odds, matches: [allWon[0]], state: first.state, now: new Date("2026-12-17T21:30:00Z"), send: f.send });
+  const recap = f.sent.find((t) => /End of day/.test(t));
+  assert.ok(recap); assert.match(recap, /still waiting/); assert.match(recap, /Record since the channel started/);
+  const again = fake();
+  await run({ odds, matches: [allWon[0]], state: r.state, now: new Date("2026-12-17T22:00:00Z"), send: again.send });
+  assert.ok(!again.sent.some((t) => /End of day/.test(t)));
+});
+
+test("weekly summary on Sundays only", async () => {
+  const first = await morning(), f = fake();
+  await run({ odds, matches: allWon, state: first.state, now: new Date("2026-12-20T22:00:00Z"), send: f.send });
+  assert.ok(f.sent.some((t) => /This week/.test(t)));
+  const g = fake();
+  await run({ odds, matches: allWon, state: first.state, now: new Date("2026-12-19T22:00:00Z"), send: g.send });
+  assert.ok(!g.sent.some((t) => /This week/.test(t)));
 });
 
 test("a failed send keeps what already went out", async () => {

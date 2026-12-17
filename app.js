@@ -901,6 +901,24 @@
   setInterval(checkVersion, 10 * 60 * 1000);
   checkVersion();
 
+  // ---- Version label and backup / restore of everything kept on this phone ----
+  $("ver").textContent = "version " + (myVersion || "?");
+  $("bkCopy").onclick = async () => {
+    const data = JSON.stringify({ app: "matchday", v: 1, savedAt: new Date().toISOString(), plans: localStorage.getItem(PLAN_KEY), runs: localStorage.getItem(LS_KEY) });
+    $("bkText").value = data;
+    try { await navigator.clipboard.writeText(data); alert("Copied. Paste it into Notes to keep it safe."); }
+    catch { $("bkText").select(); alert("Press and hold the text, choose Copy, then paste it into Notes."); }
+  };
+  $("bkRestore").onclick = () => {
+    let d;
+    try { d = JSON.parse($("bkText").value.trim()); } catch { alert("That doesn't look like a Matchday backup. Paste the whole text."); return; }
+    if (!d || d.app !== "matchday" || (d.plans == null && d.runs == null)) { alert("That doesn't look like a Matchday backup."); return; }
+    if (!confirm("Replace the bets on this phone with this backup (saved " + new Date(d.savedAt).toLocaleString() + ")?")) return;
+    if (d.plans != null) localStorage.setItem(PLAN_KEY, d.plans);
+    if (d.runs != null) localStorage.setItem(LS_KEY, d.runs);
+    location.reload();
+  };
+
   // ---- Restart button ----
   function doRestart() {
     const raw = prompt("New run — starting bankroll (" + cur + ")?", "340");

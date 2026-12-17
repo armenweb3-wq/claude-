@@ -92,6 +92,12 @@
       <div class="section">
         <h2>My plans <span class="live-updated">· saved on this phone only</span></h2>
         <div id="plans"></div>
+        <details class="backup">
+          <summary>Backup and restore</summary>
+          <p class="fine">Your plans and bets live only on this phone. Press <b>Copy my bets</b>, then paste the text into Notes. To restore on this or another phone, paste it back here and press <b>Restore</b>.</p>
+          <textarea id="bkText" rows="4" placeholder="Your backup text appears here. To restore, paste it here."></textarea>
+          <div class="bk-btns"><button id="bkCopy" class="place-btn">Copy my bets</button><button id="bkRestore" class="seg-btn">Restore</button></div>
+        </details>
       </div>
     </section>
 
@@ -168,7 +174,7 @@
       18+. For entertainment. Long compounding streaks are high-variance — stake only what you can afford to lose.
       <br />Gambling support: begambleaware.org
     </div>
-    <footer>Matchday · updated automatically</footer>
+    <footer>Matchday · updated automatically · <span id="ver">version ?</span></footer>
   </div>
 
   <nav class="tabbar" aria-label="Sections">
@@ -183,9 +189,9 @@
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=45"></script>
-  <script src="lib/picks.js?v=45"></script>
-  <script src="data.js?v=45"></script>
-  <script src="app.js?v=45"></script>
+  <script src="lib/teams.js?v=46"></script>
+  <script src="lib/picks.js?v=46"></script>
+  <script src="data.js?v=46"></script>
+  <script src="app.js?v=46"></script>
 </body>
 </html>

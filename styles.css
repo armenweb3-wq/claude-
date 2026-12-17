@@ -327,3 +327,9 @@ button { touch-action: manipulation; }
 @keyframes pulse { 50% { opacity: .35; } }
 .hist-legs { grid-column: 1 / -1; }
 .hist-legs .pleg { padding: 5px 0; }
+
+.backup { margin-top: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.backup summary { cursor: pointer; font-weight: 700; color: var(--muted); font-size: .88rem; }
+.backup textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; border: 1px solid var(--border); border-radius: 10px; padding: 8px; resize: vertical; }
+.bk-btns { display: flex; gap: 10px; margin-top: 8px; } .bk-btns .place-btn { flex: 1; padding: 11px; font-size: .9rem; }
+.seg-btn { flex: 0 0 auto; border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }

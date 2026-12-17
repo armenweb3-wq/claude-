@@ -90,7 +90,7 @@
     <!-- PLANS -->
     <section class="view active" id="view-plans">
       <div class="section">
-        <h2>My plans <span class="live-updated">· saved on this phone only</span></h2>
+        <h2>My bets</h2>
         <div id="plans"></div>
         <details class="backup">
           <summary>Backup and restore</summary>
@@ -129,8 +129,9 @@
     <!-- HISTORY -->
     <section class="view" id="view-history">
       <div class="section">
-        <h2>History</h2>
-        <div id="results"></div>
+        <h2>Results</h2>
+        <div id="planResults"></div>
+        <div id="results" hidden></div>
       </div>
     </section>
 
@@ -178,21 +179,19 @@
   </div>
 
   <nav class="tabbar" aria-label="Sections">
-    <button class="tab active" data-view="plans"><span>💵</span>Plans</button>
+    <button class="tab active" data-view="plans"><span>💵</span>My bets</button>
     <button class="tab" data-view="picks"><span>⭐</span>Today</button>
-    <button class="tab" data-view="bet"><span>➕</span>Add bet</button>
-    <button class="tab" data-view="live"><span>⚽</span>Scores</button>
-    <button class="tab" data-view="home"><span>📊</span>Runs</button>
+    <button class="tab" data-view="history"><span>✓</span>Results</button>
   </nav>
 
   <!-- bet builder modal -->
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=47"></script>
-  <script src="lib/picks.js?v=47"></script>
-  <script src="lib/analysis.js?v=47"></script>
-  <script src="data.js?v=47"></script>
-  <script src="app.js?v=47"></script>
+  <script src="lib/teams.js?v=48"></script>
+  <script src="lib/picks.js?v=48"></script>
+  <script src="lib/analysis.js?v=48"></script>
+  <script src="data.js?v=48"></script>
+  <script src="app.js?v=48"></script>
 </body>
 </html>

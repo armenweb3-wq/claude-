@@ -282,6 +282,7 @@
     if (lastMatches.length) renderLiveList(lastMatches, activeEff ? activeEff.bet : firstCandidate());
     renderBuilder(lastMatches);
     renderPlans();
+    renderResults();
     renderInsights(lastMatches);
     renderArbScan();
     updateCountdowns();
@@ -326,64 +327,62 @@
   }
   function placePackage(stake) {
     const plans = loadPlans(), plan = plans[stake], st = planState(stake, plan);
-    if (slip.length < 2) { alert("Pick at least 2 games for a package."); return; }
+    if (slip.length < 1) { alert("Tap a game first."); return; }
     if (st.lost || st.pending) { alert("This plan can't take a bet right now."); return; }
     const odds = P.combined(slip);
     plan.bets.push({
-      leg: plan.bets.length + 1, date: new Date().toISOString().slice(0, 10), package: true,
-      match: "Package: " + slip.map((c) => c.e.home + " v " + c.e.away).join(" + "),
+      leg: plan.bets.length + 1, date: new Date().toISOString().slice(0, 10), package: slip.length > 1,
+      match: slip.length > 1 ? "Package: " + slip.map((c) => c.e.home + " v " + c.e.away).join(" + ") : slip[0].e.home + " vs " + slip[0].e.away,
       kickoff: slip.map((c) => c.e.commence).sort().pop(),
       selections: slip.map((c) => c.sel), stake: st.bank, odds, result: "pending", returnAmount: 0,
     });
     savePlans(plans);
-    slip = []; mode = "single"; planFor = null;
-    renderPicks(); renderPlans(); showView("plans");
+    slip = []; planFor = null;
+    renderPicks(); renderPlans(); renderResults(); showView("plans");
   }
+  const LV = { good: "Good", ok: "OK", risky: "Risky" };
+  const readOf = (c) => (globalThis.Analysis && analysis ? globalThis.Analysis.assess(c.sel, c.e, analysis) : null);
+  const rankOf = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
+  let whyOpen = "";
   function renderPicks() {
     const now = Date.now();
     const upcoming = ((odds && odds.sports && odds.sports.football) || []).filter((e) => new Date(e.commence).getTime() > now);
     const inDay = (n) => upcoming.filter((e) => { const t = new Date(e.commence); return t >= dayStart(n) && t < dayStart(n + 1); });
-    const soon = inDay(dayOff), all = band === "all";
-    const list = all ? [] : P.betsInBand(soon, band), note = "";
+    const soon = inDay(dayOff);
+    // one list: everything priced near 1.20 or near 1.40, best-looking first, then by kick-off
+    const list = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4))
+      .sort((x, y) => rankOf(y) - rankOf(x) || new Date(x.e.commence) - new Date(y.e.commence)).slice(0, 14);
     slip = slip.filter((c) => upcoming.some((e) => P.gameKey(e) === pickKey(c)));   // drop games that have started
     const isPicked = (c) => slip.some((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
-    const LV = { good: "Good", ok: "OK", risky: "Risky" };
-    const readOf = (c) => (globalThis.Analysis && analysis ? globalThis.Analysis.assess(c.sel, c.e, analysis) : null);
-    const whyOf = (c) => { const r = readOf(c); return r ? `<span class="why ${r.level}"><b>${LV[r.level]}</b> ${r.notes.join(" · ")}</span>` : ""; };
-    const rows = all ? soon.map((e, i) => `<button class="gamebtn" data-game="${i}"><span><span class="g-teams">${e.home} <span class="sub">v</span> ${e.away}</span><span class="g-meta">${fmtKick(e.commence)}${LEAGUES[e.sportKey] ? " · " + LEAGUES[e.sportKey] : ""}${e.best ? " · " + bestOddsStr(e.best) : ""}</span></span><span class="go">＋ bet</span></button>`).join("") : list.map((c, i) => `<button class="gamebtn ${isPicked(c) ? "picked" : ""}" data-idea="${i}">
-        <span><span class="g-teams">${c.sel.label}</span>
-        <span class="g-meta">${c.e.home} v ${c.e.away}<br>${fmtKick(c.e.commence)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}</span>${whyOf(c)}</span>
-        <span class="price"><b>${c.price.toFixed(2)}</b><small>${mode === "package" ? (isPicked(c) ? "in package" : "tap to add") : "about " + Math.round(100 / c.price) + "%"}</small></span>
-      </button>`).join("");
     const plans = loadPlans();
     const open = STAKES.filter((s) => { const st = planState(s, plans[s]); return !st.lost && !st.pending && (!planFor || s === planFor); });
-    const slipBox = mode !== "package" ? "" : `<div class="slip">
-        <div class="slip-head"><b>Package${slip.length ? ` · ${slip.length} game${slip.length > 1 ? "s" : ""}` : ""}</b>${slip.length > 1 ? `<span>odds <b>${P.combined(slip).toFixed(2)}</b> · about ${P.chance(slip)}% to win</span>` : ""}</div>
-        ${slip.length ? slip.map((c) => `<div class="slip-leg">${c.sel.label} <span>${c.price.toFixed(2)}</span><small>${c.e.home} v ${c.e.away}</small></div>`).join("") : `<div class="slip-empty">Tap 2 to 4 bets from different games.</div>`}
-        <div class="slip-tools"><button class="link-btn" data-fill>Build one for me</button>${slip.length ? `<button class="link-btn" data-clear>Clear</button>` : ""}</div>
-        ${slip.length > 1 ? (open.length ? open.map((s) => `<button class="place-btn" data-pkgplan="${s}">Put in the $${s} plan · stake ${usd(planState(s, plans[s]).bank)}</button>`).join("") : `<div class="hint">No plan can take a bet right now.</div>`) : ""}
-        <p class="fine">More games means a bigger price, but every game must win. One miss loses it all.</p>
+    const card = (c, i) => {
+      const r = readOf(c), picked = isPicked(c), key = pickKey(c) + c.sel.label;
+      return `<div class="pick-card ${picked ? "picked" : ""}" data-idea="${i}" role="button" tabindex="0">
+        <div class="pc-top"><div class="pc-name">${c.sel.label}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
+        <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>
+        <div class="pc-foot">${r ? `<span class="tag ${r.level}">${LV[r.level]}</span><span class="why-btn" data-why="${i}">${whyOpen === key ? "Hide" : "Why?"}</span>` : "<span></span>"}<span class="pc-add">${picked ? "✓ Added" : "Tap to add"}</span></div>
+        ${r && whyOpen === key ? `<div class="pc-why">${r.notes.map((n) => `<div>${n}</div>`).join("")}</div>` : ""}
       </div>`;
-    $("pick").innerHTML = `<div class="modebar"><div class="seg">${[["single", "Single bet"], ["package", "Package"]].map(([k, l]) => `<button class="${mode === k ? "active" : ""}" data-mode="${k}">${l}</button>`).join("")}</div></div>
-      <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}<small>${inDay(n).length}</small></button>`).join("")}</div>
-      <div class="sporttabs">${Object.keys(P.BANDS).map((k) => `<button class="sporttab ${+k === band ? "active" : ""}" data-band="${k}">Near ${(+k).toFixed(2)}</button>`).join("")}<button class="sporttab ${all ? "active" : ""}" data-band="all">All games</button></div>
-      <p class="fine">Listed by kick-off time, from bookmaker prices. <b>Good / OK / Risky</b> is a rule of thumb from the table, recent form and goals. It is not a prediction, and it does not know injuries or line-ups. The % is what the price implies.</p>
-      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. ${mode === "single" ? `Tap a bet, or <button class="link-btn inline" data-other>choose another game</button>.` : ""}</div>` : ""}
-      ${note}${rows || `<div class="hint">${all ? "No games with prices on this day." : "Nothing priced near " + band.toFixed(2) + " on this day."} Prices update through the day.</div>`}${slipBox}`;
+    };
+    const total = slip.length ? P.combined(slip) : 0;
+    const tray = !slip.length ? "" : `<div class="tray">
+      <div class="tray-info"><b>${slip.length === 1 ? "1 game" : slip.length + " games together"}</b><span>odds ${total.toFixed(2)}${slip.length > 1 ? " · every game must win" : ""}</span></div>
+      <div class="tray-btns">${open.length ? open.map((s) => `<button class="tray-go" data-pkgplan="${s}">Put in $${s}<small>stake ${usd(planState(s, plans[s]).bank)}</small></button>`).join("") : `<span class="tray-no">No plan can take a bet right now.</span>`}</div>
+      <button class="link-btn" data-clear>Clear</button>
+    </div>`;
+    const best = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4)).filter((c) => rankOf(c) >= 0);
+    $("pick").innerHTML = `<div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
+      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap one game, or several to play them together.</div>` : `<p class="lead">Tap the games you like. One game is a single bet. Two or more are played together.</p>`}
+      ${list.length ? list.map(card).join("") : `<div class="hint">No priced games on this day yet. Prices update through the day, so try another day.</div>`}
+      ${list.length > 2 ? `<button class="link-btn center" data-fill>Pick the best 3 together for me</button>` : ""}
+      <p class="fine">Good, OK and Risky is a rule of thumb from the table, recent form and goals. It is not a prediction and it does not know injuries or line-ups.</p>
+      ${tray}`;
     const box = $("pick");
-    box.querySelectorAll("[data-mode]").forEach((x) => { x.onclick = () => { mode = x.dataset.mode; renderPicks(); }; });
-    box.querySelectorAll("[data-band]").forEach((x) => { x.onclick = () => { band = x.dataset.band === "all" ? "all" : +x.dataset.band; renderPicks(); }; });
     box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });
-    box.querySelectorAll("[data-game]").forEach((x) => { x.onclick = () => openBuilder(soon[+x.dataset.game]); });
-    box.querySelectorAll("[data-other]").forEach((x) => { x.onclick = () => showView("bet"); });
-    box.querySelectorAll("[data-idea]").forEach((x) => {
-      x.onclick = () => {
-        const c = list[+x.dataset.idea];
-        if (mode === "package") { toggleSlip(c); renderPicks(); return; }
-        openBuilder(c.e); draftLegs = [c.sel]; renderDraft();
-      };
-    });
-    box.querySelectorAll("[data-fill]").forEach((x) => { x.onclick = () => { const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; }; slip = P.buildPackage(list.filter((c) => rank(c) >= 0).sort((x, y) => rank(y) - rank(x)), 3) || []; renderPicks(); }; });
+    box.querySelectorAll("[data-why]").forEach((x) => { x.onclick = (ev) => { ev.stopPropagation(); const c = list[+x.dataset.why], k = pickKey(c) + c.sel.label; whyOpen = whyOpen === k ? "" : k; renderPicks(); }; });
+    box.querySelectorAll("[data-idea]").forEach((x) => { x.onclick = () => { toggleSlip(list[+x.dataset.idea]); renderPicks(); }; });
+    box.querySelectorAll("[data-fill]").forEach((x) => { x.onclick = () => { slip = P.buildPackage(best.slice().sort((a, b) => rankOf(b) - rankOf(a)), 3) || []; renderPicks(); }; });
     box.querySelectorAll("[data-clear]").forEach((x) => { x.onclick = () => { slip = []; renderPicks(); }; });
     box.querySelectorAll("[data-pkgplan]").forEach((x) => { x.onclick = () => placePackage(+x.dataset.pkgplan); });
   }
@@ -617,7 +616,7 @@
     }
     return { bank, won, lost, pending };
   }
-  document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; renderPicks(); showView(b.dataset.view); }; });
+  document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; renderPicks(); renderResults(); showView(b.dataset.view); }; });
   // What is happening with each game of a bet, from the same feed the app settles with.
   function betView(bet, matches) {
     return (bet.selections || []).map((s) => {
@@ -644,7 +643,7 @@
   function renderPlans() {
     const plans = loadPlans();
     const standalone = typeof matchMedia === "function" && (matchMedia("(display-mode: standalone)").matches || navigator.standalone);
-    const hint = standalone ? "" : `<div class="hint"><b>Use it like an app.</b> iPhone: Share, then “Add to Home Screen”. Android: menu ⋮, then “Add to Home screen”. Do this first, then place your bets.</div>`;
+    const hint = standalone ? "" : `<div class="hint"><b>Tip:</b> add this page to your Home Screen (Share, then “Add to Home Screen”) and always open it from there. Your bets are kept on this phone.</div>`;
     $("plans").innerHTML = hint + STAKES.map((s) => {
       const plan = plans[s], st = planState(s, plan), t = plan.target;
       const chance = (n) => Math.round(Math.pow(1 / t, n) * 100);
@@ -663,20 +662,14 @@
                 ${views.some((v) => v.nf) ? `<div class="pend-hand">Can't settle it automatically? <button class="link-btn inline" data-hand="${s}|won">I won</button> · <button class="link-btn inline" data-hand="${s}|lost">I lost</button></div>` : ""}
               </div>`;
             })()
-          : `<button class="place-btn" data-planbet="${s}">Add a bet · ${usd(st.bank)}</button>`;
+          : `<button class="place-btn" data-planbet="${s}">Choose a bet · ${usd(st.bank)}</button>`;
       return `<article class="plan ${st.lost ? "is-lost" : ""}">
         <header class="plan-head">
           <div><div class="plan-name">$${s} plan</div><div class="plan-bank">${usd(st.bank)}</div></div>
-          <div class="seg">${TARGETS.map((x) => `<button class="${x === t ? "active" : ""}" data-plan="${s}" data-target="${x}">${x.toFixed(2)}</button>`).join("")}</div>
+          <div class="plan-won">${st.won ? st.won + (st.won === 1 ? " win" : " wins") + " in a row" : "Not started"}</div>
         </header>
-        <div class="plan-dots">${dots}</div>
-        <div class="plan-stats">
-          <div><b>${st.won}</b><span>wins in a row</span></div>
-          <div><b>${usd(s * Math.pow(t, 10)).replace(/\.\d+$/, "")}</b><span>after 10 wins</span></div>
-          <div><b>${chance(10)}%</b><span>chance of 10</span></div>
-        </div>
         ${state}
-        ${plan.bets.length ? `<details class="plan-hist"><summary>Bets so far (${plan.bets.length}) · started with ${usd(s)}</summary>${plan.bets.map((b) => {
+        ${plan.bets.length > (st.pending ? 1 : 0) ? `<details class="plan-hist"><summary>Earlier bets (${plan.bets.length - (st.pending ? 1 : 0)})</summary>${plan.bets.filter((b) => b !== st.pending).map((b) => {
           const e = effectiveResult(b, lastMatches);
           const out = e.result === "won" ? `<b class="w">Won ${usd(e.ret)}</b>` : e.result === "lost" ? `<b class="l">Lost ${usd(b.stake)}</b>` : `<b>Waiting</b>`;
           const what = b.package ? "Package: " + b.selections.map((l) => l.label).join(" + ") : b.match + ": " + b.selections.map((l) => l.label).join(" + ");
@@ -687,15 +680,30 @@
         ${plan.bets.length ? `<button class="link-btn" data-planreset="${s}">Start again</button>` : ""}
       </article>`;
     }).join("");
-    $("plans").querySelectorAll("[data-target]").forEach((b) => { b.onclick = () => { const p = loadPlans(); p[b.dataset.plan].target = +b.dataset.target; savePlans(p); renderPlans(); }; });
     $("plans").querySelectorAll("[data-hand]").forEach((b) => { b.onclick = () => {
       const [stake, res] = b.dataset.hand.split("|"), p = loadPlans(), bets = p[stake].bets, bet = bets[bets.length - 1];
       if (!bet || !confirm("Mark this bet as " + res.toUpperCase() + "? This is final.")) return;
       bet.result = res; bet.returnAmount = res === "won" ? Math.round(bet.stake * bet.odds * 100) / 100 : 0;
-      savePlans(p); renderPlans();
+      savePlans(p); renderPlans(); renderResults();
     }; });
-    $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); }; });
-    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; band = loadPlans()[planFor].target; dayOff = 0; renderPicks(); showView("picks"); }; });
+    $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); renderResults(); }; });
+    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; dayOff = 0; renderPicks(); showView("picks"); }; });
+  }
+  // Results: every plan's finished and waiting bets, newest first, with a short total.
+  function renderResults() {
+    const el = $("planResults"); if (!el) return;
+    const plans = loadPlans(), rows = [];
+    STAKES.forEach((s) => plans[s].bets.forEach((b) => rows.push({ s, b, e: effectiveResult(b, lastMatches) })));
+    const won = rows.filter((r) => r.e.result === "won"), lost = rows.filter((r) => r.e.result === "lost");
+    const net = won.reduce((a, r) => a + (r.e.ret - r.b.stake), 0) - lost.reduce((a, r) => a + r.b.stake, 0);
+    rows.sort((x, y) => (y.b.date || "").localeCompare(x.b.date || "") || y.b.leg - x.b.leg);
+    el.innerHTML = !rows.length ? `<div class="hint">Nothing yet. Choose a bet in Today and it will show up here.</div>` : `
+      <div class="res-sum"><div><b>${won.length}</b><span>won</span></div><div><b>${lost.length}</b><span>lost</span></div><div><b class="${net < 0 ? "neg" : "pos"}">${net < 0 ? "-" : "+"}${usd(Math.abs(net))}</b><span>so far</span></div></div>
+      ${rows.map(({ s, b, e }) => {
+        const views = betView(b, lastMatches), when = b.date ? new Date(b.date + "T12:00:00").toLocaleDateString([], { day: "numeric", month: "short" }) : "";
+        const out = e.result === "won" ? `<b class="w">Won ${usd(e.ret)}</b>` : e.result === "lost" ? `<b class="l">Lost ${usd(b.stake)}</b>` : `<b>Waiting</b>`;
+        return `<div class="hist-row"><div class="hr-top"><b>${b.package ? "Package · " + views.length + " games" : (views[0] ? views[0].label : b.match)}</b>${out}</div><small>$${s} plan · ${when} · stake ${usd(b.stake)} at ${b.odds.toFixed(2)}</small><div class="hist-legs">${legRows(views)}</div></div>`;
+      }).join("")}`;
   }
   function showView(v) {
     document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
@@ -866,6 +874,7 @@
       closeModal();
       planFor = null;
       renderPlans();
+      renderResults();
       showView("plans");
       return;
     }

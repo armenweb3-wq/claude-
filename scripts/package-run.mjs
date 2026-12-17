@@ -12,6 +12,7 @@ const P = globalThis.Picks, T = globalThis.Teams, A = globalThis.Analysis;
 const round2 = (n) => Math.round(n * 100) / 100;
 const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const plain = (sel) => sel.type === "over_goals" ? `${Math.ceil(sel.line)} or more goals in the game` : sel.type === "under_goals" ? `${Math.floor(sel.line)} or fewer goals in the game` : sel.label;
 export const START = 100, TARGET = 10;
 export const emptyRun = () => ({ start: START, target: TARGET, run: 1, bets: [], history: [] });
 
@@ -41,10 +42,10 @@ export async function advancePackageRun(st, { odds, matches, analysis, now, tz =
     pending.returnAmount = r === "won" ? round2(pending.stake * pending.odds) : r === "void" ? pending.stake : 0;
     pending.settled = now.toISOString();
     const wins = winsOf(run), done = r === "lost" || wins >= run.target;
-    const head = r === "won" ? `✅ <b>WON</b> · AI package run, round ${pending.leg}` : r === "void" ? `➖ <b>NO RESULT FOUND</b> · round ${pending.leg}, stake back` : `❌ <b>LOST</b> · AI package run, round ${pending.leg}`;
-    const lines = [head, ...pending.selections.map((l) => `${legResult(l, T.findMatch(l.match, matches)) === true ? "✅" : legResult(l, T.findMatch(l.match, matches)) === false ? "❌" : "⏳"} ${esc(l.label)}`)];
-    if (r === "won") lines.push("", wins >= run.target ? `🏆 <b>${wins} wins in a row. ${usd(bankOf(run))} from ${usd(run.start)}.</b> A new run starts.` : `Bank is now <b>${usd(bankOf(run))}</b> (${wins} of ${run.target}).`);
-    else if (r === "lost") lines.push("", `The run ends at ${wins} win${wins === 1 ? "" : "s"}. A new run starts from ${usd(run.start)}.`);
+    const head = r === "won" ? `✅ <b>WON</b> · AI run, bet ${pending.leg}` : r === "void" ? `➖ <b>No result found</b> · bet ${pending.leg}, stake back` : `❌ <b>LOST</b> · AI run, bet ${pending.leg}`;
+    const lines = [head, ...pending.selections.map((l) => `${legResult(l, T.findMatch(l.match, matches)) === true ? "✅" : legResult(l, T.findMatch(l.match, matches)) === false ? "❌" : "⏳"} ${esc(plain(l))}`)];
+    if (r === "won") lines.push("", wins >= run.target ? `🏆 <b>${wins} wins in a row! ${usd(bankOf(run))} from ${usd(run.start)}.</b> A new run starts.` : `You now have <b>${usd(bankOf(run))}</b> (${wins} of ${run.target} wins).`);
+    else if (r === "lost") lines.push("", `The run is over at ${wins} win${wins === 1 ? "" : "s"}. A new run starts from ${usd(run.start)}.`);
     await out(lines.join("\n"), pending.msgId);
     if (done) { run.history.push({ run: run.run, wins, bank: bankOf(run), bets: run.bets }); run.history = run.history.slice(-5); run.run++; run.bets = []; }
   }
@@ -62,9 +63,9 @@ export async function advancePackageRun(st, { odds, matches, analysis, now, tz =
   const bet = { leg: run.bets.length + 1, date: now.toISOString().slice(0, 10), package: true, match: "Package: " + pkg.map((c) => c.e.home + " v " + c.e.away).join(" + "),
     kickoff, selections: pkg.map((c) => c.sel), stake: bank, odds: odd, result: "pending", returnAmount: 0 };
   const when = (iso) => new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: tz }) + (tz === "UTC" ? " UTC" : "");
-  const text = [`🎯 <b>AI package run · round ${bet.leg} of ${run.target}</b>`, `Stake <b>${usd(bank)}</b> · ${pkg.length} games · odds <b>${odd.toFixed(2)}</b> · returns ${usd(bank * odd)} if all win`, "",
-    ...pkg.map((c) => { const r = analysis ? A.assess(c.sel, c.e, analysis) : null; return `• <b>${esc(c.sel.label)}</b> · ${c.price.toFixed(2)}\n   ${esc(c.e.home)} v ${esc(c.e.away)} · ${when(c.e.commence)}${r ? ` · ${{ good: "Good", ok: "OK", risky: "Risky" }[r.level]}` : ""}`; }),
-    "", "All games must win. One miss ends the run."].join("\n");
+  const text = [`🎯 <b>AI run · bet ${bet.leg} of ${run.target}</b>`, `Put <b>${usd(bank)}</b> on these ${pkg.length} games together.`, `Odds <b>${odd.toFixed(2)}</b>. If all ${pkg.length} win you get <b>${usd(bank * odd)}</b>.`, "",
+    ...pkg.map((c, i) => `${i + 1}. <b>${esc(plain(c.sel))}</b>\n    ${esc(c.e.home)} v ${esc(c.e.away)} · ${when(c.e.commence)}`),
+    "", bet.leg === 1 ? `If one loses, the run ends and starts again from ${usd(run.start)}.` : "If one loses, the run ends."].join("\n");
   bet.msgId = await out(text);
   run.bets.push(bet);
 }

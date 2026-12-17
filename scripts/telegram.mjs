@@ -24,7 +24,7 @@ const P = globalThis.Picks, T = globalThis.Teams;
 const STATE_FILE = new URL("../telegram-state.json", import.meta.url);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const LEAGUES = { soccer_epl: "Premier League", soccer_uefa_champs_league: "Champions League", soccer_spain_la_liga: "La Liga", soccer_germany_bundesliga: "Bundesliga", soccer_italy_serie_a: "Serie A" };
-const DISCLAIMER = "Good / OK / Risky is a rule of thumb from table, form and goals. No injuries or line-ups. None of these is certain. 18+.";
+const DISCLAIMER = "Nothing here is certain. 18+.";
 
 export const emptyState = () => ({ hello: false, lastSignalDay: "", lastRecapDay: "", lastWeeklyDay: "", tally: { won: 0, lost: 0 }, record: { since: "", good: { won: 0, lost: 0 }, ok: { won: 0, lost: 0 }, risky: { won: 0, lost: 0 }, none: { won: 0, lost: 0 }, package: { won: 0, lost: 0 } }, signals: {} });
 
@@ -32,37 +32,43 @@ const fmtTime = (iso, tz) => new Date(iso).toLocaleString("en-GB", { weekday: "s
 const dayKey = (d) => d.toISOString().slice(0, 10);
 
 // ---- morning picks ----
+export const plain = (sel) => sel.type === "over_goals" ? `${Math.ceil(sel.line)} or more goals in the game` : sel.type === "under_goals" ? `${Math.floor(sel.line) + 0} or fewer goals in the game` : sel.label;
+
 export function buildSignals(odds, now, tz = "UTC", analysis = null) {
-  const A = globalThis.Analysis, LV = { good: "Good", ok: "OK", risky: "Risky" };
+  const A = globalThis.Analysis, DOT = { good: "🟢 Good", ok: "🟡 OK", risky: "🔴 Risky" };
   const readOf = (c) => (analysis ? A.assess(c.sel, c.e, analysis) : null);
   const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   const end = new Date(now); end.setUTCDate(end.getUTCDate() + 2); end.setUTCHours(0, 0, 0, 0);   // today and tomorrow
   const events = ((odds && odds.sports && odds.sports.football) || [])
     .filter((e) => new Date(e.commence) > now && new Date(e.commence) < end);
-  const day = dayKey(now), items = [], lines = [];
+  const day = dayKey(now), items = [], shown = [], seen = new Set();   // one pick per game, across both price bands
   for (const band of [1.2, 1.4]) {
-    const cands = P.betsInBand(events, band), seen = new Set(), picks = [];
+    const cands = P.betsInBand(events, band), picks = [];
     for (const c of cands) { const k = P.gameKey(c.e); if (seen.has(k)) continue; seen.add(k); picks.push(c); if (picks.length === 3) break; }
-    if (!picks.length) continue;
-    lines.push(`<b>Near ${band.toFixed(2)}</b>`);
     picks.forEach((c, i) => {
       items.push({ id: `${day}-s${band}-${i + 1}`, kind: "single", odds: c.price, legs: [c.sel], level: (readOf(c) || {}).level || "none" });
-      lines.push(`${i + 1}. <b>${esc(c.sel.label)}</b> · ${c.price.toFixed(2)} (about ${Math.round(100 / c.price)}%)`,
-        `    ${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}`);
-      const r = readOf(c);
-      if (r) lines.push(`    <b>${LV[r.level]}</b> · ${esc(r.notes.slice(0, 3).join(" · "))}`);
+      shown.push(c);
     });
-    lines.push("");
   }
+  shown.sort((x, y) => rank(y) - rank(x) || new Date(x.e.commence) - new Date(y.e.commence));
+  const lines = [];
+  shown.forEach((c, i) => {
+    const r = readOf(c);
+    lines.push(`${i + 1}. <b>${esc(plain(c.sel))}</b>`,
+      `    ${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}`,
+      `    Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`);
+    if (r && r.notes[0]) lines.push(`    <i>${esc(r.notes[0])}</i>`);
+    lines.push("");
+  });
   const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0).sort((x, y) => rank(y) - rank(x)), 3);
   if (pkg) {
     const o = P.combined(pkg);
     items.push({ id: `${day}-pkg-1`, kind: "package", odds: o, legs: pkg.map((c) => c.sel) });
-    lines.push(`<b>Package · ${pkg.length} games · odds ${o.toFixed(2)}</b> (about ${P.chance(pkg)}% to win)`);
-    pkg.forEach((c) => lines.push(`• ${esc(c.sel.label)} · ${c.price.toFixed(2)} (${esc(c.e.home)} v ${esc(c.e.away)}, ${fmtTime(c.e.commence, tz)})`));
-    lines.push("All games must win.", "");
+    lines.push(`📦 <b>${pkg.length} games together</b> · odds <b>${o.toFixed(2)}</b>`, `All ${pkg.length} must win.`);
+    pkg.forEach((c) => lines.push(`• ${esc(plain(c.sel))} (${esc(c.e.home)} v ${esc(c.e.away)}, ${fmtTime(c.e.commence, tz)})`));
+    lines.push("");
   }
-  const head = `☀️ <b>Good morning! Matchday picks · ${new Date(now).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: tz })}</b>`;
+  const head = `☀️ <b>Today's picks</b> · ${new Date(now).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: tz })}`;
   if (!items.length) {
     // prices exist but nothing near our targets: say so once; no prices at all: stay quiet
     return events.length ? { items: [], text: `${head}\n\nNothing is priced near 1.20 or 1.40 today. No picks, back tomorrow.` } : null;
@@ -70,7 +76,6 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null) {
   return { items, text: [head, "", ...lines, `<i>${DISCLAIMER}</i>`].join("\n") };
 }
 
-// ---- results ----
 const gameOf = (leg, matches) => T.findMatch(leg.match, matches, leg.kickoff);
 // "won" | "lost" | null (still waiting). A package loses as soon as one game misses.
 export function settle(sig, matches) {
@@ -110,7 +115,7 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
   const day = dayKey(now);
   try {
     if (!st.hello) {
-      await out("⚽ <b>Matchday signals are on.</b>\nEach morning you get the day's picks. When a bet is decided, the result comes as a reply under it. In the evening, a recap.");
+      await out("⚽ <b>Matchday is on.</b>\nEvery morning: the day's picks.\nWhen a game is finished, the result comes as a reply under the pick.\nIn the evening: a short summary.");
       st.hello = true;
     }
 

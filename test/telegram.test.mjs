@@ -15,8 +15,8 @@ test("first run: hello, then a good-morning message with singles and a package",
   const f = fake();
   const r = await run({ odds, matches: [], state: emptyState(), now, send: f.send });
   assert.equal(f.sent.length, 2);
-  assert.match(f.sent[1], /Good morning/); assert.match(f.sent[1], /Near 1\.20/); assert.match(f.sent[1], /Near 1\.40/); assert.match(f.sent[1], /Package · 3 games · odds 1\.80/);
-  assert.equal(Object.keys(r.state.signals).length, 3 + 3 + 1);
+  assert.match(f.sent[1], /Today's picks/); assert.match(f.sent[1], /1\. <b>/); assert.match(f.sent[1], /3 games together<\/b> · odds <b>1\.80/);
+  assert.equal(Object.keys(r.state.signals).length, 3 + 1);   // one pick per game, then the package
 });
 
 test("a second run the same morning sends nothing", async () => {
@@ -47,9 +47,9 @@ test("results are replies under the morning message, one per decided bet, and on
   const first = await morning(), f = fake(), later = new Date(now.getTime() + 20 * 3600000);
   const r = await run({ odds, matches: allWon, state: first.state, now: later, send: f.send });
   const results = f.sent.filter((t) => /WON|LOST/.test(t));
-  assert.equal(results.length, 7);
+  assert.equal(results.length, 4);
   const morningId = first.state.signals[Object.keys(first.state.signals)[0]].msgId;
-  f.replies.slice(0, 7).forEach((x) => assert.equal(x, morningId));
+  f.replies.slice(0, 4).forEach((x) => assert.equal(x, morningId));
   assert.ok(f.sent.some((t) => /✅ <b>WON<\/b> · Package of 3 games · 1\.80/.test(t)));
   assert.ok(r.state.tally.won >= 1);
   const again = fake();
@@ -105,7 +105,8 @@ test("message text is escaped", () => {
 });
 
 test("with analysis, each pick gets a Good / OK / Risky line, and risky legs stay out of the package", async () => {
-  const mk = (id, name, pos, form) => ({ id: String(id), name, short: name, comp: "PL", domestic: true, position: pos, of: 20, played: 20, points: 60 - pos * 2, toTop: pos, toTop4: 0, toSafety: 10, form, formPts: form.reduce((a, r) => a + (r === "W" ? 3 : r === "D" ? 1 : 0), 0), gfpg: 2, gapg: 1 });
+  const mk = (id, name, pos, form) => ({ id: String(id), name, short: name, comp: "PL", domestic: true, position: pos, of: 20, played: 20, points: 60 - pos * 2, toTop: pos, toTop4: 0, toSafety: 10, form, formPts: form.reduce((a, r) => a + (r === "W" ? 3 : r === "D" ? 1 : 0), 0), gfpg: 2, gapg: 1,
+    home: form[0] === "W" ? { p: 10, w: 8, d: 1, l: 1, gf: 22, ga: 6 } : { p: 10, w: 2, d: 2, l: 6, gf: 8, ga: 18 }, away: form[0] === "W" ? { p: 10, w: 6, d: 2, l: 2, gf: 16, ga: 9 } : { p: 10, w: 1, d: 2, l: 7, gf: 6, ga: 20 } });
   const teams = { 1: mk(1, "Alpha FC", 1, ["W","W","W","W","W"]), 2: mk(2, "Beta FC", 18, ["L","L","L","L","L"]), 3: mk(3, "Gamma FC", 3, ["L","L","L","L","L"]), 4: mk(4, "Delta FC", 2, ["W","W","W","W","W"]), 5: mk(5, "Eps FC", 2, ["W","W","D","W","W"]), 6: mk(6, "Zeta FC", 15, ["L","D","L","L","D"]) };
   const analysis = { teams, byKey: { "alpha": "1", "beta": "2", "gamma": "3", "delta": "4", "eps": "5", "zeta": "6" } };
   const s = buildSignals(odds, now, "UTC", analysis);
@@ -133,7 +134,7 @@ test("the AI package run places a package, settles it, and compounds the bank", 
   const a = await run({ odds, matches: [], state: st0, now, packageRun: true, send: f.send });
   const run1 = a.state.packageRun;
   assert.equal(run1.bets.length, 1); assert.ok(run1.bets[0].selections.length >= 2); assert.equal(run1.bets[0].stake, 100);
-  assert.match(f.sent[f.sent.length - 1], /AI package run · round 1 of 10/);
+  assert.match(f.sent[f.sent.length - 1], /AI run · bet 1 of 10/);
   const b = await run({ odds: later(), matches: allWon, state: a.state, now: new Date(now.getTime() + 12 * 3600000), packageRun: true, send: f.send });
   const r = b.state.packageRun;
   assert.equal(r.bets[0].result, "won"); assert.equal(bankOf(r), Math.round(100 * r.bets[0].odds * 100) / 100);

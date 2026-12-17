@@ -844,6 +844,22 @@
     alert("Saved on THIS phone only (not shared with friends yet).\n\nTo publish it to the group, send this line to your AI chat:\n\n" + line);
   }
 
+  // ---- Refresh + "new version" notice (for people who added the page to their Home Screen) ----
+  const reloadFresh = () => { location.href = location.pathname + "?r=" + Date.now(); };
+  const myVersion = (Array.from(document.scripts || []).find((x) => /app\.js/.test(x.src || "")) || {}).src?.match(/v=(\d+)/)?.[1];
+  async function checkVersion() {
+    try {
+      const html = await (await fetch("./index.html?c=" + Date.now(), { cache: "no-store" })).text();
+      const latest = (html.match(/app\.js\?v=(\d+)/) || [])[1];
+      if (latest && myVersion && latest !== myVersion) $("updateBar").hidden = false;
+    } catch {}
+  }
+  $("refreshBtn").onclick = reloadFresh;
+  $("updateNow").onclick = reloadFresh;
+  if (document.addEventListener) document.addEventListener("visibilitychange", () => { if (!document.hidden) checkVersion(); });
+  setInterval(checkVersion, 10 * 60 * 1000);
+  checkVersion();
+
   // ---- Restart button ----
   function doRestart() {
     const raw = prompt("New run — starting bankroll (" + cur + ")?", "340");

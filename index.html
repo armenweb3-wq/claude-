@@ -20,12 +20,14 @@
   <link rel="stylesheet" href="styles.css?v=42" />
 </head>
 <body>
+  <div id="updateBar" class="updatebar" hidden><span>A new version is ready.</span><button id="updateNow">Refresh</button></div>
   <!-- top app bar -->
   <div class="appbar">
     <div class="appbar-inner">
       <button id="menuBtn" class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="brand">Matchday</div>
       <span id="feedHealth" class="feedhealth" title="Scores feed freshness"></span>
+      <button id="refreshBtn" class="refresh-btn" aria-label="Refresh the app" title="Refresh">⟳</button>
     </div>
   </div>
 
@@ -181,9 +183,9 @@
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=43"></script>
-  <script src="lib/picks.js?v=43"></script>
-  <script src="data.js?v=43"></script>
-  <script src="app.js?v=43"></script>
+  <script src="lib/teams.js?v=44"></script>
+  <script src="lib/picks.js?v=44"></script>
+  <script src="data.js?v=44"></script>
+  <script src="app.js?v=44"></script>
 </body>
 </html>

@@ -281,3 +281,27 @@ button { touch-action: manipulation; }
 .price small { font-size: .68rem; color: var(--muted); font-weight: 500; }
 .fine { font-size: .76rem; color: var(--muted); margin: 0 0 12px; }
 .link-btn.inline { display: inline; margin: 0; padding: 0; font-size: inherit; color: inherit; }
+
+.modebar { display: flex; justify-content: center; margin: 0 0 12px; }
+.modebar .seg { width: 100%; } .modebar .seg button { flex: 1; }
+.gamebtn.picked { border-color: var(--accent); background: #ecfdf5; box-shadow: 0 0 0 2px rgba(16,185,129,.25); }
+.slip { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); margin-top: 14px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(15,23,42,.18); padding: 12px 14px; z-index: 20; max-height: 60vh; overflow: auto; }
+.slip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: .9rem; }
+.slip-head span { font-size: .8rem; color: var(--muted); } .slip-head span b { color: var(--accent); }
+.slip-leg { display: flex; flex-wrap: wrap; justify-content: space-between; font-weight: 700; font-size: .88rem; padding: 5px 0; border-top: 1px solid var(--border); }
+.slip-leg span { color: var(--accent); } .slip-leg small { width: 100%; font-weight: 500; color: var(--muted); }
+.slip-empty { font-size: .85rem; color: var(--muted); padding: 4px 0 6px; }
+.slip-tools { display: flex; gap: 14px; margin: 6px 0 8px; }
+.slip .place-btn { margin-top: 6px; }
+.slip-tools .link-btn { margin: 0; }
+.slip .place-btn { padding: 11px; font-size: .92rem; }
+
+.daybar { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 8px; margin: 0 -2px 6px; scrollbar-width: none; }
+.daybar::-webkit-scrollbar { display: none; }
+.daybar .sporttab { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.daybar small { font-size: .65rem; opacity: .7; font-weight: 600; }
+.plan-hist { margin: 10px 0 0; font-size: .85rem; }
+.plan-hist summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+.hist-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+.hist-row small { color: var(--muted); } .hist-row b { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.hist-row b.w { color: var(--accent); } .hist-row b.l { color: #dc2626; }

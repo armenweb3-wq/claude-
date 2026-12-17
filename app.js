@@ -92,7 +92,7 @@
   }
   function evaluateBet(bet, matches) {
     const m = matchFor(bet, matches);
-    const legs = (bet.selections || []).map((s) => ({ label: typeof s === "string" ? s : s.label, state: legState(s, m) }));
+    const legs = (bet.selections || []).map((s) => ({ label: typeof s === "string" ? s : s.label, state: legState(s, s && s.match && bet.package ? globalThis.Teams.findMatch(s.match, matches, s.kickoff) : m) }));
     const hasMiss = legs.some((l) => l.state === "miss");
     const auto = legs.filter((l) => l.state !== "manual");
     const allAutoHit = auto.length > 0 && auto.every((l) => l.state === "hit");
@@ -313,44 +313,76 @@
     $("attemptSwitch").querySelectorAll(".attbtn").forEach((b) => { b.onclick = () => { viewIdx = +b.dataset.i; render(lastMatches); }; });
   }
 
-  // Today and tomorrow's bets priced near 1.20 or 1.40. Prices only: no form, injuries or line-ups.
-  const BANDS = { 1.2: [1.15, 1.29], 1.4: [1.33, 1.49] };
-  let band = 1.2;
-  function betsInBand(events, lo, hi) {
-    const out = [];
-    events.forEach((e) => {
-      const add = (price, label, extra) => { const p = +oddPrice(price); if (p >= lo && p <= hi) out.push({ e, price: p, sel: { label, ...extra } }); };
-      Object.entries(e.best || {}).forEach(([team, v]) => team === "Draw" ? add(v, "Draw", { type: "draw" }) : add(v, team + " to win", { type: "team_win", team }));
-      Object.entries(e.totals || {}).forEach(([line, t]) => {
-        if (t.over) add(t.over, `Over ${line} goals`, { type: "over_goals", line: +line });
-        if (t.under) add(t.under, `Under ${line} goals`, { type: "under_goals", line: +line });
-      });
+  // Today and tomorrow's bets priced near 1.20 or 1.40, plus a package (several games, one bet).
+  // Prices only: no form, injuries or line-ups. The picking itself lives in lib/picks.js.
+  const P = globalThis.Picks;
+  let band = 1.2, mode = "single", slip = [], dayOff = 0;
+  const dayStart = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
+  const pickKey = (c) => P.gameKey(c.e);
+  function toggleSlip(c) {
+    const same = slip.findIndex((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
+    slip = slip.filter((x) => pickKey(x) !== pickKey(c));   // one bet per game
+    if (same < 0) { if (slip.length >= 4) { alert("A package holds up to 4 games."); return; } slip.push(c); }
+  }
+  function placePackage(stake) {
+    const plans = loadPlans(), plan = plans[stake], st = planState(stake, plan);
+    if (slip.length < 2) { alert("Pick at least 2 games for a package."); return; }
+    if (st.lost || st.pending) { alert("This plan can't take a bet right now."); return; }
+    const odds = P.combined(slip);
+    plan.bets.push({
+      leg: plan.bets.length + 1, date: new Date().toISOString().slice(0, 10), package: true,
+      match: "Package: " + slip.map((c) => c.e.home + " v " + c.e.away).join(" + "),
+      kickoff: slip.map((c) => c.e.commence).sort().pop(),
+      selections: slip.map((c) => c.sel), stake: st.bank, odds, result: "pending", returnAmount: 0,
     });
-    return out.sort((x, y) => new Date(x.e.commence) - new Date(y.e.commence) || x.price - y.price);
+    savePlans(plans);
+    slip = []; mode = "single"; planFor = null;
+    renderPicks(); renderPlans(); showView("plans");
   }
   function renderPicks() {
-    const now = Date.now(), end = new Date(); end.setDate(end.getDate() + 1); end.setHours(23, 59, 59, 999);
+    const now = Date.now();
     const upcoming = ((odds && odds.sports && odds.sports.football) || []).filter((e) => new Date(e.commence).getTime() > now);
-    const soon = upcoming.filter((e) => new Date(e.commence) <= end);
-    const [lo, hi] = BANDS[band];
-    let list = betsInBand(soon, lo, hi), note = "";
-    if (!list.length) {
-      list = betsInBand(upcoming, lo, hi).slice(0, 15);
-      if (list.length) note = `<div class="hint">Nothing near ${band.toFixed(2)} today or tomorrow. These are the next ones coming.</div>`;
-    }
-    const rows = list.map((c, i) => `<button class="gamebtn" data-idea="${i}">
+    const inDay = (n) => upcoming.filter((e) => { const t = new Date(e.commence); return t >= dayStart(n) && t < dayStart(n + 1); });
+    const soon = inDay(dayOff), all = band === "all";
+    const list = all ? [] : P.betsInBand(soon, band), note = "";
+    slip = slip.filter((c) => upcoming.some((e) => P.gameKey(e) === pickKey(c)));   // drop games that have started
+    const isPicked = (c) => slip.some((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
+    const rows = all ? soon.map((e, i) => `<button class="gamebtn" data-game="${i}"><span><span class="g-teams">${e.home} <span class="sub">v</span> ${e.away}</span><span class="g-meta">${fmtKick(e.commence)}${LEAGUES[e.sportKey] ? " · " + LEAGUES[e.sportKey] : ""}${e.best ? " · " + bestOddsStr(e.best) : ""}</span></span><span class="go">＋ bet</span></button>`).join("") : list.map((c, i) => `<button class="gamebtn ${isPicked(c) ? "picked" : ""}" data-idea="${i}">
         <span><span class="g-teams">${c.sel.label}</span>
         <span class="g-meta">${c.e.home} v ${c.e.away}<br>${fmtKick(c.e.commence)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}</span></span>
-        <span class="price"><b>${c.price.toFixed(2)}</b><small>about ${Math.round(100 / c.price)}%</small></span>
+        <span class="price"><b>${c.price.toFixed(2)}</b><small>${mode === "package" ? (isPicked(c) ? "in package" : "tap to add") : "about " + Math.round(100 / c.price) + "%"}</small></span>
       </button>`).join("");
-    $("pick").innerHTML = `<div class="sporttabs">${Object.keys(BANDS).map((k) => `<button class="sporttab ${+k === band ? "active" : ""}" data-band="${k}">Near ${(+k).toFixed(2)}</button>`).join("")}</div>
+    const plans = loadPlans();
+    const open = STAKES.filter((s) => { const st = planState(s, plans[s]); return !st.lost && !st.pending && (!planFor || s === planFor); });
+    const slipBox = mode !== "package" ? "" : `<div class="slip">
+        <div class="slip-head"><b>Package${slip.length ? ` · ${slip.length} game${slip.length > 1 ? "s" : ""}` : ""}</b>${slip.length > 1 ? `<span>odds <b>${P.combined(slip).toFixed(2)}</b> · about ${P.chance(slip)}% to win</span>` : ""}</div>
+        ${slip.length ? slip.map((c) => `<div class="slip-leg">${c.sel.label} <span>${c.price.toFixed(2)}</span><small>${c.e.home} v ${c.e.away}</small></div>`).join("") : `<div class="slip-empty">Tap 2 to 4 bets from different games.</div>`}
+        <div class="slip-tools"><button class="link-btn" data-fill>Build one for me</button>${slip.length ? `<button class="link-btn" data-clear>Clear</button>` : ""}</div>
+        ${slip.length > 1 ? (open.length ? open.map((s) => `<button class="place-btn" data-pkgplan="${s}">Put in the $${s} plan · stake ${usd(planState(s, plans[s]).bank)}</button>`).join("") : `<div class="hint">No plan can take a bet right now.</div>`) : ""}
+        <p class="fine">More games means a bigger price, but every game must win. One miss loses it all.</p>
+      </div>`;
+    $("pick").innerHTML = `<div class="modebar"><div class="seg">${[["single", "Single bet"], ["package", "Package"]].map(([k, l]) => `<button class="${mode === k ? "active" : ""}" data-mode="${k}">${l}</button>`).join("")}</div></div>
+      <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}<small>${inDay(n).length}</small></button>`).join("")}</div>
+      <div class="sporttabs">${Object.keys(P.BANDS).map((k) => `<button class="sporttab ${+k === band ? "active" : ""}" data-band="${k}">Near ${(+k).toFixed(2)}</button>`).join("")}<button class="sporttab ${all ? "active" : ""}" data-band="all">All games</button></div>
       <p class="fine">Listed by kick-off time, from bookmaker prices only. It does not look at injuries or line-ups. The % is what the price implies, and none of these is certain.</p>
-      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap a bet, or <button class="link-btn inline" data-other>choose another game</button>.</div>` : ""}
-      ${note}${rows || `<div class="hint">No games with prices yet. They update once a day.</div>`}`;
-    const other = $("pick").querySelectorAll("[data-other]");
-    other.forEach((x) => { x.onclick = () => showView("bet"); });
-    $("pick").querySelectorAll("[data-band]").forEach((x) => { x.onclick = () => { band = +x.dataset.band; renderPicks(); }; });
-    $("pick").querySelectorAll("[data-idea]").forEach((x) => { x.onclick = () => { const c = list[+x.dataset.idea]; openBuilder(c.e); draftLegs = [c.sel]; renderDraft(); }; });
+      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. ${mode === "single" ? `Tap a bet, or <button class="link-btn inline" data-other>choose another game</button>.` : ""}</div>` : ""}
+      ${note}${rows || `<div class="hint">${all ? "No games with prices on this day." : "Nothing priced near " + band.toFixed(2) + " on this day."} Prices update through the day.</div>`}${slipBox}`;
+    const box = $("pick");
+    box.querySelectorAll("[data-mode]").forEach((x) => { x.onclick = () => { mode = x.dataset.mode; renderPicks(); }; });
+    box.querySelectorAll("[data-band]").forEach((x) => { x.onclick = () => { band = x.dataset.band === "all" ? "all" : +x.dataset.band; renderPicks(); }; });
+    box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });
+    box.querySelectorAll("[data-game]").forEach((x) => { x.onclick = () => openBuilder(soon[+x.dataset.game]); });
+    box.querySelectorAll("[data-other]").forEach((x) => { x.onclick = () => showView("bet"); });
+    box.querySelectorAll("[data-idea]").forEach((x) => {
+      x.onclick = () => {
+        const c = list[+x.dataset.idea];
+        if (mode === "package") { toggleSlip(c); renderPicks(); return; }
+        openBuilder(c.e); draftLegs = [c.sel]; renderDraft();
+      };
+    });
+    box.querySelectorAll("[data-fill]").forEach((x) => { x.onclick = () => { slip = P.buildPackage(list, 3) || []; renderPicks(); }; });
+    box.querySelectorAll("[data-clear]").forEach((x) => { x.onclick = () => { slip = []; renderPicks(); }; });
+    box.querySelectorAll("[data-pkgplan]").forEach((x) => { x.onclick = () => placePackage(+x.dataset.pkgplan); });
   }
   function firstCandidate() {
     const list = curated && curated.picks;
@@ -594,7 +626,7 @@
       const state = st.lost
         ? `<div class="verdict lost">Lost. Tap “Start again” to retry.</div>`
         : st.pending
-          ? `<div class="verdict wait">⏳ ${st.pending.match}<br><span>${st.pending.selections.map((l) => l.label).join(" + ")} · ${st.pending.odds.toFixed(2)}</span></div>`
+          ? `<div class="verdict wait">⏳ ${st.pending.package ? "Package of " + st.pending.selections.length + " games" : st.pending.match}<br><span>${st.pending.package ? st.pending.selections.map((l) => l.label + " (" + l.match.replace(" vs ", " v ") + ")").join("<br>") : st.pending.selections.map((l) => l.label).join(" + ")} · odds ${st.pending.odds.toFixed(2)}</span></div>`
           : `<button class="place-btn" data-planbet="${s}">Add a bet · ${usd(st.bank)}</button>`;
       return `<article class="plan ${st.lost ? "is-lost" : ""}">
         <header class="plan-head">
@@ -608,12 +640,18 @@
           <div><b>${chance(10)}%</b><span>chance of 10</span></div>
         </div>
         ${state}
+        ${plan.bets.length ? `<details class="plan-hist"><summary>Bets so far (${plan.bets.length}) · started with ${usd(s)}</summary>${plan.bets.map((b) => {
+          const e = effectiveResult(b, lastMatches);
+          const out = e.result === "won" ? `<b class="w">Won ${usd(e.ret)}</b>` : e.result === "lost" ? `<b class="l">Lost ${usd(b.stake)}</b>` : `<b>Waiting</b>`;
+          const what = b.package ? "Package: " + b.selections.map((l) => l.label).join(" + ") : b.match + ": " + b.selections.map((l) => l.label).join(" + ");
+          return `<div class="hist-row"><div>${what}</div><small>Stake ${usd(b.stake)} at ${b.odds.toFixed(2)}</small>${out}</div>`;
+        }).join("")}</details>` : ""}
         ${plan.bets.length ? `<button class="link-btn" data-planreset="${s}">Start again</button>` : ""}
       </article>`;
     }).join("");
     $("plans").querySelectorAll("[data-target]").forEach((b) => { b.onclick = () => { const p = loadPlans(); p[b.dataset.plan].target = +b.dataset.target; savePlans(p); renderPlans(); }; });
     $("plans").querySelectorAll("[data-planreset]").forEach((b) => { b.onclick = () => { if (!confirm("Start this plan again? Its bets are cleared from this phone.")) return; const p = loadPlans(); p[b.dataset.planreset].bets = []; savePlans(p); renderPlans(); }; });
-    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; band = loadPlans()[planFor].target; renderPicks(); showView("picks"); }; });
+    $("plans").querySelectorAll("[data-planbet]").forEach((b) => { b.onclick = () => { planFor = +b.dataset.planbet; band = loadPlans()[planFor].target; dayOff = 0; renderPicks(); showView("picks"); }; });
   }
   function showView(v) {
     document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
@@ -621,7 +659,7 @@
     window.scrollTo({ top: 0 });
   }
 
-  const SPORTS = [["football", "Football"], ["tennis", "Tennis"], ["basketball", "Basketball"], ["nfl", "NFL"], ["mma", "MMA"]];
+  const SPORTS = [["football", "Football"]];   // football only
   let sportView = "football";
   function fmtKick(iso) {
     if (!iso) return "";
@@ -666,9 +704,7 @@
   }
   function renderBuilder(matches) {
     // sport tab bar
-    $("sportTabs").innerHTML = SPORTS.map(([k, label]) =>
-      `<button class="sporttab ${sportView === k ? "active" : ""}" data-s="${k}">${label}</button>`).join("");
-    $("sportTabs").querySelectorAll(".sporttab").forEach((b) => { b.onclick = () => { sportView = b.dataset.s; renderBuilder(lastMatches); }; });
+    $("sportTabs").innerHTML = "";
 
     // events for the selected sport: from odds.json; football falls back to the live (WC) feed
     let events = (odds && odds.sports && odds.sports[sportView]) ? odds.sports[sportView].filter((e) => new Date(e.commence).getTime() > Date.now()) : [];

@@ -51,29 +51,30 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null) {
     });
   }
   shown.sort((x, y) => rank(y) - rank(x) || new Date(x.e.commence) - new Date(y.e.commence));
-  const lines = [];
-  shown.forEach((c, i) => {
-    const r = readOf(c);
-    lines.push(`${i + 1}. <b>${esc(plain(c.sel))}</b>`,
-      `    ${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}`,
-      `    Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`);
-    if (r && r.notes[0]) lines.push(`    <i>${esc(r.notes[0])}</i>`);
-    lines.push("");
+  const NEW = "🚨 <b>NEW SIGNAL!</b>";
+  const textOf = new Map();
+  shown.forEach((c) => {
+    const r = readOf(c), id = items.find((it) => it.legs[0] === c.sel).id;
+    textOf.set(id, [NEW, "", `<b>${esc(plain(c.sel))}</b>`, `${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}`,
+      `Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, ...(r && r.notes[0] ? [`<i>${esc(r.notes[0])}</i>`] : [])].join("\n"));
   });
   const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0).sort((x, y) => rank(y) - rank(x)), 3);
   if (pkg) {
-    const o = P.combined(pkg);
-    items.push({ id: `${day}-pkg-1`, kind: "package", odds: o, legs: pkg.map((c) => c.sel) });
-    lines.push(`📦 <b>${pkg.length} games together</b> · odds <b>${o.toFixed(2)}</b>`, `All ${pkg.length} must win.`);
-    pkg.forEach((c) => lines.push(`• ${esc(plain(c.sel))} (${esc(c.e.home)} v ${esc(c.e.away)}, ${fmtTime(c.e.commence, tz)})`));
-    lines.push("");
+    const o = P.combined(pkg), id = `${day}-pkg-1`;
+    items.push({ id, kind: "package", odds: o, legs: pkg.map((c) => c.sel) });
+    textOf.set(id, [NEW, "", `📦 <b>${pkg.length} games together</b> · odds <b>${o.toFixed(2)}</b>`, `All ${pkg.length} must win.`, "",
+      ...pkg.map((c) => `• ${esc(plain(c.sel))} (${esc(c.e.home)} v ${esc(c.e.away)}, ${fmtTime(c.e.commence, tz)})`)].join("\n"));
   }
+  // best-looking first, the package last; each signal is its own message so its result can reply right under it
+  const order = [...shown.map((c) => items.find((it) => it.legs[0] === c.sel).id), ...items.filter((it) => it.kind === "package").map((it) => it.id)];
+  items.sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id));
+  items.forEach((it) => { it.text = textOf.get(it.id); });
   const head = `☀️ <b>Today's picks</b> · ${new Date(now).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: tz })}`;
   if (!items.length) {
     // prices exist but nothing near our targets: say so once; no prices at all: stay quiet
     return events.length ? { items: [], text: `${head}\n\nNothing is priced near 1.20 or 1.40 today. No picks, back tomorrow.` } : null;
   }
-  return { items, text: [head, "", ...lines, `<i>${DISCLAIMER}</i>`].join("\n") };
+  return { items, text: head };
 }
 
 const gameOf = (leg, matches) => T.findMatch(leg.match, matches, leg.kickoff);
@@ -142,8 +143,13 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
     if (fresh && st.lastSignalDay !== day && now.getUTCHours() >= signalHour) {
       const sig = buildSignals(odds, now, tz, analysis);
       if (sig) {
-        const msgId = await out(sig.text);
-        sig.items.forEach((it) => { st.signals[it.id] = { ...it, sent: now.toISOString(), msgId, result: null }; });
+        if (!sig.items.length) await out(sig.text);
+        for (const it of sig.items) {   // one message per signal; one already sent (an earlier run broke off) is never sent twice
+          if (st.signals[it.id]) continue;
+          const { text, ...item } = it;
+          const msgId = await out(text);
+          st.signals[it.id] = { ...item, sent: now.toISOString(), msgId, result: null };
+        }
         st.lastSignalDay = day;
       }
     }

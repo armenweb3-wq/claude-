@@ -63,7 +63,7 @@ export async function advancePackageRun(st, { odds, matches, analysis, now, tz =
   const bet = { leg: run.bets.length + 1, date: now.toISOString().slice(0, 10), package: true, match: "Package: " + pkg.map((c) => c.e.home + " v " + c.e.away).join(" + "),
     kickoff, selections: pkg.map((c) => c.sel), stake: bank, odds: odd, result: "pending", returnAmount: 0 };
   const when = (iso) => new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: tz }) + (tz === "UTC" ? " UTC" : "");
-  const text = [`🎯 <b>AI run · bet ${bet.leg} of ${run.target}</b>`, `Put <b>${usd(bank)}</b> on these ${pkg.length} games together.`, `Odds <b>${odd.toFixed(2)}</b>. If all ${pkg.length} win you get <b>${usd(bank * odd)}</b>.`, "",
+  const text = [`🚨 <b>NEW SIGNAL!</b>`, "", `🎯 <b>AI run · bet ${bet.leg} of ${run.target}</b>`, `Put <b>${usd(bank)}</b> on these ${pkg.length} games together.`, `Odds <b>${odd.toFixed(2)}</b>. If all ${pkg.length} win you get <b>${usd(bank * odd)}</b>.`, "",
     ...pkg.map((c, i) => `${i + 1}. <b>${esc(plain(c.sel))}</b>\n    ${esc(c.e.home)} v ${esc(c.e.away)} · ${when(c.e.commence)}`),
     "", bet.leg === 1 ? `If one loses, the run ends and starts again from ${usd(run.start)}.` : "If one loses, the run ends."].join("\n");
   bet.msgId = await out(text);

@@ -14,9 +14,11 @@ const morning = async () => run({ odds, matches: [], state: emptyState(), now, s
 test("first run: hello, then a good-morning message with singles and a package", async () => {
   const f = fake();
   const r = await run({ odds, matches: [], state: emptyState(), now, send: f.send });
-  assert.equal(f.sent.length, 2);
-  assert.match(f.sent[1], /Today's picks/); assert.match(f.sent[1], /1\. <b>/); assert.match(f.sent[1], /3 games together<\/b> · odds <b>1\.80/);
-  assert.equal(Object.keys(r.state.signals).length, 3 + 1);   // one pick per game, then the package
+  assert.equal(f.sent.length, 1 + 3 + 1);   // the welcome, then one message per signal: three picks and the package
+  f.sent.slice(1).forEach((m) => assert.match(m, /^🚨 <b>NEW SIGNAL!<\/b>/));
+  assert.match(f.sent[4], /3 games together<\/b> · odds <b>1\.80/);
+  assert.equal(Object.keys(r.state.signals).length, 3 + 1);
+  assert.equal(new Set(Object.values(r.state.signals).map((s) => s.msgId)).size, 4, "every signal has its own message to reply under");
 });
 
 test("a second run the same morning sends nothing", async () => {
@@ -48,8 +50,8 @@ test("results are replies under the morning message, one per decided bet, and on
   const r = await run({ odds, matches: allWon, state: first.state, now: later, send: f.send });
   const results = f.sent.filter((t) => /WON|LOST/.test(t));
   assert.equal(results.length, 4);
-  const morningId = first.state.signals[Object.keys(first.state.signals)[0]].msgId;
-  f.replies.slice(0, 4).forEach((x) => assert.equal(x, morningId));
+  const ids = Object.values(first.state.signals).map((s) => s.msgId).sort();
+  assert.deepEqual(f.replies.filter(Boolean).sort(), ids, "each result is a reply under its own signal");
   assert.ok(f.sent.some((t) => /✅ <b>WON<\/b> · Package of 3 games · 1\.80/.test(t)));
   assert.ok(r.state.tally.won >= 1);
   const again = fake();
@@ -100,8 +102,8 @@ test("a failed send keeps what already went out", async () => {
 
 test("message text is escaped", () => {
   const o = { updatedAt: now.toISOString(), sports: { football: [ev("A<b>", "B&C", 1.22, 1.41, 5)] } };
-  const s = buildSignals(o, now);
-  assert.ok(!s.text.includes("A<b>")); assert.match(s.text, /A&lt;b&gt;/);
+  const all = buildSignals(o, now).items.map((i) => i.text).join("\n");
+  assert.ok(!all.includes("A<b>")); assert.match(all, /A&lt;b&gt;/);
 });
 
 test("with analysis, each pick gets a Good / OK / Risky line, and risky legs stay out of the package", async () => {
@@ -110,7 +112,8 @@ test("with analysis, each pick gets a Good / OK / Risky line, and risky legs sta
   const teams = { 1: mk(1, "Alpha FC", 1, ["W","W","W","W","W"]), 2: mk(2, "Beta FC", 18, ["L","L","L","L","L"]), 3: mk(3, "Gamma FC", 3, ["L","L","L","L","L"]), 4: mk(4, "Delta FC", 2, ["W","W","W","W","W"]), 5: mk(5, "Eps FC", 2, ["W","W","D","W","W"]), 6: mk(6, "Zeta FC", 15, ["L","D","L","L","D"]) };
   const analysis = { teams, byKey: { "alpha": "1", "beta": "2", "gamma": "3", "delta": "4", "eps": "5", "zeta": "6" } };
   const s = buildSignals(odds, now, "UTC", analysis);
-  assert.match(s.text, /Good/); assert.match(s.text, /Risky/);
+  const all = s.items.map((i) => i.text).join("\n");
+  assert.match(all, /Good/); assert.match(all, /Risky/);
   const pkg = s.items.find((i) => i.kind === "package");
   assert.ok(pkg && !pkg.legs.some((l) => l.label === "Gamma FC to win"));
 });
@@ -151,4 +154,17 @@ test("a lost package ends the run and a fresh one starts from the beginning", as
   assert.equal(r.history.length, 1); assert.equal(r.history[0].wins, 0); assert.equal(r.run, 2);
   assert.equal(r.bets.length, 1); assert.equal(r.bets[0].stake, 100);
   assert.ok(f.sent.some((m) => /LOST/.test(m) && /new run starts/.test(m)));
+});
+
+test("if sending breaks off after some signals, the next run sends only the rest", async () => {
+  const sent = [];
+  let n = 0;
+  const flaky = async (text) => { if (++n === 3) throw new Error("network"); sent.push(text); return n; };   // welcome, one signal, then it breaks
+  const a = await run({ odds, matches: [], state: emptyState(), now, send: flaky });
+  assert.ok(a.error);
+  const f = fake();
+  const b = await run({ odds, matches: [], state: a.state, now: new Date(now.getTime() + 600000), send: f.send });
+  assert.equal(Object.keys(b.state.signals).length, 4);
+  assert.equal(f.sent.length, 3, "only the three signals that were not yet sent go out");
+  assert.equal(b.state.lastSignalDay, "2026-12-17");
 });

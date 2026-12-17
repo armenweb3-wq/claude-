@@ -103,3 +103,13 @@ test("message text is escaped", () => {
   const s = buildSignals(o, now);
   assert.ok(!s.text.includes("A<b>")); assert.match(s.text, /A&lt;b&gt;/);
 });
+
+test("with analysis, each pick gets a Good / OK / Risky line, and risky legs stay out of the package", async () => {
+  const mk = (id, name, pos, form) => ({ id: String(id), name, short: name, comp: "PL", domestic: true, position: pos, of: 20, played: 20, points: 60 - pos * 2, toTop: pos, toTop4: 0, toSafety: 10, form, formPts: form.reduce((a, r) => a + (r === "W" ? 3 : r === "D" ? 1 : 0), 0), gfpg: 2, gapg: 1 });
+  const teams = { 1: mk(1, "Alpha FC", 1, ["W","W","W","W","W"]), 2: mk(2, "Beta FC", 18, ["L","L","L","L","L"]), 3: mk(3, "Gamma FC", 3, ["L","L","L","L","L"]), 4: mk(4, "Delta FC", 2, ["W","W","W","W","W"]), 5: mk(5, "Eps FC", 2, ["W","W","D","W","W"]), 6: mk(6, "Zeta FC", 15, ["L","D","L","L","D"]) };
+  const analysis = { teams, byKey: { "alpha": "1", "beta": "2", "gamma": "3", "delta": "4", "eps": "5", "zeta": "6" } };
+  const s = buildSignals(odds, now, "UTC", analysis);
+  assert.match(s.text, /Good/); assert.match(s.text, /Risky/);
+  const pkg = s.items.find((i) => i.kind === "package");
+  assert.ok(pkg && !pkg.legs.some((l) => l.label === "Gamma FC to win"));
+});

@@ -17,12 +17,13 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { legResult } from "../lib/engine.mjs";
 import "../lib/picks.js";
+import "../lib/analysis.js";
 
 const P = globalThis.Picks, T = globalThis.Teams;
 const STATE_FILE = new URL("../telegram-state.json", import.meta.url);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const LEAGUES = { soccer_epl: "Premier League", soccer_uefa_champs_league: "Champions League", soccer_spain_la_liga: "La Liga", soccer_germany_bundesliga: "Bundesliga", soccer_italy_serie_a: "Serie A" };
-const DISCLAIMER = "Prices only: no injuries or line-ups. None of these is certain. 18+.";
+const DISCLAIMER = "Good / OK / Risky is a rule of thumb from table, form and goals. No injuries or line-ups. None of these is certain. 18+.";
 
 export const emptyState = () => ({ hello: false, lastSignalDay: "", lastRecapDay: "", lastWeeklyDay: "", tally: { won: 0, lost: 0 }, signals: {} });
 
@@ -30,7 +31,10 @@ const fmtTime = (iso, tz) => new Date(iso).toLocaleString("en-GB", { weekday: "s
 const dayKey = (d) => d.toISOString().slice(0, 10);
 
 // ---- morning picks ----
-export function buildSignals(odds, now, tz = "UTC") {
+export function buildSignals(odds, now, tz = "UTC", analysis = null) {
+  const A = globalThis.Analysis, LV = { good: "Good", ok: "OK", risky: "Risky" };
+  const readOf = (c) => (analysis ? A.assess(c.sel, c.e, analysis) : null);
+  const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   const end = new Date(now); end.setUTCDate(end.getUTCDate() + 2); end.setUTCHours(0, 0, 0, 0);   // today and tomorrow
   const events = ((odds && odds.sports && odds.sports.football) || [])
     .filter((e) => new Date(e.commence) > now && new Date(e.commence) < end);
@@ -44,10 +48,12 @@ export function buildSignals(odds, now, tz = "UTC") {
       items.push({ id: `${day}-s${band}-${i + 1}`, kind: "single", odds: c.price, legs: [c.sel] });
       lines.push(`${i + 1}. <b>${esc(c.sel.label)}</b> · ${c.price.toFixed(2)} (about ${Math.round(100 / c.price)}%)`,
         `    ${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}`);
+      const r = readOf(c);
+      if (r) lines.push(`    <b>${LV[r.level]}</b> · ${esc(r.notes.slice(0, 3).join(" · "))}`);
     });
     lines.push("");
   }
-  const pkg = P.buildPackage(P.betsInBand(events, 1.2), 3);
+  const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0).sort((x, y) => rank(y) - rank(x)), 3);
   if (pkg) {
     const o = P.combined(pkg);
     items.push({ id: `${day}-pkg-1`, kind: "package", odds: o, legs: pkg.map((c) => c.sel) });
@@ -96,7 +102,7 @@ const count = (list) => ({ won: list.filter((s) => s.result === "won").length, l
 const nameOf = (s) => s.kind === "package" ? `Package of ${s.legs.length} games` : s.legs[0].label;
 
 // One pass. send(text, replyToMessageId) returns the Telegram message id. Never mutates its input.
-export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, send }) {
+export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, send }) {
   const st = JSON.parse(JSON.stringify(state || emptyState()));
   const sent = [];
   const out = async (text, replyTo) => { const id = await send(text, replyTo); sent.push({ text, replyTo }); return id; };
@@ -121,7 +127,7 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
     // one morning message a day, once the morning is here and the prices are fresh
     const fresh = odds && odds.updatedAt && now - new Date(odds.updatedAt) < 24 * 3600000;
     if (fresh && st.lastSignalDay !== day && now.getUTCHours() >= signalHour) {
-      const sig = buildSignals(odds, now, tz);
+      const sig = buildSignals(odds, now, tz, analysis);
       if (sig) {
         const msgId = await out(sig.text);
         sig.items.forEach((it) => { st.signals[it.id] = { ...it, sent: now.toISOString(), msgId, result: null }; });
@@ -174,7 +180,7 @@ async function main() {
     return j.result.message_id;
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
-  const result = await run({ odds, matches: live.matches || [], state, now: new Date(), tz, signalHour, recapHour, send });
+  const result = await run({ odds, matches: live.matches || [], analysis: live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   if (result.error) { console.error(result.error.message); process.exitCode = 1; }   // what failed is tried again next run

@@ -6,6 +6,7 @@
  * stored as a GitHub repo secret.
  */
 import { writeFileSync, readFileSync } from "node:fs";
+import { fetchAnalysis } from "./analysis-core.mjs";
 
 const TOKEN = process.env.FOOTBALL_DATA_TOKEN;
 if (!TOKEN) {
@@ -42,7 +43,14 @@ async function main() {
     utcDate: m.utcDate,
   }));
 
-  const out = { updatedAt: new Date().toISOString(), matches };
+  // Table, form and goals for every team: refreshed twice a day, kept inside live.json so the page needs no new file.
+  let analysis = null;
+  try { analysis = JSON.parse(readFileSync("live.json", "utf8")).analysis || null; } catch {}
+  if (!analysis || Date.now() - new Date(analysis.updatedAt) > 12 * 3600000) {
+    try { analysis = await fetchAnalysis(TOKEN); console.log("Analysis refreshed."); }
+    catch (e) { console.error("Analysis not refreshed:", e.message); }   // keep the old one; the scores still go out
+  }
+  const out = { updatedAt: new Date().toISOString(), matches, analysis };
   const json = JSON.stringify(out, null, 2);
 
   // Only report a change if content actually differs (lets the workflow skip empty commits).

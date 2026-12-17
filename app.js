@@ -347,9 +347,12 @@
     const list = all ? [] : P.betsInBand(soon, band), note = "";
     slip = slip.filter((c) => upcoming.some((e) => P.gameKey(e) === pickKey(c)));   // drop games that have started
     const isPicked = (c) => slip.some((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
+    const LV = { good: "Good", ok: "OK", risky: "Risky" };
+    const readOf = (c) => (globalThis.Analysis && analysis ? globalThis.Analysis.assess(c.sel, c.e, analysis) : null);
+    const whyOf = (c) => { const r = readOf(c); return r ? `<span class="why ${r.level}"><b>${LV[r.level]}</b> ${r.notes.join(" · ")}</span>` : ""; };
     const rows = all ? soon.map((e, i) => `<button class="gamebtn" data-game="${i}"><span><span class="g-teams">${e.home} <span class="sub">v</span> ${e.away}</span><span class="g-meta">${fmtKick(e.commence)}${LEAGUES[e.sportKey] ? " · " + LEAGUES[e.sportKey] : ""}${e.best ? " · " + bestOddsStr(e.best) : ""}</span></span><span class="go">＋ bet</span></button>`).join("") : list.map((c, i) => `<button class="gamebtn ${isPicked(c) ? "picked" : ""}" data-idea="${i}">
         <span><span class="g-teams">${c.sel.label}</span>
-        <span class="g-meta">${c.e.home} v ${c.e.away}<br>${fmtKick(c.e.commence)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}</span></span>
+        <span class="g-meta">${c.e.home} v ${c.e.away}<br>${fmtKick(c.e.commence)}${LEAGUES[c.e.sportKey] ? " · " + LEAGUES[c.e.sportKey] : ""}</span>${whyOf(c)}</span>
         <span class="price"><b>${c.price.toFixed(2)}</b><small>${mode === "package" ? (isPicked(c) ? "in package" : "tap to add") : "about " + Math.round(100 / c.price) + "%"}</small></span>
       </button>`).join("");
     const plans = loadPlans();
@@ -364,7 +367,7 @@
     $("pick").innerHTML = `<div class="modebar"><div class="seg">${[["single", "Single bet"], ["package", "Package"]].map(([k, l]) => `<button class="${mode === k ? "active" : ""}" data-mode="${k}">${l}</button>`).join("")}</div></div>
       <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}<small>${inDay(n).length}</small></button>`).join("")}</div>
       <div class="sporttabs">${Object.keys(P.BANDS).map((k) => `<button class="sporttab ${+k === band ? "active" : ""}" data-band="${k}">Near ${(+k).toFixed(2)}</button>`).join("")}<button class="sporttab ${all ? "active" : ""}" data-band="all">All games</button></div>
-      <p class="fine">Listed by kick-off time, from bookmaker prices only. It does not look at injuries or line-ups. The % is what the price implies, and none of these is certain.</p>
+      <p class="fine">Listed by kick-off time, from bookmaker prices. <b>Good / OK / Risky</b> is a rule of thumb from the table, recent form and goals. It is not a prediction, and it does not know injuries or line-ups. The % is what the price implies.</p>
       ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. ${mode === "single" ? `Tap a bet, or <button class="link-btn inline" data-other>choose another game</button>.` : ""}</div>` : ""}
       ${note}${rows || `<div class="hint">${all ? "No games with prices on this day." : "Nothing priced near " + band.toFixed(2) + " on this day."} Prices update through the day.</div>`}${slipBox}`;
     const box = $("pick");
@@ -380,7 +383,7 @@
         openBuilder(c.e); draftLegs = [c.sel]; renderDraft();
       };
     });
-    box.querySelectorAll("[data-fill]").forEach((x) => { x.onclick = () => { slip = P.buildPackage(list, 3) || []; renderPicks(); }; });
+    box.querySelectorAll("[data-fill]").forEach((x) => { x.onclick = () => { const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; }; slip = P.buildPackage(list.filter((c) => rank(c) >= 0).sort((x, y) => rank(y) - rank(x)), 3) || []; renderPicks(); }; });
     box.querySelectorAll("[data-clear]").forEach((x) => { x.onclick = () => { slip = []; renderPicks(); }; });
     box.querySelectorAll("[data-pkgplan]").forEach((x) => { x.onclick = () => placePackage(+x.dataset.pkgplan); });
   }
@@ -937,12 +940,14 @@
   $("restartBtn").onclick = doRestart;
 
   // ---- boot + poll ----
+  let analysis = null;   // table, form and goals, carried in live.json
   async function loadLive() {
     try {
       const r = await fetch("./live.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) return null;
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+      analysis = j.analysis || analysis;
       return j.matches || [];
     } catch { return null; }
   }

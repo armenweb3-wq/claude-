@@ -333,3 +333,7 @@ button { touch-action: manipulation; }
 .backup textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; border: 1px solid var(--border); border-radius: 10px; padding: 8px; resize: vertical; }
 .bk-btns { display: flex; gap: 10px; margin-top: 8px; } .bk-btns .place-btn { flex: 1; padding: 11px; font-size: .9rem; }
 .seg-btn { flex: 0 0 auto; border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
+
+.why { display: block; margin-top: 6px; font-size: .72rem; line-height: 1.35; color: var(--muted); font-weight: 500; }
+.why b { display: inline-block; padding: 1px 7px; margin-right: 4px; border-radius: 99px; font-size: .68rem; font-weight: 800; }
+.why.good b { background: #d1fae5; color: #047857; } .why.ok b { background: #e2e8f0; color: #475569; } .why.risky b { background: #fee2e2; color: #b91c1c; }

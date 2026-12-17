@@ -1,11 +1,143 @@
 {
- "hello": false,
- "lastSignalDay": "",
+ "hello": true,
+ "lastSignalDay": "2026-12-17",
  "lastRecapDay": "",
  "lastWeeklyDay": "",
  "tally": {
   "won": 0,
   "lost": 0
  },
- "signals": {}
+ "record": {
+  "since": "",
+  "good": {
+   "won": 0,
+   "lost": 0
+  },
+  "ok": {
+   "won": 0,
+   "lost": 0
+  },
+  "risky": {
+   "won": 0,
+   "lost": 0
+  },
+  "none": {
+   "won": 0,
+   "lost": 0
+  },
+  "package": {
+   "won": 0,
+   "lost": 0
+  }
+ },
+ "signals": {
+  "2026-12-17-s1.2-1": {
+   "id": "2026-12-17-s1.2-1",
+   "kind": "single",
+   "odds": 1.25,
+   "legs": [
+    {
+     "label": "Over 2.5 goals",
+     "type": "over_goals",
+     "line": 2.5,
+     "match": "Bayern Munich vs Werder Bremen",
+     "kickoff": "2026-12-18T19:30:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2026-12-17T15:19:44.543Z",
+   "msgId": 5,
+   "result": null
+  },
+  "2026-12-17-s1.4-1": {
+   "id": "2026-12-17-s1.4-1",
+   "kind": "single",
+   "odds": 1.36,
+   "legs": [
+    {
+     "label": "Over 2.5 goals",
+     "type": "over_goals",
+     "line": 2.5,
+     "match": "Frosinone vs Lazio",
+     "kickoff": "2026-12-18T17:30:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2026-12-17T15:19:44.543Z",
+   "msgId": 5,
+   "result": null
+  },
+  "2026-12-17-s1.4-2": {
+   "id": "2026-12-17-s1.4-2",
+   "kind": "single",
+   "odds": 1.36,
+   "legs": [
+    {
+     "label": "Bayern Munich to win",
+     "type": "team_win",
+     "team": "Bayern Munich",
+     "match": "Bayern Munich vs Werder Bremen",
+     "kickoff": "2026-12-18T19:30:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2026-12-17T15:19:44.543Z",
+   "msgId": 5,
+   "result": null
+  },
+  "2026-12-17-s1.4-3": {
+   "id": "2026-12-17-s1.4-3",
+   "kind": "single",
+   "odds": 1.34,
+   "legs": [
+    {
+     "label": "Inter Milan to win",
+     "type": "team_win",
+     "team": "Inter Milan",
+     "match": "Lecce vs Inter Milan",
+     "kickoff": "2026-12-18T19:45:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2026-12-17T15:19:44.543Z",
+   "msgId": 5,
+   "result": null
+  }
+ },
+ "packageRun": {
+  "start": 100,
+  "target": 10,
+  "run": 1,
+  "bets": [
+   {
+    "leg": 1,
+    "date": "2026-12-17",
+    "package": true,
+    "match": "Package: Bayern Munich v Werder Bremen + Bayer Leverkusen v Eintracht Frankfurt",
+    "kickoff": "2026-12-19T14:30:00Z",
+    "selections": [
+     {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Bayern Munich vs Werder Bremen",
+      "kickoff": "2026-12-18T19:30:00Z"
+     },
+     {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Bayer Leverkusen vs Eintracht Frankfurt",
+      "kickoff": "2026-12-19T14:30:00Z"
+     }
+    ],
+    "stake": 100,
+    "odds": 1.55,
+    "result": "pending",
+    "returnAmount": 0,
+    "msgId": 6
+   }
+  ],
+  "history": []
+ }
 }

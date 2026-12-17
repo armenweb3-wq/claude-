@@ -28,12 +28,17 @@ jobs:
         run: node scripts/fetch-scores.mjs
       - name: AI autopilot (settle + auto-pick for all runs)
         run: node scripts/ai-autopilot.mjs
+      - name: Telegram signals and results
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/telegram.mjs
       - name: Commit if changed
         run: |
           git config user.name "scores-bot"
           git config user.email "actions@github.com"
-          if ! git diff --quiet -- live.json ai-track.json ai2-track.json ai3-track.json; then
-            git add live.json ai-track.json ai2-track.json ai3-track.json
+          if ! git diff --quiet -- live.json ai-track.json ai2-track.json ai3-track.json telegram-state.json; then
+            git add live.json ai-track.json ai2-track.json ai3-track.json telegram-state.json
             git commit -m "chore: update scores + autopilot [skip ci]"
             git push
           else

@@ -1,6 +1,6 @@
 {
- "hello": true,
- "lastSignalDay": "2026-12-17",
+ "hello": false,
+ "lastSignalDay": "",
  "lastRecapDay": "",
  "lastWeeklyDay": "",
  "tally": {

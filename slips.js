@@ -1,4 +1,4 @@
-// "My slips": the scan button, the check-it screen and the list of scanned bets. Kept on this phone.
+// "My bets": one list of scanned slips and plan bets, the scan button and the check-it screen. Kept on this phone.
 (function (g) {
   const SLIPS = "md_slips_v1", KEY = "md_ai_key";
   const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -40,13 +40,6 @@
     busy.delete(id); render();
   }
 
-  function summary(list) {
-    if (!list.length) return "";
-    const t = g.Scan.totals(list.map((b) => ({ bet: b, result: app.effectiveResult(b, extraOf(b)).result })));
-    const money = Object.entries(t.money).map(([c, n]) => `<b class="${n < 0 ? "neg" : "pos"}">${n < 0 ? "-" : "+"}${c} ${Math.abs(n).toFixed(2)}</b>`).join(" · ");
-    return `<div class="res-sum"><div><b>${t.won}</b><span>won</span></div><div><b>${t.lost}</b><span>lost</span></div><div><b>${t.running}</b><span>running</span></div></div>${money ? `<p class="fine">Total won or lost: ${money}</p>` : ""}`;
-  }
-
   async function analyse(id) {
     const bet = load().find((b) => b.leg === id);
     if (!bet || busy.has(id)) return;
@@ -61,32 +54,84 @@
 
   let app = null, form = null;   // app: { effectiveResult, betView, legRows, events() }
 
-  const money = (b, n) => `${b.currency ? b.currency + " " : ""}${n.toFixed(2)}`;
+  const cur = () => "€";   // euros always
+  const money = (c, n) => `${cur(c)}${Math.abs(n).toFixed(2)}`;
+  const signed = (c, n) => (n < 0 ? "-" : "+") + money(c, n);
+  const day = (t) => new Date(t).toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+  const when = (t) => new Date(t).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  let filter = "all";
+  const open = new Set();
+
+  // Every bet of yours, scanned or from a plan, in one shape.
+  function rows() {
+    const scanned = load().map((b) => {
+      const extra = extraOf(b);
+      return { id: "s" + b.leg, slip: b, bet: b, cur: b.currency, result: app.effectiveResult(b, extra).result, views: app.betView(b, extra), at: b.leg };
+    });
+    const planned = app.planBets().map((x) => ({ id: "p" + x.stake + "-" + x.bet.leg, plan: x, bet: x.bet, cur: "EUR", result: x.result, views: app.betView(x.bet), at: Date.parse((x.bet.date || "") + "T12:00:00") || 0 }));
+    const rank = (r) => (r.result === "pending" ? 0 : 1);
+    return [...scanned, ...planned].sort((a, b) => rank(a) - rank(b) || b.at - a.at);
+  }
+
+  function top(list) {
+    const t = g.Scan.totals(list.map((r) => ({ bet: { stake: r.bet.stake, odds: r.bet.odds, currency: cur(r.cur) }, result: r.result })));
+    const sums = Object.entries(t.money);
+    const big = sums.length ? sums.map(([c, n]) => `<span class="mb-big ${n < 0 ? "neg" : "pos"}">${n < 0 ? "-" : "+"}${c}${Math.abs(n).toFixed(2)}</span>`).join(" ") : `<span class="mb-big">€0.00</span>`;
+    return `<div class="mb-total">${big}<small>${t.won} won · ${t.lost} lost · ${t.running} running</small></div>`;
+  }
+
+  const plansBar = () => `<div class="mb-plans">${app.plans().map((p) => `<button data-plan="${p.stake}" data-do="${p.lost ? "reset" : p.pending ? "show" : "choose"}"><b>€${p.stake} plan</b><span>${money("EUR", p.bank)}${p.won ? " · " + p.won + " in a row" : ""}</span><i>${p.lost ? "Lost · start again" : p.pending ? "Running" : "Choose a bet"}</i></button>`).join("")}</div>`;
+
+  function detail(r) {
+    const b = r.bet, waiting = r.result === "pending";
+    const head = `<div class="pend-money">Stake ${money(r.cur, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(r.cur, b.stake * b.odds)}</div>${app.legRows(r.views)}`;
+    const mine = waiting ? `<button class="link-btn inline" data-mark="${r.id}|won">I won</button> · <button class="link-btn inline" data-mark="${r.id}|lost">I lost</button>` : "";
+    if (r.plan) return `${head}<div class="pend-hand">${mine}</div>`;
+    return `${head}${waiting || b.analysis ? analysisOf(b) : ""}
+      ${waiting && unknown(b) ? `<button class="seg-btn" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
+      <div class="pend-hand">${mine}${mine ? " · " : ""}<button class="link-btn inline" data-mark="${r.id}|remove">Remove</button></div>`;
+  }
+
+  function line(r) {
+    const b = r.bet, v = r.views, done = r.result !== "pending";
+    const title = v.length === 1 ? v[0].game : v.length + " games";
+    const won = v.filter((x) => x.cls === "hit").length, kick = v.map((x) => x.kick).filter(Boolean).sort()[0];
+    const worst = b.analysis && !done ? (b.analysis.games.some((x) => x && x.verdict === "bad") ? " · AI: looks bad" : b.analysis.games.some((x) => x && x.verdict === "doubt") ? " · AI: a doubt" : " · AI: looks good") : "";
+    const sub = [money(r.cur, b.stake), done ? day(r.at) : kick && new Date(kick) > Date.now() ? when(kick) : "", !done && v.length > 1 && won ? `${won} of ${v.length} won` : "", r.plan ? `€${r.plan.stake} plan` : ""].filter(Boolean).join(" · ") + worst;
+    const amount = r.result === "won" ? signed(r.cur, b.stake * (b.odds - 1)) : r.result === "lost" ? signed(r.cur, -b.stake) : money(r.cur, b.stake * b.odds);
+    const tone = r.result === "won" ? "w" : r.result === "lost" ? "l" : "p", isOpen = open.has(r.id);
+    return `<div class="mb-bet ${tone}"><button class="mb-line" data-open="${r.id}" aria-expanded="${isOpen}"><span class="mb-dot"></span><span class="mb-what"><b>${title}</b><small>${sub}</small></span><em>${amount}</em></button>${isOpen ? `<div class="mb-detail">${detail(r)}</div>` : ""}</div>`;
+  }
+
   function render() {
     const box = $("slips"); if (!box || !app) return;
-    const list = load();
-    box.innerHTML = summary(list) + list.map((b, i) => {
-      const r = app.effectiveResult(b, extraOf(b)), views = app.betView(b, extraOf(b));
-      const head = r.result === "won" ? `<span class="pill won">Won ${money(b, b.stake * b.odds)}</span>` : r.result === "lost" ? `<span class="pill lost">Lost ${money(b, b.stake)}</span>` : `<span class="pill pending">Running</span>`;
-      return `<article class="plan"><div class="pend-head"><b>${views.length === 1 ? views[0].game : views.length + " games"}</b>${head}</div>
-        <div class="pend-money">Stake ${money(b, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(b, b.stake * b.odds)}</div>
-        ${app.legRows(views)}
-        ${r.result === "pending" || b.analysis ? analysisOf(b) : ""}
-        ${r.result === "pending" && unknown(b) ? `<button class="seg-btn" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
-        <div class="pend-hand">${r.result === "pending" ? `<button class="link-btn inline" data-slip="${i}|won">I won</button> · <button class="link-btn inline" data-slip="${i}|lost">I lost</button> · ` : ""}<button class="link-btn inline" data-slip="${i}|remove">Remove</button></div></article>`;
-    }).join("");
-    box.querySelectorAll("[data-res]").forEach((x) => { x.onclick = () => lookUp(+x.dataset.res); });
+    const all = rows(), match = { all: () => true, running: (r) => r.result === "pending", won: (r) => r.result === "won", lost: (r) => r.result === "lost" };
+    const list = all.filter(match[filter]);
+    $("moneyTop").innerHTML = top(all);
+    box.innerHTML = plansBar() + `<div class="mb-filters">${[["all", "All"], ["running", "Running"], ["won", "Won"], ["lost", "Lost"]].map(([k, n]) => `<button class="${k === filter ? "on" : ""}" data-filter="${k}">${n}</button>`).join("")}</div>`
+      + (list.length ? list.map(line).join("") + `<p class="fine">Tap a bet to see each game.</p>` : `<div class="hint">${all.length ? "No bets here." : "No bets yet. Scan a slip, or choose a bet for a plan."}</div>`);
+    const on = (sel, fn) => box.querySelectorAll(sel).forEach((x) => { x.onclick = () => fn(x); });
+    on("[data-filter]", (x) => { filter = x.dataset.filter; render(); });
+    on("[data-open]", (x) => { const id = x.dataset.open; if (!open.delete(id)) open.add(id); render(); });
+    on("[data-res]", (x) => lookUp(+x.dataset.res));
+    on("[data-ana]", (x) => analyse(+x.dataset.ana));
+    on("[data-plan]", (x) => {
+      const stake = +x.dataset.plan, what = x.dataset.do;
+      if (what === "choose") app.choose(stake);
+      else if (what === "reset") { if (confirm("Start this plan again? Its bets are cleared from this list.")) app.reset(stake); }
+      else { const r = all.find((y) => y.plan && y.plan.stake === stake && y.result === "pending"); if (r) { open.add(r.id); filter = "all"; render(); } }
+    });
+    on("[data-mark]", (x) => {
+      const [id, what] = x.dataset.mark.split("|"), r = all.find((y) => y.id === id);
+      if (!r) return;
+      if (!confirm(what === "remove" ? "Remove this slip?" : "Mark this bet as " + what.toUpperCase() + "?")) return;
+      if (r.plan) { app.hand(r.plan.stake, what); return; }
+      const next = what === "remove" ? load().filter((b) => b.leg !== r.bet.leg) : load().map((b) => (b.leg === r.bet.leg ? { ...b, result: what, returnAmount: what === "won" ? b.stake * b.odds : 0 } : b));
+      save(next); render();
+    });
     // finished games the app has no score for are looked up by itself: at most 3 times a slip, 3 hours apart
-    const due = get(KEY) && list.find((b) => !busy.has(b.leg) && (b.looks || 0) < 3 && Date.now() - (b.lookedAt || 0) > 3 * 3600000 && app.effectiveResult(b, extraOf(b)).result === "pending" && unknown(b));
-    if (due) setTimeout(() => lookUp(due.leg), 0);
-    box.querySelectorAll("[data-ana]").forEach((x) => { x.onclick = () => analyse(+x.dataset.ana); });
-    box.querySelectorAll("[data-slip]").forEach((x) => { x.onclick = () => {
-      const [i, what] = x.dataset.slip.split("|"), l = load(), b = l[i];
-      if (!b) return;
-      if (what === "remove") { if (!confirm("Remove this slip?")) return; l.splice(i, 1); }
-      else { if (!confirm("Mark this slip as " + what.toUpperCase() + "?")) return; b.result = what; b.returnAmount = what === "won" ? b.stake * b.odds : 0; }
-      save(l); render();
-    }; });
+    const due = get(KEY) && all.find((r) => r.slip && r.result === "pending" && !busy.has(r.slip.leg) && (r.slip.looks || 0) < 3 && Date.now() - (r.slip.lookedAt || 0) > 3 * 3600000 && unknown(r.slip));
+    if (due) setTimeout(() => lookUp(due.slip.leg), 0);
   }
 
   const note = (text) => { $("scanNote").textContent = text; $("scanNote").hidden = !text; };
@@ -133,7 +178,7 @@
     $("scanSave").onclick = () => {
       if (!(Number(form.stake) > 0) || !(Number(form.odds) > 1)) { alert("Fill in the stake and the total odds."); return; }
       const bet = g.Scan.toBet(form);
-      save([bet, ...load()]); form = null; $("scanCheck").innerHTML = ""; render(); analyse(bet.leg);
+      save([bet, ...load()]); form = null; $("scanCheck").innerHTML = ""; open.add("s" + bet.leg); filter = "all"; render(); analyse(bet.leg);
     };
   }
 

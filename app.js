@@ -1,7 +1,7 @@
 /* Renders the dashboard from window.BETTING_DATA + live.json. No build step. */
 (function () {
   const D = window.BETTING_DATA;
-  const cur = "$";   // one money sign across the app
+  const cur = "€";   // one money sign across the app
   const fmt = (n) => cur + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmt0 = (n) => cur + Math.round(n).toLocaleString();
   // Safe element lookup: if a container is missing (e.g. a stale cached page),
@@ -283,7 +283,6 @@
     if (lastMatches.length) renderLiveList(lastMatches, activeEff ? activeEff.bet : firstCandidate());
     renderBuilder(lastMatches);
     renderPlans();
-    if (globalThis.Slips) globalThis.Slips.render();
     renderResults();
     renderPkgRun();
     renderInsights(lastMatches);
@@ -362,7 +361,7 @@
     if (!globalThis.News || !teamNews) return [];
     const open = [];
     const plans = loadPlans();
-    STAKES.forEach((s) => ((plans[s] && plans[s].bets) || []).forEach((b) => { if (b.result === "pending") open.push({ who: `Your $${s} bet`, bet: b }); }));
+    STAKES.forEach((s) => ((plans[s] && plans[s].bets) || []).forEach((b) => { if (b.result === "pending") open.push({ who: `Your €${s} bet`, bet: b }); }));
     ((pkgRun && pkgRun.bets) || []).forEach((b) => { if (b.result === "pending") open.push({ who: "AI run bet", bet: b }); });
     const out = [];
     open.forEach(({ who, bet }) => (bet.selections || []).forEach((l) => {
@@ -415,12 +414,12 @@
     const total = slip.length ? P.combined(slip) : 0;
     const tray = !slip.length ? "" : `<div class="tray">
       <div class="tray-info"><b>${slip.length === 1 ? "1 game" : slip.length + " games together"}</b><span>odds ${total.toFixed(2)}${slip.length > 1 ? " · every game must win" : ""}</span></div>
-      <div class="tray-btns">${open.length ? open.map((s) => `<button class="tray-go" data-pkgplan="${s}">Put in $${s}<small>stake ${usd(planState(s, plans[s]).bank)}</small></button>`).join("") : `<span class="tray-no">No plan can take a bet right now.</span>`}</div>
+      <div class="tray-btns">${open.length ? open.map((s) => `<button class="tray-go" data-pkgplan="${s}">Put in €${s}<small>stake ${usd(planState(s, plans[s]).bank)}</small></button>`).join("") : `<span class="tray-no">No plan can take a bet right now.</span>`}</div>
       <button class="link-btn" data-clear>Clear</button>
     </div>`;
     $("pick").innerHTML = `${warnHtml(warnings())}
       <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
-      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap one game, or several to play them together.</div>` : ""}
+      ${planFor ? `<div class="hint">Adding to your <b>€${planFor} plan</b>. Tap one game, or several to play them together.</div>` : ""}
       ${shown.length ? `<h3 class="mini-h">Pick of the day</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">Nothing worth betting on this day. Try another day.</div>`}
       ${left.length ? `<h3 class="mini-h">Not recommended</h3><div class="leftbox">${left.map((c) => { const g = gameOf(c.e); return `<div class="left-row">${crest(g && g[sideOf(c)].id)}<div><b>${plainOf(c.sel)}</b><span>${c.e.home} v ${c.e.away}</span><span>${shortWhy(c)}</span></div><i>${c.price.toFixed(2)}</i></div>`; }).join("")}</div>` : ""}
       <p class="fine">Good and OK come from the table, form, goals and who is missing. They are not a promise.</p>
@@ -613,9 +612,9 @@
           const rows = a.entries.map(([name, v]) => {
             const s = 100 * (1 / oddPrice(v)) / a.sum;
             const bk = oddBook(v) ? ` <span class="sub">@ ${oddBook(v)}</span>` : "";
-            return `<div class="crow"><span>${name} (${(+oddPrice(v)).toFixed(2)})${bk}</span><b>$${s.toFixed(2)}</b></div>`;
+            return `<div class="crow"><span>${name} (${(+oddPrice(v)).toFixed(2)})${bk}</span><b>€${s.toFixed(2)}</b></div>`;
           }).join("");
-          return `<div class="card" style="margin-bottom:10px"><div class="bet-match">${a.e.home} v ${a.e.away}</div>${rows}<div class="verdict won">Stake $100 → guaranteed +$${(100 / a.sum - 100).toFixed(2)} (+${((1 / a.sum - 1) * 100).toFixed(2)}%)</div></div>`;
+          return `<div class="card" style="margin-bottom:10px"><div class="bet-match">${a.e.home} v ${a.e.away}</div>${rows}<div class="verdict won">Stake €100 → guaranteed +€${(100 / a.sum - 100).toFixed(2)} (+${((1 / a.sum - 1) * 100).toFixed(2)}%)</div></div>`;
         }).join("")
       : `<div class="card" style="font-size:.85rem;color:var(--muted)">No sure bets in the current odds right now. (Best prices come from one feed/region — real arbs need several bookmakers and rarely last more than minutes.)</div>`;
   }
@@ -680,7 +679,7 @@
   const PLAN_KEY = "md_plans_v1";
   const STAKES = [10, 50, 100], TARGETS = [1.2, 1.4];
   let planFor = null; // stake of the plan the next bet goes into (null = the normal run)
-  const usd = (n) => "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const usd = (n) => "€" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function loadPlans() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(PLAN_KEY)) || {}; } catch {}
@@ -722,7 +721,19 @@
     });
   }
   const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${v.game}</small></div><em>${v.chip}</em></div>`).join("");
+  // Deps for the one "My bets" list (slips.js).
+  const planBets = () => { const p = loadPlans(); return STAKES.flatMap((stake) => p[stake].bets.map((bet) => ({ stake, bet, result: effectiveResult(bet, lastMatches).result }))); };
+  const planSummaries = () => { const p = loadPlans(); return STAKES.map((stake) => { const st = planState(stake, p[stake]); return { stake, bank: st.bank, won: st.won, lost: st.lost, pending: !!st.pending }; }); };
+  function handPlan(stake, res) {
+    const p = loadPlans(), bet = planState(stake, p[stake]).pending;
+    if (!bet) return;
+    bet.result = res; bet.returnAmount = res === "won" ? Math.round(bet.stake * bet.odds * 100) / 100 : 0;
+    savePlans(p); renderPlans(); renderResults();
+  }
+  function resetPlan(stake) { const p = loadPlans(); p[stake].bets = []; savePlans(p); renderPlans(); renderResults(); }
+  function choosePlan(stake) { planFor = stake; dayOff = 0; renderPicks(); showView("picks"); window.scrollTo(0, 0); }
   function renderPlans() {
+    if (globalThis.Slips) { globalThis.Slips.render(); return; }
     const plans = loadPlans();
     const standalone = typeof matchMedia === "function" && (matchMedia("(display-mode: standalone)").matches || navigator.standalone);
     const hint = standalone ? "" : `<div class="hint"><b>Tip:</b> add this page to your Home Screen (Share, then “Add to Home Screen”) and always open it from there. Your bets are kept on this phone.</div>`;
@@ -747,7 +758,7 @@
           : `<button class="place-btn" data-planbet="${s}">Choose a bet · ${usd(st.bank)}</button>`;
       return `<article class="plan ${st.lost ? "is-lost" : ""}">
         <header class="plan-head">
-          <div><div class="plan-name">$${s} plan</div><div class="plan-bank">${usd(st.bank)}</div></div>
+          <div><div class="plan-name">€${s} plan</div><div class="plan-bank">${usd(st.bank)}</div></div>
           <div class="plan-won">${st.won ? st.won + (st.won === 1 ? " win" : " wins") + " in a row" : "Not started"}</div>
         </header>
         ${state}
@@ -792,24 +803,14 @@
       ${curHtml}${done ? `<details class="plan-hist"><summary>Rounds so far (${r.bets.filter((b) => b.result !== "pending").length})</summary>${done}</details>` : ""}
       ${(r.history || []).length ? `<div class="pk-hist">Earlier runs: ${r.history.map((x) => x.wins + " win" + (x.wins === 1 ? "" : "s")).join(", ")}</div>` : ""}</div>`;
   }
-  // Results: every plan's finished and waiting bets, newest first, with a short total.
+  // How the sent picks have done, under the list.
   function renderResults() {
     const el = $("planResults"); if (!el) return;
-    const plans = loadPlans(), rows = [];
-    STAKES.forEach((s) => plans[s].bets.forEach((b) => rows.push({ s, b, e: effectiveResult(b, lastMatches) })));
-    const won = rows.filter((r) => r.e.result === "won"), lost = rows.filter((r) => r.e.result === "lost");
-    const net = won.reduce((a, r) => a + (r.e.ret - r.b.stake), 0) - lost.reduce((a, r) => a + r.b.stake, 0);
-    rows.sort((x, y) => (y.b.date || "").localeCompare(x.b.date || "") || y.b.leg - x.b.leg);
+    if (globalThis.Slips) globalThis.Slips.render();
     const tr = trackRecord, line = (name, r) => { const n = r ? r.won + r.lost : 0; return n ? `<div class="tr-row"><span>${name}</span><b>${r.won} of ${n} won</b><em>${Math.round((100 * r.won) / n)}%</em></div>` : ""; };
     const trN = tr ? ["good", "ok", "risky", "none", "package"].reduce((a, k) => a + ((tr[k] && tr[k].won + tr[k].lost) || 0), 0) : 0;
     const trackBox = `<div class="track"><h3>How the picks have done</h3>${trN ? `${line("Good", tr.good)}${line("OK", tr.ok)}${line("Risky", tr.risky)}${line("Untagged", tr.none)}${line("Packages", tr.package)}<p class="fine">${trN} picks since ${tr.since}. Telegram's morning picks only. Under about 30 picks this says very little. If Good doesn't beat Risky over time, the tag is not worth trusting.</p>` : `<p class="fine">Counting starts with the next morning's Telegram picks. Each pick is saved with its tag and its result, so you can see whether Good really beats Risky.</p>`}</div>`;
-    el.innerHTML = trackBox + (!rows.length ? `<div class="hint">Nothing yet. Choose a bet in Today and it will show up here.</div>` : `
-      <div class="res-sum"><div><b>${won.length}</b><span>won</span></div><div><b>${lost.length}</b><span>lost</span></div><div><b class="${net < 0 ? "neg" : "pos"}">${net < 0 ? "-" : "+"}${usd(Math.abs(net))}</b><span>so far</span></div></div>
-      ${rows.map(({ s, b, e }) => {
-        const views = betView(b, lastMatches), when = b.date ? new Date(b.date + "T12:00:00").toLocaleDateString([], { day: "numeric", month: "short" }) : "";
-        const out = e.result === "won" ? `<b class="w">Won ${usd(e.ret)}</b>` : e.result === "lost" ? `<b class="l">Lost ${usd(b.stake)}</b>` : `<b>Waiting</b>`;
-        return `<div class="hist-row"><div class="hr-top"><b>${b.package ? "Package · " + views.length + " games" : (views[0] ? views[0].label : b.match)}</b>${out}</div><small>$${s} plan · ${when} · stake ${usd(b.stake)} at ${b.odds.toFixed(2)}</small><div class="hist-legs">${legRows(views)}</div></div>`;
-      }).join("")}`);
+    el.innerHTML = trackBox;
   }
   function showView(v) {
     document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
@@ -934,8 +935,8 @@
       const plan = loadPlans()[planFor], bank = planState(planFor, plan).bank;
       $("stakeIn").value = bank.toFixed(2);
       $("stakeIn").readOnly = true;
-      const label = $("stakeIn").parentElement; if (label && label.firstChild) label.firstChild.textContent = "Stake ($)";
-      $("placeNote").textContent = `Placing into the $${planFor} plan: ${usd(bank)}. You chose odds of about ${plan.target.toFixed(2)}.`;
+      const label = $("stakeIn").parentElement; if (label && label.firstChild) label.firstChild.textContent = "Stake (€)";
+      $("placeNote").textContent = `Placing into the €${planFor} plan: ${usd(bank)}. You chose odds of about ${plan.target.toFixed(2)}.`;
     } else {
     $("stakeIn").value = act ? attemptBankroll(act.att).toFixed(2) : "";
     $("placeNote").textContent = act ? `Placing into ${act.att.label} (bankroll ${fmt(attemptBankroll(act.att))}).` : "Tip: tap “New run” first, then add bets.";
@@ -1084,7 +1085,7 @@
   }
   async function refresh() { await loadAi(); const m = await loadLive(); render(m || []); }
   setupMenu();
-  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, events: () => (odds && odds.sports && odds.sports.football) || [] });
+  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
   document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });
   $("settingsBtn").onclick = () => { markLook(); showView("settings"); };

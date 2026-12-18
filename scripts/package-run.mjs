@@ -11,7 +11,7 @@ import "../lib/news.js";
 
 const P = globalThis.Picks, T = globalThis.Teams, A = globalThis.Analysis;
 const round2 = (n) => Math.round(n * 100) / 100;
-const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = (n) => "€" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 export const plain = (sel) => sel.type === "over_goals" ? `${Math.ceil(sel.line)} or more goals in the game` : sel.type === "under_goals" ? `${Math.floor(sel.line)} or fewer goals in the game` : sel.label;
 export const START = 100, TARGET = 10;

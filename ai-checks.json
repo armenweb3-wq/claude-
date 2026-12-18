@@ -1,8 +1,69 @@
 {
- "games": {},
- "morningDay": "",
- "tries": {
-  "2026-12-18|morning|": 1
+ "games": {
+  "frosinone|lazio|2026-12-18": {
+   "kickoff": "2026-12-18T17:30:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Frosinone vs Lazio",
+      "kickoff": "2026-12-18T17:30:00Z"
+     },
+     "morning": {
+      "verdict": "warn",
+      "reason": "Frosinone are without striker Birligea and Lazio's Zaccagni and Tavares are doubtful, which could mean fewer goals.",
+      "source": "https://footballpredictions.com/footballpredictions/serieapredictions/frosinone-vs-lazio-prediction-18-12-2026/",
+      "at": "2026-12-18T13:53:22.478Z"
+     }
+    }
+   }
+  },
+  "bayern munich|werder bremen|2026-12-18": {
+   "kickoff": "2026-12-18T19:30:00Z",
+   "picks": {
+    "Bayern Munich to win": {
+     "sel": {
+      "label": "Bayern Munich to win",
+      "type": "team_win",
+      "team": "Bayern Munich",
+      "match": "Bayern Munich vs Werder Bremen",
+      "kickoff": "2026-12-18T19:30:00Z"
+     },
+     "morning": {
+      "verdict": "warn",
+      "reason": "Bayern are missing Kane, Musiala, Neuer, Laimer, Saibari and the suspended Kimmich, may have new injuries, and have lost two in a row.",
+      "source": "https://bulinews.com/kompany-hints-fresh-bayern-injury-concerns-ahead-werder-clash",
+      "at": "2026-12-18T13:53:22.478Z"
+     }
+    }
+   }
+  },
+  "lecce|inter milan|2026-12-18": {
+   "kickoff": "2026-12-18T19:45:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Lecce vs Inter Milan",
+      "kickoff": "2026-12-18T19:45:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Current previews show no rotation or postponement, Inter's last game was 3-3 and Lecce concede often.",
+      "source": "https://thefootballfaithful.com/lecce-vs-inter-prediction-odds-18-12-2026/",
+      "at": "2026-12-18T13:53:22.478Z"
+     }
+    }
+   }
+  }
  },
- "updatedAt": "2026-12-18T13:50:54.234Z"
+ "morningDay": "2026-12-18",
+ "tries": {
+  "2026-12-18|morning|": 2
+ },
+ "updatedAt": "2026-12-18T13:53:22.478Z"
 }

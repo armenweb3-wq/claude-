@@ -17,6 +17,36 @@
     return `${body}${failed[b.leg] ? `<div class="hint">${failed[b.leg]}</div>` : ""}<button class="seg-btn" data-ana="${b.leg}" ${waiting ? "disabled" : ""}>${waiting ? "Searching the news… about a minute" : a ? "Check again" : "Analyse this bet"}</button>`;
   }
 
+  // Scores looked up for this slip, shaped like the app's own results so one rule settles both.
+  const extraOf = (b) => (b.scores || []).map((x, i) => {
+    if (!x) return null;
+    const [home, away] = b.selections[i].match.split(" vs ");
+    return { home, away, status: "FINISHED", homeScore: x.home, awayScore: x.away, utcDate: b.selections[i].kickoff };
+  }).filter(Boolean);
+  const over = (s, b) => Date.now() - (s.kickoff ? new Date(s.kickoff).getTime() : b.leg) > 2.5 * 3600000;
+  const unknown = (b) => app.betView(b, extraOf(b)).some((v, i) => !/hit|miss/.test(v.cls) && over(b.selections[i], b));
+
+  async function lookUp(id) {
+    const bet = load().find((b) => b.leg === id);
+    if (!bet || busy.has(id) || !get(KEY)) return;
+    busy.add(id); delete failed[id];
+    save(load().map((b) => (b.leg === id ? { ...b, lookedAt: Date.now(), looks: (b.looks || 0) + 1 } : b)));
+    render();
+    try {
+      const got = await g.Scan.results(get(KEY), bet, new Date());
+      save(load().map((b) => (b.leg === id ? { ...b, scores: got.map((x, i) => x || (b.scores || [])[i] || null),
+        selections: b.selections.map((s, i) => (s.type === "other" && got[i] && got[i].pick ? { ...s, decided: got[i].pick } : s)) } : b)));
+    } catch (e) { failed[id] = e.message; }
+    busy.delete(id); render();
+  }
+
+  function summary(list) {
+    if (!list.length) return "";
+    const t = g.Scan.totals(list.map((b) => ({ bet: b, result: app.effectiveResult(b, extraOf(b)).result })));
+    const money = Object.entries(t.money).map(([c, n]) => `<b class="${n < 0 ? "neg" : "pos"}">${n < 0 ? "-" : "+"}${c} ${Math.abs(n).toFixed(2)}</b>`).join(" · ");
+    return `<div class="res-sum"><div><b>${t.won}</b><span>won</span></div><div><b>${t.lost}</b><span>lost</span></div><div><b>${t.running}</b><span>running</span></div></div>${money ? `<p class="fine">Total won or lost: ${money}</p>` : ""}`;
+  }
+
   async function analyse(id) {
     const bet = load().find((b) => b.leg === id);
     if (!bet || busy.has(id)) return;
@@ -35,15 +65,20 @@
   function render() {
     const box = $("slips"); if (!box || !app) return;
     const list = load();
-    box.innerHTML = list.map((b, i) => {
-      const r = app.effectiveResult(b), views = app.betView(b);
+    box.innerHTML = summary(list) + list.map((b, i) => {
+      const r = app.effectiveResult(b, extraOf(b)), views = app.betView(b, extraOf(b));
       const head = r.result === "won" ? `<span class="pill won">Won ${money(b, b.stake * b.odds)}</span>` : r.result === "lost" ? `<span class="pill lost">Lost ${money(b, b.stake)}</span>` : `<span class="pill pending">Running</span>`;
       return `<article class="plan"><div class="pend-head"><b>${views.length === 1 ? views[0].game : views.length + " games"}</b>${head}</div>
         <div class="pend-money">Stake ${money(b, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(b, b.stake * b.odds)}</div>
         ${app.legRows(views)}
         ${r.result === "pending" || b.analysis ? analysisOf(b) : ""}
+        ${r.result === "pending" && unknown(b) ? `<button class="seg-btn" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
         <div class="pend-hand">${r.result === "pending" ? `<button class="link-btn inline" data-slip="${i}|won">I won</button> · <button class="link-btn inline" data-slip="${i}|lost">I lost</button> · ` : ""}<button class="link-btn inline" data-slip="${i}|remove">Remove</button></div></article>`;
     }).join("");
+    box.querySelectorAll("[data-res]").forEach((x) => { x.onclick = () => lookUp(+x.dataset.res); });
+    // finished games the app has no score for are looked up by itself: at most 3 times a slip, 3 hours apart
+    const due = get(KEY) && list.find((b) => !busy.has(b.leg) && (b.looks || 0) < 3 && Date.now() - (b.lookedAt || 0) > 3 * 3600000 && app.effectiveResult(b, extraOf(b)).result === "pending" && unknown(b));
+    if (due) setTimeout(() => lookUp(due.leg), 0);
     box.querySelectorAll("[data-ana]").forEach((x) => { x.onclick = () => analyse(+x.dataset.ana); });
     box.querySelectorAll("[data-slip]").forEach((x) => { x.onclick = () => {
       const [i, what] = x.dataset.slip.split("|"), l = load(), b = l[i];

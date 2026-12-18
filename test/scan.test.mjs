@@ -32,3 +32,12 @@ test("a placed bet is analysed game by game; unsafe text and links are removed",
   assert.ok(!/[<>]/.test(out.games[0].for));
   await assert.rejects(Scan.analyse("k", bet, new Date(), answer({ stop_reason: "refusal", content: [] })), /didn't finish/);
 });
+
+test("only a finished game gives a score, and money is never added across currencies", async () => {
+  const bet = { date: "2026-12-18", selections: [{ match: "A vs B", label: "x" }, { match: "C vs D", label: "y" }] };
+  const text = '{"games":[{"n":1,"finished":true,"home":2,"away":1,"pick":"won","source":"https://e.com"},{"n":2,"finished":false,"home":0,"away":0}]}';
+  const out = await Scan.results("k", bet, new Date(), async () => ({ ok: true, json: async () => ({ stop_reason: "end_turn", content: [{ type: "text", text }] }) }));
+  assert.equal(out[0].home, 2); assert.equal(out[1], null);
+  const t = Scan.totals([{ result: "won", bet: { stake: 10, odds: 2.5, currency: "EUR" } }, { result: "lost", bet: { stake: 5, odds: 2, currency: "USD" } }, { result: "pending", bet: {} }]);
+  assert.deepEqual(t, { won: 1, lost: 1, running: 1, money: { EUR: 15, USD: -5 } });
+});

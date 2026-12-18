@@ -74,6 +74,7 @@
   const teamSide = (m, team) => globalThis.Teams.side(m, team);
   function legState(sel, m) {
     if (!sel || typeof sel === "string") return "manual";
+    if (sel.decided) return sel.decided === "won" ? "hit" : "miss";   // a pick the score alone can't settle, looked up
     if (sel.manual || MANUAL_TYPES.includes(sel.type)) return "manual";
     if (!m) return "pending";
     const fin = m.status === "FINISHED", hs = m.homeScore, as = m.awayScore;
@@ -1083,7 +1084,7 @@
   }
   async function refresh() { await loadAi(); const m = await loadLive(); render(m || []); }
   setupMenu();
-  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b) => effectiveResult(b, lastMatches), betView: (b) => betView(b, lastMatches), legRows, events: () => (odds && odds.sports && odds.sports.football) || [] });
+  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, events: () => (odds && odds.sports && odds.sports.football) || [] });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
   document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });
   $("settingsBtn").onclick = () => { markLook(); showView("settings"); };

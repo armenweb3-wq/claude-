@@ -6,6 +6,29 @@
   const save = (list) => localStorage.setItem(SLIPS, JSON.stringify(list));
   const $ = (id) => document.getElementById(id);
   const WHAT = { team_win: "A team wins", double_chance: "A team wins or draws", draw: "Draw", over_goals: "More goals than", under_goals: "Fewer goals than", btts: "Both teams score", other: "Something else (I mark it)" };
+  const busy = new Set(), failed = {};
+  const SAY = { good: "✅ Looks good", doubt: "⚠️ A doubt", bad: "⛔ Looks bad" };
+  const TONE = { good: "keep", doubt: "warn", bad: "skip" };
+
+  function analysisOf(b) {
+    const a = b.analysis, waiting = busy.has(b.leg);
+    const body = !a ? "" : a.games.map((x, i) => (x ? `<div class="ai-line ${TONE[x.verdict]}"><b>${SAY[x.verdict]} · ${b.selections[i].match.replace(" vs ", " v ")}</b><span>For: ${x.for}</span><span>Against: ${x.against}</span>${x.source ? `<a href="${x.source}" target="_blank" rel="noopener">Source</a>` : ""}</div>` : "")).join("")
+      + `<p class="fine">${a.overall} Checked ${new Date(a.at).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}. It is not a promise.</p>`;
+    return `${body}${failed[b.leg] ? `<div class="hint">${failed[b.leg]}</div>` : ""}<button class="seg-btn" data-ana="${b.leg}" ${waiting ? "disabled" : ""}>${waiting ? "Searching the news… about a minute" : a ? "Check again" : "Analyse this bet"}</button>`;
+  }
+
+  async function analyse(id) {
+    const bet = load().find((b) => b.leg === id);
+    if (!bet || busy.has(id)) return;
+    if (!get(KEY)) { note("Paste your key in Settings first."); return; }
+    busy.add(id); delete failed[id]; render();
+    try {
+      const found = await g.Scan.analyse(get(KEY), bet, new Date());
+      save(load().map((b) => (b.leg === id ? { ...b, analysis: found } : b)));   // the list may have changed meanwhile
+    } catch (e) { failed[id] = e.message; }
+    busy.delete(id); render();
+  }
+
   let app = null, form = null;   // app: { effectiveResult, betView, legRows, events() }
 
   const money = (b, n) => `${b.currency ? b.currency + " " : ""}${n.toFixed(2)}`;
@@ -18,8 +41,10 @@
       return `<article class="plan"><div class="pend-head"><b>${views.length === 1 ? views[0].game : views.length + " games"}</b>${head}</div>
         <div class="pend-money">Stake ${money(b, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(b, b.stake * b.odds)}</div>
         ${app.legRows(views)}
+        ${r.result === "pending" || b.analysis ? analysisOf(b) : ""}
         <div class="pend-hand">${r.result === "pending" ? `<button class="link-btn inline" data-slip="${i}|won">I won</button> · <button class="link-btn inline" data-slip="${i}|lost">I lost</button> · ` : ""}<button class="link-btn inline" data-slip="${i}|remove">Remove</button></div></article>`;
     }).join("");
+    box.querySelectorAll("[data-ana]").forEach((x) => { x.onclick = () => analyse(+x.dataset.ana); });
     box.querySelectorAll("[data-slip]").forEach((x) => { x.onclick = () => {
       const [i, what] = x.dataset.slip.split("|"), l = load(), b = l[i];
       if (!b) return;
@@ -72,7 +97,8 @@
     $("scanCancel").onclick = () => { form = null; $("scanCheck").innerHTML = ""; };
     $("scanSave").onclick = () => {
       if (!(Number(form.stake) > 0) || !(Number(form.odds) > 1)) { alert("Fill in the stake and the total odds."); return; }
-      save([g.Scan.toBet(form), ...load()]); form = null; $("scanCheck").innerHTML = ""; render();
+      const bet = g.Scan.toBet(form);
+      save([bet, ...load()]); form = null; $("scanCheck").innerHTML = ""; render(); analyse(bet.leg);
     };
   }
 

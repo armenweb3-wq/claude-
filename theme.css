@@ -71,3 +71,4 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .ai-line.warn { border-left-color: var(--amber); } .ai-line.skip { border-left-color: var(--red); }
 .ai-line span { color: var(--muted); } .ai-line a { color: var(--accent); }
 #keyHere .inp { width: 100%; }
+#slips .seg-btn { width: 100%; margin: 8px 0; }

@@ -22,3 +22,13 @@ test("the reader is asked for a fixed shape, and its refusals are said plainly",
   await assert.rejects(Scan.read("k", "a", "d", answer(true, 200, { stop_reason: "refusal", content: [] })), /couldn't finish/);
   await assert.rejects(Scan.read("k", "a", "d", answer(true, 200, { stop_reason: "end_turn", content: [{ type: "text", text: '{"is_slip":false,"games":[]}' }] })), /betting slip/);
 });
+
+test("a placed bet is analysed game by game; unsafe text and links are removed", async () => {
+  const bet = { odds: 2, selections: [{ match: "Lazio vs Roma", label: "Lazio to win" }, { match: "A vs B", label: "Draw" }] };
+  const answer = (j) => async () => ({ ok: true, status: 200, json: async () => j });
+  const text = 'Found it. {"games":[{"n":1,"verdict":"doubt","for":"<b>home</b>","against":"injuries","source":"javascript:x"}],"overall":"Risky."}';
+  const out = await Scan.analyse("k", bet, new Date("2026-12-18T12:00:00Z"), answer({ stop_reason: "end_turn", content: [{ type: "text", text }] }));
+  assert.equal(out.games[0].verdict, "doubt"); assert.equal(out.games[1], null); assert.equal(out.games[0].source, "");
+  assert.ok(!/[<>]/.test(out.games[0].for));
+  await assert.rejects(Scan.analyse("k", bet, new Date(), answer({ stop_reason: "refusal", content: [] })), /didn't finish/);
+});

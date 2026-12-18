@@ -1,7 +1,7 @@
 /* Renders the dashboard from window.BETTING_DATA + live.json. No build step. */
 (function () {
   const D = window.BETTING_DATA;
-  const cur = D.currency;
+  const cur = "$";   // one money sign across the app
   const fmt = (n) => cur + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmt0 = (n) => cur + Math.round(n).toLocaleString();
   // Safe element lookup: if a container is missing (e.g. a stale cached page),
@@ -92,7 +92,7 @@
   }
   function evaluateBet(bet, matches) {
     const m = matchFor(bet, matches);
-    const legs = (bet.selections || []).map((s) => ({ label: typeof s === "string" ? s : s.label, state: legState(s, s && s.match && bet.package ? globalThis.Teams.findMatch(s.match, matches, s.kickoff) : m) }));
+    const legs = (bet.selections || []).map((s) => ({ label: typeof s === "string" ? s : plainOf(s), state: legState(s, s && s.match && bet.package ? globalThis.Teams.findMatch(s.match, matches, s.kickoff) : m) }));
     const hasMiss = legs.some((l) => l.state === "miss");
     const auto = legs.filter((l) => l.state !== "manual");
     const allAutoHit = auto.length > 0 && auto.every((l) => l.state === "hit");
@@ -196,7 +196,7 @@
     const activeEff = eff.find((e) => e.bet.result === "pending");
     if (activeEff) {
       const b = activeEff.bet, ev = activeEff.ev || evaluateBet(b, lastMatches), ret = b.stake * b.odds;
-      const badge = { hit: "✅", miss: "❌", pending: "⏳", manual: "📝" };
+      const badge = { hit: "Won ·", miss: "Lost ·", pending: "Waiting ·", manual: "By hand ·" };
       const legsHtml = ev.legs.map((l) => `<li>${badge[l.state]} ${l.label}${l.state === "manual" ? ' <span class="sub">(confirm manually)</span>' : ""}</li>`).join("");
       let v = "";
       if (ev.verdict === "won") v = `<div class="verdict won">AUTO-SETTLED: WON → ${fmt(ret)}</div>`;
@@ -242,7 +242,7 @@
       return `<div class="bet ${e.result}">
         <div class="bet-top"><span class="leg">Leg ${b.leg} · ${b.date}</span><span class="pill ${e.result}">${e.result}${e.auto ? " · auto" : ""}</span></div>
         <div class="bet-match">${b.match}</div>
-        <div class="bet-sel">${(b.selections || []).map((s) => (typeof s === "string" ? s : s.label)).join(" · ")}</div>
+        <div class="bet-sel">${(b.selections || []).map((s) => (typeof s === "string" ? s : plainOf(s))).join(" · ")}</div>
         <div class="bet-fig"><span>Odds <b>${b.odds.toFixed(2)}</b></span><span>Stake <b>${fmt(b.stake)}</b></span><span class="ret ${e.result === "won" ? "won" : ""}">${e.result === "pending" ? "in play" : "→ " + fmt(e.ret)}</span></div>
       </div>`;
     }).join("") || `<div class="card">No bets in this run yet.</div>`;
@@ -350,7 +350,9 @@
     return r && r.level === "good" && n && n.cap ? { ...r, level: "ok" } : r;
   };
   const rankOf = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
-  const playable = (c) => { const n = newsOf(c); return !(n && n.drop) && rankOf(c) >= 0; };
+  const aiOf = (c) => (globalThis.Check ? globalThis.Check.of(aiChecks, c.sel) : null);
+  const aiLine = (c) => { const a = aiOf(c); return a ? `<div class="ai-line ${a.verdict}"><b>${a.title}</b><span>${a.reason}</span>${a.source ? `<a href="${a.source}" target="_blank" rel="noopener">Source</a>` : ""}</div>` : ""; };
+  const playable = (c) => { const n = newsOf(c), a = aiOf(c); return !(n && n.drop) && rankOf(c) >= 0 && !(a && a.verdict === "skip"); };
   const plainOf = (sel) => (globalThis.Why ? globalThis.Why.plain(sel) : sel.label);
   let shown = [], whyC = null, whyTeam = "home";
 
@@ -375,7 +377,8 @@
   const gameOf = (e) => (globalThis.News && teamNews ? globalThis.News.game(teamNews, e) : null);
   const sideOf = (c) => (c.sel.type === "team_win" && globalThis.Teams.key(c.sel.team) === globalThis.Teams.key(c.e.away) ? "away" : "home");
   function shortWhy(c) {
-    const n = newsOf(c), g = gameOf(c.e);
+    const n = newsOf(c), g = gameOf(c.e), a = aiOf(c);
+    if (a && a.verdict === "skip") return a.reason || "The AI check said skip";
     if (!(n && n.drop)) return "Weak form and results";
     const gone = (t) => t.out.filter((p) => p.key && !p.doubt).length + (t.rested || []).length;
     const most = g ? Math.max(...(c.sel.type === "team_win" ? [gone(g[sideOf(c)])] : [gone(g.home), gone(g.away)])) : 0;
@@ -404,7 +407,7 @@
         <div class="mc-top"><span>${LEAGUE[c.e.sportKey] || "Football"}</span><span>${fmtKick(c.e.commence)}</span></div>
         <div class="mc-team">${crest(g && g.home.id)}${c.e.home}</div><div class="mc-team">${crest(g && g.away.id)}${c.e.away}</div>
         <div class="mc-bet"><div><small>Bet</small><b>${plainOf(c.sel)}</b></div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
-        <div class="mc-note">${r ? `Rating <b>${LV[r.level]}</b>` : "Not rated"}${i === 0 && note ? ` · ${note}` : ""}</div>
+        <div class="mc-note">${r ? `Rating <b>${LV[r.level]}</b>` : "Not rated"}${i === 0 && note ? ` · ${note}` : ""}</div>${aiLine(c)}
         <div class="mc-btns"><button class="mc-add ${picked ? "on" : i === 0 ? "" : "soft"}" data-idea="${i}">${picked ? "Added · remove" : "Add bet"}</button><button class="mc-why" data-why="${i}">Analysis</button></div>
       </div>`;
     };
@@ -449,6 +452,7 @@
     $("why").innerHTML = `<button class="link-btn" data-back>‹ Back</button>
       <div class="pick-card"><div class="pc-top"><div class="pc-name">${plainOf(c.sel)}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
         <div class="mc-team">${crest(game && game.home.id)}${c.e.home}</div><div class="mc-team">${crest(game && game.away.id)}${c.e.away}</div><div class="mc-note">${fmtKick(c.e.commence)}</div>${r ? `<div class="pc-foot"><span class="tag ${r.level}">${LV[r.level]}</span><span></span></div>` : ""}</div>
+      ${aiLine(c)}
       <h3 class="mini-h">Why it could win</h3><div class="leftbox why-yes">${list(why.yes)}</div>
       <h3 class="mini-h">Why it might not</h3><div class="leftbox why-no">${list(why.no)}</div>
       ${game ? `<h3 class="mini-h">Who plays ${eleven ? (eleven.confirmed ? "· confirmed line-up" : "· expected, official line-up 1 hour before") : ""}</h3>
@@ -608,9 +612,9 @@
           const rows = a.entries.map(([name, v]) => {
             const s = 100 * (1 / oddPrice(v)) / a.sum;
             const bk = oddBook(v) ? ` <span class="sub">@ ${oddBook(v)}</span>` : "";
-            return `<div class="crow"><span>${name} (${(+oddPrice(v)).toFixed(2)})${bk}</span><b>€${s.toFixed(2)}</b></div>`;
+            return `<div class="crow"><span>${name} (${(+oddPrice(v)).toFixed(2)})${bk}</span><b>$${s.toFixed(2)}</b></div>`;
           }).join("");
-          return `<div class="card" style="margin-bottom:10px"><div class="bet-match">${a.e.home} v ${a.e.away}</div>${rows}<div class="verdict won">Stake €100 → guaranteed +€${(100 / a.sum - 100).toFixed(2)} (+${((1 / a.sum - 1) * 100).toFixed(2)}%)</div></div>`;
+          return `<div class="card" style="margin-bottom:10px"><div class="bet-match">${a.e.home} v ${a.e.away}</div>${rows}<div class="verdict won">Stake $100 → guaranteed +$${(100 / a.sum - 100).toFixed(2)} (+${((1 / a.sum - 1) * 100).toFixed(2)}%)</div></div>`;
         }).join("")
       : `<div class="card" style="font-size:.85rem;color:var(--muted)">No sure bets in the current odds right now. (Best prices come from one feed/region — real arbs need several bookmakers and rarely last more than minutes.)</div>`;
   }
@@ -713,7 +717,7 @@
       else if (!m && started) { cls = overdue ? "nf" : "wait"; chip = overdue ? "Game not found in results" : "Started, waiting for score"; }
       else if (m && started && !live) { cls = "wait"; chip = "Waiting for result"; }
       const gameName = (sel.match || bet.match || "").replace(" vs ", " v ");
-      return { label: sel.label, game: gameName, cls, chip, kick, nf: cls === "nf" || cls === "man" };
+      return { label: plainOf(sel), game: gameName, cls, chip, kick, nf: cls === "nf" || cls === "man" };
     });
   }
   const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${v.game}</small></div><em>${v.chip}</em></div>`).join("");
@@ -1051,6 +1055,7 @@
   $("restartBtn").onclick = doRestart;
 
   // ---- boot + poll ----
+  let aiChecks = null;   // what the AI web check found: ai-checks.json
   let teamNews = null;   // injuries and line-ups: team-news.json
   let analysis = null, analysisAt = 0;   // table, form and goals: analysis.json, read again only every 3 hours
   let pkgRun = null;   // the AI package run, kept by the Telegram job
@@ -1062,6 +1067,7 @@
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
       try { const nr = await fetch("./team-news.json?t=" + Date.now(), { cache: "no-store" }); if (nr.ok) teamNews = await nr.json(); } catch {}
+      try { const cr = await fetch("./ai-checks.json?t=" + Date.now(), { cache: "no-store" }); if (cr.ok) aiChecks = await cr.json(); } catch {}
       if (j.analysis) analysis = j.analysis;   // an older live.json still carried it
       if (!analysis || Date.now() - analysisAt > 3 * 3600000) { try { const ar = await fetch("./analysis.json?t=" + Math.floor(Date.now() / 3600000)); if (ar.ok) { analysis = await ar.json(); analysisAt = Date.now(); } } catch {} }
       try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) { const st = await tr.json(); trackRecord = st.record || null; pkgRun = st.packageRun || null; } } catch {}

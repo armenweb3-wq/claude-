@@ -67,3 +67,7 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .sc-game label, .sc-two label { display: flex; flex-direction: column; gap: 4px; font-size: .72rem; color: var(--muted); margin-bottom: 8px; }
 .sc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .sc-two .inp, .sc-game .inp { width: 100%; min-width: 0; }
+.ai-line { border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 8px; padding: 8px 10px; margin: 8px 0; display: flex; flex-direction: column; gap: 3px; font-size: .78rem; }
+.ai-line.warn { border-left-color: var(--amber); } .ai-line.skip { border-left-color: var(--red); }
+.ai-line span { color: var(--muted); } .ai-line a { color: var(--accent); }
+#keyHere .inp { width: 100%; }

@@ -19,6 +19,7 @@ import { legResult } from "../lib/engine.mjs";
 import "../lib/picks.js";
 import "../lib/analysis.js";
 import "../lib/news.js";
+import "../lib/check.js";
 import { advancePackageRun } from "./package-run.mjs";
 
 const P = globalThis.Picks, T = globalThis.Teams;
@@ -45,14 +46,15 @@ export function changeWarning(legs, news, now) {
 // ---- morning picks ----
 export const plain = (sel) => sel.type === "over_goals" ? `${Math.ceil(sel.line)} or more goals in the game` : sel.type === "under_goals" ? `${Math.floor(sel.line) + 0} or fewer goals in the game` : sel.label;
 
-export function buildSignals(odds, now, tz = "UTC", analysis = null, news = null) {
-  const A = globalThis.Analysis, DOT = { good: "🟢 Good", ok: "🟡 OK", risky: "🔴 Risky" };
+export function buildSignals(odds, now, tz = "UTC", analysis = null, news = null, checks = null) {
+  const C = globalThis.Check, A = globalThis.Analysis, DOT = { good: "🟢 Good", ok: "🟡 OK", risky: "🔴 Risky" };
   const N = globalThis.News, newsOf = (c) => (news ? N.forEvent(news, c.sel, c.e) : null);
   const readOf = (c) => {   // missing key players cap a pick at OK
     const r = analysis ? A.assess(c.sel, c.e, analysis) : null;
     return r && r.level === "good" && newsOf(c) && newsOf(c).cap ? { ...r, level: "ok" } : r;
   };
-  const playable = (c) => !(newsOf(c) && newsOf(c).drop) && rank(c) >= 0;   // Risky, or too many key players out: not sent
+  const aiOf = (c) => C.of(checks, c.sel);
+  const playable = (c) => !(newsOf(c) && newsOf(c).drop) && rank(c) >= 0 && !(aiOf(c) && aiOf(c).verdict === "skip");   // Risky, key players out, or the AI said skip: not sent
   const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   const end = new Date(now); end.setUTCDate(end.getUTCDate() + 2); end.setUTCHours(0, 0, 0, 0);   // today and tomorrow
   const events = ((odds && odds.sports && odds.sports.football) || [])
@@ -72,7 +74,7 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null, news = null
   shown.forEach((c) => {
     const r = readOf(c), id = items.find((it) => it.legs[0] === c.sel).id;
     textOf.set(id, [NEW, "", `<b>${esc(plain(c.sel))}</b>`, `${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}`,
-      `Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, ...(r && r.notes[0] ? [`<i>${esc(r.notes[0])}</i>`] : []), ...newsLines(newsOf(c))].join("\n"));
+      `Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, ...(r && r.notes[0] ? [`<i>${esc(r.notes[0])}</i>`] : []), ...newsLines(newsOf(c)), ...(aiOf(c) ? [`${aiOf(c).title}${aiOf(c).reason ? `\n<i>${esc(aiOf(c).reason)}</i>` : ""}`] : [])].join("\n"));
   });
   const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0 && playable(c)).sort((x, y) => rank(y) - rank(x)), 3);
   if (pkg) {
@@ -125,7 +127,7 @@ const count = (list) => ({ won: list.filter((s) => s.result === "won").length, l
 const nameOf = (s) => s.kind === "package" ? `Package of ${s.legs.length} games` : s.legs[0].label;
 
 // One pass. send(text, replyToMessageId) returns the Telegram message id. Never mutates its input.
-export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, news = null, packageRun = false, send }) {
+export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, news = null, checks = null, packageRun = false, send }) {
   const st = JSON.parse(JSON.stringify(state || emptyState()));
   const sent = [];
   const out = async (text, replyTo) => { const id = await send(text, replyTo); sent.push({ text, replyTo }); return id; };
@@ -165,10 +167,25 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
       }
     }
 
+    // about an hour before kick-off: the last check, once per game, as a reply under the pick
+    if (checks) {
+      const run_ = st.packageRun;
+      for (const s of [...Object.values(st.signals).filter((x) => !x.result), ...((run_ && run_.bets) || []).filter((b) => b.result === "pending")]) {
+        if (!s.msgId) continue;
+        for (const l of s.legs || s.selections) {
+          const c = globalThis.Check.of(checks, l), tag = l.match + "|" + l.label;
+          if (!c || c.stage !== "final" || new Date(l.kickoff) <= now || (s.confirmed || []).includes(tag)) continue;
+          const head = c.verdict === "keep" ? "✅ <b>CONFIRMED before kick-off</b>" : c.verdict === "warn" ? "⚠️ <b>CAREFUL before kick-off</b>" : "⛔ <b>SIGNAL CHANGED: skip this</b>";
+          await out([head, `<b>${esc(plain(l))}</b> · ${esc(l.match.replace(" vs ", " v "))}`, ...(c.reason ? [esc(c.reason)] : []), ...(c.source ? [esc(c.source)] : [])].join("\n"), s.msgId);
+          s.confirmed = [...(s.confirmed || []), tag];
+        }
+      }
+    }
+
     // one morning message a day, once the morning is here and the prices are fresh
     const fresh = odds && odds.updatedAt && now - new Date(odds.updatedAt) < 24 * 3600000;
     if (fresh && st.lastSignalDay !== day && now.getUTCHours() >= signalHour) {
-      const sig = buildSignals(odds, now, tz, analysis, news);
+      const sig = buildSignals(odds, now, tz, analysis, news, checks);
       if (sig) {
         if (!sig.items.length) await out(sig.text);
         for (const it of sig.items) {   // one message per signal; one already sent (an earlier run broke off) is never sent twice
@@ -227,7 +244,7 @@ async function main() {
     return j.result.message_id;
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
-  const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
+  const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), checks: read("ai-checks.json", null), state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   // A failed send must not stop the job: the scores and the new data still have to be saved. It is tried again next run,

@@ -17,9 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="Matchday" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=57" />
-  <link rel="stylesheet" href="theme.css?v=57" />
-  <script src="theme.js?v=57"></script>
+  <link rel="stylesheet" href="styles.css?v=58" />
+  <link rel="stylesheet" href="theme.css?v=58" />
+  <script src="theme.js?v=58"></script>
 </head>
 <body>
   <div id="updateBar" class="updatebar" hidden><span>A new version is ready.</span><button id="updateNow">Refresh</button></div>
@@ -99,6 +99,11 @@
         <button id="scanBtn" class="place-btn">Scan a slip</button>
         <input id="scanFile" type="file" accept="image/*" hidden />
         <div id="scanNote" class="hint" hidden></div>
+        <div id="keyHere" class="plan" hidden>
+          <p class="fine">Paste your Anthropic key once. It stays on this phone.</p>
+          <input id="aiKey2" class="inp" type="password" autocomplete="off" placeholder="Paste the key here" />
+          <button id="aiSave2" class="place-btn">Save and scan</button>
+        </div>
         <div id="scanCheck"></div>
         <div id="slips"></div>
       </div>
@@ -225,14 +230,15 @@
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=57"></script>
-  <script src="lib/picks.js?v=57"></script>
-  <script src="lib/analysis.js?v=57"></script>
-  <script src="lib/news.js?v=57"></script>
-  <script src="lib/why.js?v=57"></script>
-  <script src="lib/scan.js?v=57"></script>
-  <script src="slips.js?v=57"></script>
-  <script src="data.js?v=57"></script>
-  <script src="app.js?v=57"></script>
+  <script src="lib/teams.js?v=58"></script>
+  <script src="lib/picks.js?v=58"></script>
+  <script src="lib/analysis.js?v=58"></script>
+  <script src="lib/news.js?v=58"></script>
+  <script src="lib/why.js?v=58"></script>
+  <script src="lib/check.js?v=58"></script>
+  <script src="lib/scan.js?v=58"></script>
+  <script src="slips.js?v=58"></script>
+  <script src="data.js?v=58"></script>
+  <script src="app.js?v=58"></script>
 </body>
 </html>

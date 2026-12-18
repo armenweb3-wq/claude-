@@ -90,13 +90,14 @@
   function start(deps) {
     app = deps;
     $("scanBtn").onclick = () => {
-      if (!get(KEY)) { note("First paste your AI reader key in Settings (top of the screen)."); return; }
+      if (!get(KEY)) { $("keyHere").hidden = false; $("aiKey2").focus(); return; }
       $("scanFile").value = ""; $("scanFile").click();
     };
     $("scanFile").onchange = () => { const f = $("scanFile").files[0]; if (f) scan(f); };
     const state = () => { $("aiState").textContent = get(KEY) ? "A key is saved on this phone." : "No key yet."; };
     $("aiSave").onclick = () => { const v = $("aiKey").value.trim(); if (!v) return; localStorage.setItem(KEY, v); $("aiKey").value = ""; note(""); state(); };
     $("aiForget").onclick = () => { localStorage.removeItem(KEY); state(); };
+    $("aiSave2").onclick = () => { const v = $("aiKey2").value.trim(); if (!v) return; localStorage.setItem(KEY, v); $("aiKey2").value = ""; $("keyHere").hidden = true; state(); $("scanFile").value = ""; $("scanFile").click(); };
     state(); render();
   }
   g.Slips = { start, render };

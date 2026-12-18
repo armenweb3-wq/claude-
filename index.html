@@ -17,9 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="Matchday" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=65" />
-  <link rel="stylesheet" href="theme.css?v=65" />
-  <script src="theme.js?v=65"></script>
+  <link rel="stylesheet" href="styles.css?v=66" />
+  <link rel="stylesheet" href="theme.css?v=66" />
+  <script src="theme.js?v=66"></script>
 </head>
 <body>
   <div id="updateBar" class="updatebar" hidden><span>A new version is ready.</span><button id="updateNow">Refresh</button></div>
@@ -95,7 +95,6 @@
     <!-- PLANS -->
     <section class="view" id="view-plans">
       <div class="section">
-        <div id="moneyTop"></div>
         <button id="scanBtn" class="place-btn">Scan a slip</button>
         <input id="scanFile" type="file" accept="image/*" hidden />
         <div id="scanNote" class="hint" hidden></div>
@@ -106,15 +105,6 @@
         </div>
         <div id="scanCheck"></div>
         <div id="slips"></div>
-      </div>
-      <div class="section">
-        <details class="backup" data-part="record"><summary>How the picks have done</summary><div id="planResults"></div></details>
-        <details class="backup" data-part="backup">
-          <summary>Backup and restore</summary>
-          <p class="fine">Your plans and bets live only on this phone. Press <b>Copy my bets</b>, then paste the text into Notes. To restore on this or another phone, paste it back here and press <b>Restore</b>.</p>
-          <textarea id="bkText" rows="4" placeholder="Your backup text appears here. To restore, paste it here."></textarea>
-          <div class="bk-btns"><button id="bkCopy" class="place-btn">Copy my bets</button><button id="bkRestore" class="seg-btn">Restore</button></div>
-        </details>
       </div>
     </section>
 
@@ -140,16 +130,18 @@
         <p class="fine">Kept on this phone.</p>
       </div>
       <div class="section">
-        <h2>What I see</h2>
-        <article class="plan">
-          <label class="showrow"><span>Today tab</span><input type="checkbox" data-show="today" checked /></label>
-          <label class="showrow"><span>AI runs tab</span><input type="checkbox" data-show="runs" checked /></label>
-          <label class="showrow"><span>Money total at the top</span><input type="checkbox" data-show="total" checked /></label>
-          <label class="showrow"><span>€10 · €50 · €100 plans</span><input type="checkbox" data-show="plans" checked /></label>
-          <label class="showrow"><span>How the picks have done</span><input type="checkbox" data-show="record" checked /></label>
-          <label class="showrow"><span>Backup and restore</span><input type="checkbox" data-show="backup" checked /></label>
-          <p class="fine">Switch off what you don't use. Nothing is deleted.</p>
-        </article>
+        <h2>Money and plans</h2>
+        <div id="moneyTop"></div>
+        <div id="planBox"></div>
+      </div>
+      <div class="section">
+        <details class="backup"><summary>How the picks have done</summary><div id="planResults"></div></details>
+        <details class="backup">
+          <summary>Backup and restore</summary>
+          <p class="fine">Your plans and bets live only on this phone. Press <b>Copy my bets</b>, then paste the text into Notes. To restore on this or another phone, paste it back here and press <b>Restore</b>.</p>
+          <textarea id="bkText" rows="4" placeholder="Your backup text appears here. To restore, paste it here."></textarea>
+          <div class="bk-btns"><button id="bkCopy" class="place-btn">Copy my bets</button><button id="bkRestore" class="seg-btn">Restore</button></div>
+        </details>
       </div>
       <div class="section">
         <h2>AI reader for slips</h2>
@@ -231,25 +223,27 @@
   </div>
 
   <nav class="tabbar" aria-label="Sections">
-    <button class="tab active" data-view="picks" data-part="today">Today</button>
+    <button class="tab active" data-view="picks">Today</button>
     <button class="tab" data-view="plans">My bets</button>
-    <button class="tab" data-view="home" data-part="runs">AI runs</button>
+    <button class="tab" data-view="home">AI runs</button>
   </nav>
+
+  <div id="sheet" class="mb-shade" hidden></div>
 
   <!-- bet builder modal -->
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=65"></script>
-  <script src="lib/picks.js?v=65"></script>
-  <script src="lib/analysis.js?v=65"></script>
-  <script src="lib/news.js?v=65"></script>
-  <script src="lib/why.js?v=65"></script>
-  <script src="lib/check.js?v=65"></script>
-  <script src="lib/livescore.js?v=65"></script>
-  <script src="lib/scan.js?v=65"></script>
-  <script src="slips.js?v=65"></script>
-  <script src="data.js?v=65"></script>
-  <script src="app.js?v=65"></script>
+  <script src="lib/teams.js?v=66"></script>
+  <script src="lib/picks.js?v=66"></script>
+  <script src="lib/analysis.js?v=66"></script>
+  <script src="lib/news.js?v=66"></script>
+  <script src="lib/why.js?v=66"></script>
+  <script src="lib/check.js?v=66"></script>
+  <script src="lib/livescore.js?v=66"></script>
+  <script src="lib/scan.js?v=66"></script>
+  <script src="slips.js?v=66"></script>
+  <script src="data.js?v=66"></script>
+  <script src="app.js?v=66"></script>
 </body>
 </html>

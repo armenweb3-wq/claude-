@@ -96,19 +96,16 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .alert { text-align: left; font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; box-shadow: 0 6px 20px #0006; }
 .alert.w { border-color: var(--green); } .alert.l { border-color: var(--red); }
 .alert span { color: var(--muted); font-size: .76rem; }
-.mb-steps { display: flex; gap: 4px; margin: 0 0 8px; } .mb-steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--border); }
-.mb-steps i.hit { background: var(--green); } .mb-steps i.miss { background: var(--red); } .mb-steps i.live { background: var(--amber); }
-.mb-sum { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; margin-bottom: 4px; font-size: .8rem; } .mb-sum span { color: var(--muted); }
-.mb-game { display: flex; align-items: center; gap: 9px; padding: 9px 8px; border-top: 1px solid var(--border); }
-.mb-game.next { background: var(--panel); border: 1px solid var(--amber); border-radius: 10px; }
-.mb-game .pdot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); }
-.mb-game.hit .pdot { background: var(--green); } .mb-game.miss .pdot { background: var(--red); } .mb-game.live .pdot { background: var(--amber); }
-.mb-game div { flex: 1; min-width: 0; } .mb-game b { display: block; font-size: .84rem; } .mb-game b .crest { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; } .mb-game small { color: var(--muted); font-size: .76rem; }
-.mb-game em { font-style: normal; font-size: .74rem; font-weight: 700; color: var(--muted); text-align: right; flex: none; }
-.mb-game.hit em { color: var(--green); } .mb-game.miss em { color: var(--red); } .mb-game.live em { color: var(--amber); }
-.mb-tag { display: block; font-style: normal; font-size: .64rem; text-transform: uppercase; color: var(--amber); }
-.mb-acts { display: flex; gap: 6px; margin-top: 8px; } .mb-acts button { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 0; color: var(--muted); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
-.off { display: none !important; }
-.mb-tidy { display: flex; justify-content: center; gap: 16px; margin-top: 8px; }
-.showrow { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
-.showrow input { width: 22px; height: 22px; accent-color: var(--green); }
+.mb-show { width: 100%; margin: 12px 0 10px; font-weight: 700; }
+.mb-card { border: 1px solid var(--border); border-radius: 14px; background: var(--panel); margin-bottom: 12px; padding: 4px 12px; }
+.mb-card header, .mb-card footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: .92rem; }
+.mb-card header em { font-style: normal; font-weight: 800; } .mb-card.w footer b { color: var(--green); } .mb-card.l footer b { color: var(--red); }
+.mb-card footer { border-top: 1px solid var(--border); }
+.mb-card footer button { background: none; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; color: var(--text); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.mb-game { display: flex; width: 100%; gap: 10px; align-items: center; background: none; border: 0; border-top: 1px solid var(--border); padding: 11px 0; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.mb-game > span:nth-child(2) { flex: 1; min-width: 0; } .mb-game b { display: block; font-size: .9rem; } .mb-game small { color: var(--amber); font-size: .8rem; } .mb-game i { font-style: normal; color: var(--muted); font-size: 1.2rem; }
+.mb-shade { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; } .mb-shade[hidden] { display: none; }
+.mb-pop { width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 18px 18px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+.mb-pop h3 { margin: 0 0 8px; } .mb-pop p { margin: 6px 0; } .mb-logos .crest { width: 36px; height: 36px; margin-right: 8px; }
+.mb-act { display: block; width: 100%; margin-top: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.mb-act.red { color: var(--red); } .mb-act.close { color: var(--muted); }

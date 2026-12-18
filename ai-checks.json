@@ -42,6 +42,27 @@
       "reason": "Bayern are missing Kane, Musiala, Neuer, Laimer, Saibari and the suspended Kimmich, may have new injuries, and have lost two in a row.",
       "source": "https://bulinews.com/kompany-hints-fresh-bayern-injury-concerns-ahead-werder-clash",
       "at": "2026-12-18T13:53:22.478Z"
+     },
+     "final": {
+      "verdict": "warn",
+      "reason": "Bayern have lost two in a row and have major injuries including Kane, Musiala, Olise and Pavlović, and I couldn't find confirmed line-ups.",
+      "source": "https://sports.yahoo.com/soccer/articles/bayern-dealt-shock-injury-blow-132400326.html",
+      "at": "2026-12-18T18:15:43.405Z"
+     }
+    },
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Bayern Munich vs Werder Bremen",
+      "kickoff": "2026-12-18T19:30:00Z"
+     },
+     "final": {
+      "verdict": "warn",
+      "reason": "Bayern are missing Kane, Musiala, Olise and Pavlović, which cuts their scoring, and I couldn't find confirmed line-ups.",
+      "source": "https://www.goal.com/en-in/betting/tips/bayern-munich-vs-werder-bremen-predictions-19-12-2026/A%3Abltdd2777f674c0f452",
+      "at": "2026-12-18T18:15:43.405Z"
      }
     }
    }
@@ -70,7 +91,8 @@
  "morningDay": "2026-12-18",
  "tries": {
   "2026-12-18|morning|": 2,
-  "2026-12-18|final|Frosinone vs Lazio": 1
+  "2026-12-18|final|Frosinone vs Lazio": 1,
+  "2026-12-18|final|Bayern Munich vs Werder Bremen,Bayern Munich vs Werder Bremen": 1
  },
- "updatedAt": "2026-12-18T18:00:51.212Z"
+ "updatedAt": "2026-12-18T18:15:43.405Z"
 }

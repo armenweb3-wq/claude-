@@ -48,7 +48,10 @@
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Bayern Munich vs Werder Bremen|Over 2.5 goals"
+   ]
   },
   "2026-12-17-s1.4-1": {
    "id": "2026-12-17-s1.4-1",
@@ -89,7 +92,10 @@
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Bayern Munich vs Werder Bremen|Bayern Munich to win"
+   ]
   },
   "2026-12-17-s1.4-3": {
    "id": "2026-12-17-s1.4-3",
@@ -149,7 +155,10 @@
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 9,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Bayern Munich vs Werder Bremen|Bayern Munich to win"
+   ]
   },
   "2026-12-18-s1.4-3": {
    "id": "2026-12-18-s1.4-3",
@@ -283,7 +292,10 @@
     "result": "pending",
     "returnAmount": 0,
     "msgId": 6,
-    "warned": true
+    "warned": true,
+    "confirmed": [
+     "Bayern Munich vs Werder Bremen|Over 2.5 goals"
+    ]
    }
   ],
   "history": []

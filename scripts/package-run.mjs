@@ -7,6 +7,7 @@
 import { legResult } from "../lib/engine.mjs";
 import "../lib/picks.js";
 import "../lib/analysis.js";
+import "../lib/news.js";
 
 const P = globalThis.Picks, T = globalThis.Teams, A = globalThis.Analysis;
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -31,7 +32,7 @@ export function settleBet(bet, matches) {
   return null;
 }
 
-export async function advancePackageRun(st, { odds, matches, analysis, now, tz = "UTC", out }) {
+export async function advancePackageRun(st, { odds, matches, analysis, news = null, now, tz = "UTC", out }) {
   const run = st.packageRun = st.packageRun || emptyRun();
   const pending = run.bets.find((b) => b.result === "pending");
   if (pending) {
@@ -54,7 +55,7 @@ export async function advancePackageRun(st, { odds, matches, analysis, now, tz =
   const events = ((odds.sports && odds.sports.football) || []).filter((e) => { const t = new Date(e.commence) - now; return t > 30 * 60000 && t < 60 * 3600000; });
   const used = new Set(run.bets.flatMap((b) => b.selections.map((s) => s.match)));
   const rank = (c) => { const r = analysis ? A.assess(c.sel, c.e, analysis) : null; return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
-  const pool = (bands) => bands.flatMap((b) => P.betsInBand(events, b)).filter((c) => rank(c) >= 0 && !used.has(c.sel.match))
+  const pool = (bands) => bands.flatMap((b) => P.betsInBand(events, b)).filter((c) => rank(c) >= 0 && !used.has(c.sel.match) && !(news && globalThis.News.forEvent(news, c.sel, c.e).drop))
     .sort((x, y) => rank(y) - rank(x) || new Date(x.e.commence) - new Date(y.e.commence));
   let pkg = P.buildPackage(pool([1.2]), 3);
   if (!pkg || pkg.length < 2) pkg = P.buildPackage(pool([1.2, 1.4]), 2);   // too few near 1.20: allow the next price band

@@ -67,6 +67,7 @@ try {
   eval(fs.readFileSync("lib/teams.js", "utf8")); // sets globalThis.Teams
   eval(fs.readFileSync("lib/picks.js", "utf8")); // sets globalThis.Picks
   eval(fs.readFileSync("lib/analysis.js", "utf8")); // sets globalThis.Analysis
+  eval(fs.readFileSync("lib/news.js", "utf8")); // sets globalThis.News
   eval(data);                 // sets window.BETTING_DATA
   globalThis.window.BETTING_DATA = window.BETTING_DATA;
   eval(app);                  // runs the IIFE -> render([]) etc.

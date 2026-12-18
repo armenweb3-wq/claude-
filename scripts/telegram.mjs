@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { legResult } from "../lib/engine.mjs";
 import "../lib/picks.js";
 import "../lib/analysis.js";
+import "../lib/news.js";
 import { advancePackageRun } from "./package-run.mjs";
 
 const P = globalThis.Picks, T = globalThis.Teams;
@@ -31,19 +32,34 @@ export const emptyState = () => ({ hello: false, lastSignalDay: "", lastRecapDay
 const fmtTime = (iso, tz) => new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: tz }) + (tz === "UTC" ? " UTC" : "");
 const dayKey = (d) => d.toISOString().slice(0, 10);
 
+// What the message says about missing players. No team-news file at all: nothing is claimed.
+const newsLines = (n) => !n ? [] : !n.checked ? ["❔ Missing players not checked for this game"] : n.lines.length ? n.lines.map((l) => `🚑 ${esc(l)}`) : ["✔️ No key players reported missing"];
+
+// A reply under a pick already sent, when news since then would have stopped it.
+export function changeWarning(legs, news, now) {
+  const bad = legs.filter((l) => new Date(l.kickoff) > now).map((l) => ({ l, n: globalThis.News.forLeg(news, l) })).filter((x) => x.n.drop);
+  if (!bad.length) return null;
+  return ["⚠️ <b>SIGNAL CHANGED: skip this</b>", "", ...bad.flatMap((x) => [`<b>${esc(plain(x.l))}</b> · ${esc(x.l.match.replace(" vs ", " v "))}`, ...x.n.lines.map((s) => `🚑 ${esc(s)}`)])].join("\n");
+}
+
 // ---- morning picks ----
 export const plain = (sel) => sel.type === "over_goals" ? `${Math.ceil(sel.line)} or more goals in the game` : sel.type === "under_goals" ? `${Math.floor(sel.line) + 0} or fewer goals in the game` : sel.label;
 
-export function buildSignals(odds, now, tz = "UTC", analysis = null) {
+export function buildSignals(odds, now, tz = "UTC", analysis = null, news = null) {
   const A = globalThis.Analysis, DOT = { good: "🟢 Good", ok: "🟡 OK", risky: "🔴 Risky" };
-  const readOf = (c) => (analysis ? A.assess(c.sel, c.e, analysis) : null);
+  const N = globalThis.News, newsOf = (c) => (news ? N.forEvent(news, c.sel, c.e) : null);
+  const readOf = (c) => {   // missing key players cap a pick at OK
+    const r = analysis ? A.assess(c.sel, c.e, analysis) : null;
+    return r && r.level === "good" && newsOf(c) && newsOf(c).cap ? { ...r, level: "ok" } : r;
+  };
+  const playable = (c) => !(newsOf(c) && newsOf(c).drop);   // too many key players out: not sent at all
   const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   const end = new Date(now); end.setUTCDate(end.getUTCDate() + 2); end.setUTCHours(0, 0, 0, 0);   // today and tomorrow
   const events = ((odds && odds.sports && odds.sports.football) || [])
     .filter((e) => new Date(e.commence) > now && new Date(e.commence) < end);
   const day = dayKey(now), items = [], shown = [], seen = new Set();   // one pick per game, across both price bands
   for (const band of [1.2, 1.4]) {
-    const cands = P.betsInBand(events, band), picks = [];
+    const cands = P.betsInBand(events, band).filter(playable), picks = [];
     for (const c of cands) { const k = P.gameKey(c.e); if (seen.has(k)) continue; seen.add(k); picks.push(c); if (picks.length === 3) break; }
     picks.forEach((c, i) => {
       items.push({ id: `${day}-s${band}-${i + 1}`, kind: "single", odds: c.price, legs: [c.sel], level: (readOf(c) || {}).level || "none" });
@@ -56,9 +72,9 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null) {
   shown.forEach((c) => {
     const r = readOf(c), id = items.find((it) => it.legs[0] === c.sel).id;
     textOf.set(id, [NEW, "", `<b>${esc(plain(c.sel))}</b>`, `${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}`,
-      `Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, ...(r && r.notes[0] ? [`<i>${esc(r.notes[0])}</i>`] : [])].join("\n"));
+      `Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, ...(r && r.notes[0] ? [`<i>${esc(r.notes[0])}</i>`] : []), ...newsLines(newsOf(c))].join("\n"));
   });
-  const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0).sort((x, y) => rank(y) - rank(x)), 3);
+  const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0 && playable(c)).sort((x, y) => rank(y) - rank(x)), 3);
   if (pkg) {
     const o = P.combined(pkg), id = `${day}-pkg-1`;
     items.push({ id, kind: "package", odds: o, legs: pkg.map((c) => c.sel) });
@@ -109,7 +125,7 @@ const count = (list) => ({ won: list.filter((s) => s.result === "won").length, l
 const nameOf = (s) => s.kind === "package" ? `Package of ${s.legs.length} games` : s.legs[0].label;
 
 // One pass. send(text, replyToMessageId) returns the Telegram message id. Never mutates its input.
-export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, packageRun = false, send }) {
+export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, news = null, packageRun = false, send }) {
   const st = JSON.parse(JSON.stringify(state || emptyState()));
   const sent = [];
   const out = async (text, replyTo) => { const id = await send(text, replyTo); sent.push({ text, replyTo }); return id; };
@@ -138,10 +154,21 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
       }
     }
 
+    // news since a pick went out: say once, under that pick
+    if (news) {
+      const run_ = st.packageRun;
+      const open = [...Object.values(st.signals).filter((s) => !s.result), ...((run_ && run_.bets) || []).filter((b) => b.result === "pending")];
+      for (const s of open) {
+        if (s.warned || !s.msgId) continue;
+        const text = changeWarning(s.legs || s.selections, news, now);
+        if (text) { await out(text, s.msgId); s.warned = true; }
+      }
+    }
+
     // one morning message a day, once the morning is here and the prices are fresh
     const fresh = odds && odds.updatedAt && now - new Date(odds.updatedAt) < 24 * 3600000;
     if (fresh && st.lastSignalDay !== day && now.getUTCHours() >= signalHour) {
-      const sig = buildSignals(odds, now, tz, analysis);
+      const sig = buildSignals(odds, now, tz, analysis, news);
       if (sig) {
         if (!sig.items.length) await out(sig.text);
         for (const it of sig.items) {   // one message per signal; one already sent (an earlier run broke off) is never sent twice
@@ -175,7 +202,7 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
       }
       st.lastWeeklyDay = day;
     }
-    if (packageRun) await advancePackageRun(st, { odds, matches, analysis, now, tz, out });
+    if (packageRun) await advancePackageRun(st, { odds, matches, analysis, news, now, tz, out });
   } catch (e) { return { state: st, sent, error: e }; }   // keep what did go out, so nothing is sent twice
   // forget decided signals older than two weeks so the file stays small
   for (const [k, s] of Object.entries(st.signals)) if (s.result && now - new Date(s.sent) > 14 * 86400000) delete st.signals[k];
@@ -200,7 +227,7 @@ async function main() {
     return j.result.message_id;
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
-  const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
+  const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   // A failed send must not stop the job: the scores and the new data still have to be saved. It is tried again next run,

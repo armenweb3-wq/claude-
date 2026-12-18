@@ -342,7 +342,14 @@
     renderPicks(); renderPlans(); renderResults(); showView("plans");
   }
   const LV = { good: "Good", ok: "OK", risky: "Risky" };
-  const readOf = (c) => (globalThis.Analysis && analysis ? globalThis.Analysis.assess(c.sel, c.e, analysis) : null);
+  const newsOf = (c) => (globalThis.News && teamNews ? globalThis.News.forEvent(teamNews, c.sel, c.e) : null);
+  const readOf = (c) => {   // missing key players cap a pick at OK
+    const r = globalThis.Analysis && analysis ? globalThis.Analysis.assess(c.sel, c.e, analysis) : null;
+    const n = newsOf(c);
+    return r && r.level === "good" && n && n.cap ? { ...r, level: "ok" } : r;
+  };
+  const playable = (c) => { const n = newsOf(c); return !(n && n.drop); };
+  const newsHtml = (c) => { const n = newsOf(c); if (!n) return ""; return `<div class="pc-news">${!n.checked ? "❔ Missing players not checked" : n.lines.length ? n.lines.map((l) => "🚑 " + l).join("<br>") : "✔️ No key players reported missing"}</div>`; };
   const rankOf = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   let whyOpen = "";
   function renderPicks() {
@@ -351,7 +358,7 @@
     const inDay = (n) => upcoming.filter((e) => { const t = new Date(e.commence); return t >= dayStart(n) && t < dayStart(n + 1); });
     const soon = inDay(dayOff);
     // one list: everything priced near 1.20 or near 1.40, best-looking first, then by kick-off
-    const list = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4))
+    const list = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4)).filter(playable)
       .sort((x, y) => rankOf(y) - rankOf(x) || new Date(x.e.commence) - new Date(y.e.commence)).slice(0, 14);
     slip = slip.filter((c) => upcoming.some((e) => P.gameKey(e) === pickKey(c)));   // drop games that have started
     const isPicked = (c) => slip.some((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
@@ -363,6 +370,7 @@
         <div class="pc-top"><div class="pc-name">${c.sel.label}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
         <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>
         ${r ? `<div class="pc-facts">${(whyOpen === key ? r.notes : r.notes.slice(0, 3)).map((n) => `<div>${n}</div>`).join("")}</div>` : ""}
+        ${newsHtml(c)}
         <div class="pc-foot">${r ? `<span class="tag ${r.level}">${LV[r.level]}</span>${r.notes.length > 3 ? `<span class="why-btn" data-why="${i}">${whyOpen === key ? "Fewer facts" : "All " + r.notes.length + " facts"}</span>` : ""}` : "<span></span>"}<span class="pc-add">${picked ? "✓ Added" : "Tap to add"}</span></div>
       </div>`;
     };
@@ -372,12 +380,12 @@
       <div class="tray-btns">${open.length ? open.map((s) => `<button class="tray-go" data-pkgplan="${s}">Put in $${s}<small>stake ${usd(planState(s, plans[s]).bank)}</small></button>`).join("") : `<span class="tray-no">No plan can take a bet right now.</span>`}</div>
       <button class="link-btn" data-clear>Clear</button>
     </div>`;
-    const best = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4)).filter((c) => rankOf(c) >= 0);
+    const best = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4)).filter((c) => rankOf(c) >= 0 && playable(c));
     $("pick").innerHTML = `<div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
       ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap one game, or several to play them together.</div>` : `<p class="lead">Tap the games you like. One game is a single bet. Two or more are played together.</p>`}
       ${list.length ? list.map(card).join("") : `<div class="hint">No priced games on this day yet. Prices update through the day, so try another day.</div>`}
       ${list.length > 2 ? `<button class="link-btn center" data-fill>Pick the best 3 together for me</button>` : ""}
-      <p class="fine">Good, OK and Risky is a rule of thumb from the table, recent form and goals. It is not a prediction and it does not know injuries or line-ups.</p>
+      <p class="fine">Good, OK and Risky is a rule of thumb from the table, recent form and goals. It is not a prediction. A game where 2 or more key players are out is not listed.</p>
       ${tray}`;
     const box = $("pick");
     box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });
@@ -974,6 +982,7 @@
   $("restartBtn").onclick = doRestart;
 
   // ---- boot + poll ----
+  let teamNews = null;   // injuries and line-ups: team-news.json
   let analysis = null, analysisAt = 0;   // table, form and goals: analysis.json, read again only every 3 hours
   let pkgRun = null;   // the AI package run, kept by the Telegram job
   let trackRecord = null;   // how each kind of pick did, kept by the Telegram job
@@ -983,6 +992,7 @@
       if (!r.ok) return null;
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+      try { const nr = await fetch("./team-news.json?t=" + Math.floor(Date.now() / 600000)); if (nr.ok) teamNews = await nr.json(); } catch {}
       if (j.analysis) analysis = j.analysis;   // an older live.json still carried it
       if (!analysis || Date.now() - analysisAt > 3 * 3600000) { try { const ar = await fetch("./analysis.json?t=" + Math.floor(Date.now() / 3600000)); if (ar.ok) { analysis = await ar.json(); analysisAt = Date.now(); } } catch {} }
       try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) { const st = await tr.json(); trackRecord = st.record || null; pkgRun = st.packageRun || null; } } catch {}

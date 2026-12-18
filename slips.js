@@ -82,9 +82,23 @@
 
   const plansBar = () => `<div class="mb-plans">${app.plans().map((p) => `<button data-plan="${p.stake}" data-do="${p.lost ? "reset" : p.pending ? "show" : "choose"}"><b>€${p.stake} plan</b><span>${money("EUR", p.bank)}${p.won ? " · " + p.won + " in a row" : ""}</span><i>${p.lost ? "Lost · start again" : p.pending ? "Running" : "Choose a bet"}</i></button>`).join("")}</div>`;
 
+  // How far along the bet is: games won, games left, and what the next one needs.
+  function progress(views) {
+    const won = views.filter((v) => v.cls === "hit").length, lost = views.filter((v) => v.cls === "miss").length;
+    const left = views.filter((v) => v.cls !== "hit" && v.cls !== "miss").sort((a, b) => !!b.live - !!a.live || String(a.kick || "z").localeCompare(String(b.kick || "z")));
+    return { won, lost, left };
+  }
+  function tracker(r) {
+    const v = r.views, p = progress(v), n = p.left[0];
+    const head = r.result === "lost" ? `Lost · ${p.won} of ${v.length} came in` : r.result === "won" ? "All won" : `${p.won} of ${v.length} won · ${p.left.length} to go`;
+    const next = r.result === "pending" && !p.lost && n
+      ? `<p><b>${n.live ? "Now" : p.left.length === 1 ? "Last one" : "Next"}: ${n.game}</b><span>${n.live || n.cls === "man" || n.cls === "nf" ? n.chip : n.kick ? when(n.kick) : ""}</span><span>You need: <strong>${n.need}</strong></span></p>` : "";
+    return `<div class="mb-track"><div class="mb-steps">${v.map((x) => `<i class="${x.cls}"></i>`).join("")}</div><small>${head}</small>${next}</div>`;
+  }
+
   function detail(r) {
     const b = r.bet, waiting = r.result === "pending";
-    const head = `<div class="pend-money">Stake ${money(r.cur, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(r.cur, b.stake * b.odds)}</div>${app.legRows(r.views)}`;
+    const head = `<div class="pend-money">Stake ${money(r.cur, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(r.cur, b.stake * b.odds)}</div>${tracker(r)}${app.legRows(r.views)}`;
     const mine = waiting ? `<button class="link-btn inline" data-mark="${r.id}|won">I won</button> · <button class="link-btn inline" data-mark="${r.id}|lost">I lost</button>` : "";
     if (r.plan) return `${head}<div class="pend-hand">${mine}${mine ? " · " : ""}<button class="link-btn inline" data-mark="${r.id}|remove">Remove</button></div>`;
     return `${head}${waiting || b.analysis ? analysisOf(b) : ""}
@@ -97,7 +111,7 @@
     const title = v.length === 1 ? v[0].game : v.length + " games";
     const won = v.filter((x) => x.cls === "hit").length, kick = v.map((x) => x.kick).filter(Boolean).sort()[0];
     const worst = b.analysis && !done ? (b.analysis.games.some((x) => x && x.verdict === "bad") ? " · AI: looks bad" : b.analysis.games.some((x) => x && x.verdict === "doubt") ? " · AI: a doubt" : " · AI: looks good") : "";
-    const sub = [money(r.cur, b.stake), done ? day(r.at) : kick && new Date(kick) > Date.now() ? when(kick) : "", !done && v.length > 1 && won ? `${won} of ${v.length} won` : "", r.plan ? `€${r.plan.stake} plan` : ""].filter(Boolean).join(" · ") + worst;
+    const sub = [money(r.cur, b.stake), done ? day(r.at) : kick && new Date(kick) > Date.now() ? when(kick) : "", !done && v.length > 1 ? `${won} of ${v.length} won, ${v.length - won - v.filter((x) => x.cls === "miss").length} to go` : "", r.plan ? `€${r.plan.stake} plan` : ""].filter(Boolean).join(" · ") + worst;
     const amount = r.result === "won" ? signed(r.cur, b.stake * (b.odds - 1)) : r.result === "lost" ? signed(r.cur, -b.stake) : money(r.cur, b.stake * b.odds);
     const tone = r.result === "won" ? "w" : r.result === "lost" ? "l" : "p", isOpen = open.has(r.id);
     return `<div class="mb-bet ${tone}"><button class="mb-line" data-open="${r.id}" aria-expanded="${isOpen}"><span class="mb-dot"></span><span class="mb-what"><b>${title}</b><small>${sub}</small></span><em>${amount}</em></button>${isOpen ? `<div class="mb-detail">${detail(r)}</div>` : ""}</div>`;

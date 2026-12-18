@@ -708,6 +708,18 @@
     return id ? `https://crests.football-data.org/${+id}.png` : "";
   }
   const badge = (u) => (u ? `<img class="crest" src="${u}" alt="" onerror="this.remove()">` : "");
+  // What has to happen for this pick, in plain words; with the score, what is still missing.
+  function needs(sel, m, live) {
+    const goals = live && m.homeScore != null ? m.homeScore + m.awayScore : null, line = Number(sel.line);
+    if (sel.type === "team_win") return sel.team + " to win";
+    if (sel.type === "double_chance") return sel.team + " to win or draw";
+    if (sel.type === "draw") return "a draw";
+    if (sel.type === "btts") return "both teams to score";
+    if (sel.type === "no_draw") return "a winner, not a draw";
+    if (sel.type === "over_goals") { const n = Math.floor(line) + 1 - (goals || 0); return goals == null ? n + " goals or more" : n + " more goal" + (n === 1 ? "" : "s"); }
+    if (sel.type === "under_goals") { const n = Math.ceil(line) - 1 - (goals || 0); return goals == null ? n + " goals or fewer" : n > 0 ? "no more than " + n + " more goal" + (n === 1 ? "" : "s") : "no more goals"; }
+    return plainOf(sel);
+  }
   function betView(bet, matches) {
     return (bet.selections || []).map((s) => {
       const sel = typeof s === "string" ? { label: s } : s;
@@ -729,7 +741,7 @@
       else if (m && started && !live) { cls = "wait"; chip = "Waiting for result"; }
       const gameName = (sel.match || bet.match || "").replace(" vs ", " v ");
       const logos = [(m && m.homeLogo) || crestUrl(home), (m && m.awayLogo) || crestUrl(away)];
-      return { label: plainOf(sel), game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
+      return { label: plainOf(sel), need: needs(sel, m, live), live, game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
     });
   }
   const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${(v.logos || []).map(badge).join("")}${v.game}</small></div><em>${v.chip}</em></div>`).join("");

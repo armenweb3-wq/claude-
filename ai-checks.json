@@ -1,1 +1,8 @@
-{ "games": {}, "morningDay": "", "tries": {} }
+{
+ "games": {},
+ "morningDay": "",
+ "tries": {
+  "2026-12-18|morning|": 1
+ },
+ "updatedAt": "2026-12-18T13:50:54.234Z"
+}

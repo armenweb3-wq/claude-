@@ -741,7 +741,7 @@
       else if (m && started && !live) { cls = "wait"; chip = "Waiting for result"; }
       const gameName = (sel.match || bet.match || "").replace(" vs ", " v ");
       const logos = [(m && m.homeLogo) || crestUrl(home), (m && m.awayLogo) || crestUrl(away)];
-      return { label: plainOf(sel), need: needs(sel, m, live), live, game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
+      return { label: plainOf(sel), need: needs(sel, m, live), live, minute: live ? m.minute || (m.status === "PAUSED" ? "HT" : "") : "", game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
     });
   }
   const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${(v.logos || []).map(badge).join("")}${v.game}</small></div><em>${v.chip}</em></div>`).join("");

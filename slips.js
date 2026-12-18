@@ -92,13 +92,14 @@
   const inOrder = (r) => r.views.map((v, i) => ({ ...v, i })).sort((a, b) => String(a.kick || "z").localeCompare(String(b.kick || "z")));
 
   // One game: a round mark, the two teams, the score, and what you still need.
+  const liveLabel = (v) => (v.minute === "HT" ? "Half time" : ("Live " + (v.minute || "")).trim());
   function gameRow(r, v) {
     const soon = v.kick && new Date(v.kick) > Date.now();
     const kind = v.cls === "hit" || v.cls === "miss" || v.cls === "live" ? v.cls : v.cls === "man" || v.cls === "nf" ? "man" : "wait";
     const mark = { hit: "✓", miss: "✕", live: "", man: "?", wait: "" }[kind];
     const right = v.score ? `<em>${v.score.replace("-", " – ")}</em>` : soon ? `<em class="time">${when(v.kick)}</em>` : "";
     const under = !still(v) ? (v.cls === "hit" ? "Won" : "Lost") : r.result !== "pending" ? "" : kind === "man" ? v.chip : "Needs " + v.need;
-    return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}</span>${kind === "live" ? `<span class="mb-score"><i>Live</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
+    return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}</span>${kind === "live" ? `<span class="mb-score"><i>${liveLabel(v)}</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
   }
 
   function summary(r) {
@@ -117,7 +118,7 @@
     const live = r.result === "pending" && v.some((x) => x.live);
     return `<article class="mb-card ${tone}${isOpen ? " open" : ""}">
       <button class="mb-head" data-card="${r.id}" aria-expanded="${isOpen}">
-        <span class="mb-top"><small>${r.plan ? `€${r.plan.stake} plan` : "Your slip"} · ${money(r.cur, b.stake)}</small>${live ? `<i class="mb-live">Live</i>` : ""}</span>
+        <span class="mb-top"><small>${r.plan ? `€${r.plan.stake} plan` : "Your slip"} · ${money(r.cur, b.stake)}</small>${live ? `<i class="mb-live">${liveLabel(v.find((x) => x.live))}</i>` : ""}</span>
         <span class="mb-mid"><b>${title}</b><em>${money(r.cur, b.stake * b.odds)}</em></span>
         <span class="mb-steps">${v.map((x) => `<i class="${x.cls}"></i>`).join("")}</span>
         <span class="mb-bottom"><small>${summary(r)}</small><i class="mb-arrow">⌄</i></span>

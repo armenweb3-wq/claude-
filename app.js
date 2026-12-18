@@ -1147,7 +1147,7 @@
     setTimeout(() => el.remove(), 30000);
   }
   setupMenu();
-  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
+  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, badge, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
   document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });
   $("settingsBtn").onclick = () => { markLook(); showView("settings"); };

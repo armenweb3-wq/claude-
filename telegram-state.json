@@ -4,14 +4,14 @@
  "lastRecapDay": "2026-12-18",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 2,
-  "lost": 0
+  "won": 4,
+  "lost": 1
  },
  "record": {
   "since": "2026-12-18",
   "good": {
-   "won": 2,
-   "lost": 0
+   "won": 4,
+   "lost": 1
   },
   "ok": {
    "won": 0,
@@ -47,7 +47,7 @@
    "level": "good",
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
-   "result": null,
+   "result": "lost",
    "warned": true,
    "confirmed": [
     "Bayern Munich vs Werder Bremen|Over 2.5 goals"
@@ -91,7 +91,7 @@
    "level": "good",
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
-   "result": null,
+   "result": "won",
    "warned": true,
    "confirmed": [
     "Bayern Munich vs Werder Bremen|Bayern Munich to win"
@@ -157,7 +157,7 @@
    "level": "good",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 9,
-   "result": null,
+   "result": "won",
    "warned": true,
    "confirmed": [
     "Bayern Munich vs Werder Bremen|Bayern Munich to win"
@@ -269,41 +269,85 @@
  "packageRun": {
   "start": 100,
   "target": 10,
-  "run": 1,
+  "run": 2,
   "bets": [
    {
     "leg": 1,
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "package": true,
-    "match": "Package: Bayern Munich v Werder Bremen + Bayer Leverkusen v Eintracht Frankfurt",
-    "kickoff": "2026-12-19T14:30:00Z",
+    "match": "Package: Bayer Leverkusen v Eintracht Frankfurt + Barcelona v Real Sociedad + Deportivo La Coruña v Real Madrid",
+    "kickoff": "2026-12-20T20:00:00Z",
     "selections": [
-     {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Bayern Munich vs Werder Bremen",
-      "kickoff": "2026-12-18T19:30:00Z"
-     },
      {
       "label": "Over 2.5 goals",
       "type": "over_goals",
       "line": 2.5,
       "match": "Bayer Leverkusen vs Eintracht Frankfurt",
       "kickoff": "2026-12-19T14:30:00Z"
+     },
+     {
+      "label": "Barcelona to win",
+      "type": "team_win",
+      "team": "Barcelona",
+      "match": "Barcelona vs Real Sociedad",
+      "kickoff": "2026-12-19T20:00:00Z"
+     },
+     {
+      "label": "Real Madrid to win",
+      "type": "team_win",
+      "team": "Real Madrid",
+      "match": "Deportivo La Coruña vs Real Madrid",
+      "kickoff": "2026-12-20T20:00:00Z"
      }
     ],
     "stake": 100,
-    "odds": 1.55,
+    "odds": 1.77,
     "result": "pending",
     "returnAmount": 0,
-    "msgId": 6,
-    "warned": true,
-    "confirmed": [
-     "Bayern Munich vs Werder Bremen|Over 2.5 goals"
-    ]
+    "msgId": 41
    }
   ],
-  "history": []
+  "history": [
+   {
+    "run": 1,
+    "wins": 0,
+    "bank": 0,
+    "bets": [
+     {
+      "leg": 1,
+      "date": "2026-12-17",
+      "package": true,
+      "match": "Package: Bayern Munich v Werder Bremen + Bayer Leverkusen v Eintracht Frankfurt",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "selections": [
+       {
+        "label": "Over 2.5 goals",
+        "type": "over_goals",
+        "line": 2.5,
+        "match": "Bayern Munich vs Werder Bremen",
+        "kickoff": "2026-12-18T19:30:00Z"
+       },
+       {
+        "label": "Over 2.5 goals",
+        "type": "over_goals",
+        "line": 2.5,
+        "match": "Bayer Leverkusen vs Eintracht Frankfurt",
+        "kickoff": "2026-12-19T14:30:00Z"
+       }
+      ],
+      "stake": 100,
+      "odds": 1.55,
+      "result": "lost",
+      "returnAmount": 0,
+      "msgId": 6,
+      "warned": true,
+      "confirmed": [
+       "Bayern Munich vs Werder Bremen|Over 2.5 goals"
+      ],
+      "settled": "2026-12-18T21:31:00.913Z"
+     }
+    ]
+   }
+  ]
  }
 }

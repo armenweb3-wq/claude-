@@ -97,13 +97,28 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .alert.w { border-color: var(--green); } .alert.l { border-color: var(--red); }
 .alert span { color: var(--muted); font-size: .76rem; }
 .mb-show { width: 100%; margin: 12px 0 10px; font-weight: 700; }
-.mb-card { border: 1px solid var(--border); border-radius: 14px; background: var(--panel); margin-bottom: 12px; padding: 4px 12px; }
-.mb-card header, .mb-card footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: .92rem; }
-.mb-card header em { font-style: normal; font-weight: 800; } .mb-card.w footer b { color: var(--green); } .mb-card.l footer b { color: var(--red); }
-.mb-card footer { border-top: 1px solid var(--border); }
-.mb-card footer button { background: none; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; color: var(--text); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
-.mb-game { display: flex; width: 100%; gap: 10px; align-items: center; background: none; border: 0; border-top: 1px solid var(--border); padding: 11px 0; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
-.mb-game > span:nth-child(2) { flex: 1; min-width: 0; } .mb-game b { display: block; font-size: .9rem; } .mb-game small { color: var(--amber); font-size: .8rem; } .mb-game i { font-style: normal; color: var(--muted); font-size: 1.2rem; }
+.mb-card { border: 1px solid var(--border); border-radius: 18px; background: var(--panel); margin-bottom: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.mb-card.w { border-color: var(--green); } .mb-card.l { border-color: var(--red); }
+.mb-head { display: flex; flex-direction: column; gap: 9px; width: 100%; padding: 16px; background: none; border: 0; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.mb-head small { color: var(--muted); font-size: .76rem; font-weight: 700; }
+.mb-top, .mb-mid, .mb-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mb-mid b { font-size: 1.02rem; line-height: 1.3; } .mb-mid em { font-style: normal; font-weight: 800; font-size: 1.35rem; }
+.mb-card.w .mb-mid em { color: var(--green); } .mb-card.l .mb-mid em { color: var(--red); text-decoration: line-through; }
+.mb-live, .mb-score i { font-style: normal; font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #000; background: var(--amber); border-radius: 20px; padding: 2px 8px; }
+.mb-steps { display: flex; gap: 5px; } .mb-steps i { flex: 1; height: 6px; border-radius: 6px; background: var(--border); }
+.mb-steps i.hit { background: var(--green); } .mb-steps i.miss { background: var(--red); } .mb-steps i.live { background: var(--amber); animation: mbpulse 1.4s ease-in-out infinite; }
+.mb-arrow { font-style: normal; color: var(--muted); font-size: 1.2rem; transition: transform .2s; } .open .mb-arrow { transform: rotate(180deg); }
+.mb-games { padding: 0 10px 12px; }
+.mb-game { display: flex; width: 100%; gap: 12px; align-items: center; background: var(--bg); border: 1px solid transparent; border-radius: 14px; margin-bottom: 8px; padding: 12px; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.mb-game.live { border-color: var(--amber); }
+.mb-mark { flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); font-weight: 900; font-size: .85rem; color: #000; }
+.hit .mb-mark { background: var(--green); border-color: var(--green); } .miss .mb-mark { background: var(--red); border-color: var(--red); } .man .mb-mark { color: var(--muted); }
+.live .mb-mark { border-color: var(--amber); background: radial-gradient(circle, var(--amber) 35%, transparent 40%); animation: mbpulse 1.4s ease-in-out infinite; }
+.mb-teams { flex: 1; min-width: 0; } .mb-teams b { display: block; font-size: .9rem; } .mb-teams small { color: var(--muted); font-size: .78rem; }
+.live .mb-teams small { color: var(--amber); font-weight: 700; } .hit .mb-teams small { color: var(--green); } .miss .mb-teams small { color: var(--red); }
+.mb-score { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; } .mb-score em { font-style: normal; font-weight: 800; font-size: 1.05rem; } .mb-score em.time { font-size: .74rem; color: var(--muted); }
+.mb-more { display: block; width: 100%; background: none; border: 0; padding: 8px; color: var(--muted); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+@keyframes mbpulse { 50% { opacity: .45; } }
 .mb-shade { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; } .mb-shade[hidden] { display: none; }
 .mb-pop { width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 18px 18px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
 .mb-pop h3 { margin: 0 0 8px; } .mb-pop p { margin: 6px 0; } .mb-logos .crest { width: 36px; height: 36px; margin-right: 8px; }

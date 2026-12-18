@@ -64,7 +64,8 @@
   const read = (k, d) => { try { return JSON.parse(get(k)) || d; } catch { return d; } };
   const hidden = () => new Set(read(HID, []));
   const setHidden = (set) => localStorage.setItem(HID, JSON.stringify([...set]));
-  let filter = "running", sheet = null;   // sheet: the pop-up that is open, { id, game }
+  let filter = "running", sheet = null;
+  const opened = new Set();   // bets you tapped open   // sheet: the pop-up that is open, { id, game }
 
   // Every bet of yours, scanned or from a plan, in one shape.
   function rows() {
@@ -90,12 +91,14 @@
   const ICON = { hit: "✅", miss: "❌", live: "⏳", man: "❔", nf: "❔" };
   const inOrder = (r) => r.views.map((v, i) => ({ ...v, i })).sort((a, b) => String(a.kick || "z").localeCompare(String(b.kick || "z")));
 
-  // One game in two short lines: what is happening, and what you still need.
+  // One game: a round mark, the two teams, the score, and what you still need.
   function gameRow(r, v) {
     const soon = v.kick && new Date(v.kick) > Date.now();
-    const state = v.live ? ", now " + v.score : !still(v) ? " " + v.score : soon ? ", " + when(v.kick) : "";
-    const under = !still(v) || r.result !== "pending" ? "" : v.cls === "man" || v.cls === "nf" ? v.chip : "Need: " + v.need;
-    return `<button class="mb-game" data-game="${r.id}|${v.i}"><span>${ICON[v.cls] || "🕘"}</span><span><b>${v.game}${state}</b>${under ? `<small>${under}</small>` : ""}</span><i>›</i></button>`;
+    const kind = v.cls === "hit" || v.cls === "miss" || v.cls === "live" ? v.cls : v.cls === "man" || v.cls === "nf" ? "man" : "wait";
+    const mark = { hit: "✓", miss: "✕", live: "", man: "?", wait: "" }[kind];
+    const right = v.score ? `<em>${v.score.replace("-", " – ")}</em>` : soon ? `<em class="time">${when(v.kick)}</em>` : "";
+    const under = !still(v) ? (v.cls === "hit" ? "Won" : "Lost") : r.result !== "pending" ? "" : kind === "man" ? v.chip : "Needs " + v.need;
+    return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}</span>${kind === "live" ? `<span class="mb-score"><i>Live</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
   }
 
   function summary(r) {
@@ -103,15 +106,23 @@
     if (r.result === "won") return "You won " + signed(r.cur, r.bet.stake * (r.bet.odds - 1));
     if (r.result === "lost") return "Lost " + signed(r.cur, -r.bet.stake);
     if (v.some((x) => x.cls === "miss")) return "One game lost";
-    return v.length === 1 ? (v[0].live ? "Playing now" : "Waiting") : `${won} done, ${left} to go`;
+    return v.length === 1 ? (v[0].live ? "Playing now" : "Waiting") : `${won} of ${v.length} won · ${left} to go`;
   }
 
+  // Closed: what the bet is and how far it is. Tap it and the games open.
   function card(r) {
-    const b = r.bet, tone = r.result === "won" ? "w" : r.result === "lost" ? "l" : "p";
-    const name = r.plan ? `€${r.plan.stake} plan` : "Your slip";
-    return `<article class="mb-card ${tone}"><header><b>${name}</b><em>${money(r.cur, b.stake)} → ${money(r.cur, b.stake * b.odds)}</em></header>
-      ${inOrder(r).map((v) => gameRow(r, v)).join("")}
-      <footer><b>${summary(r)}</b><button data-opts="${r.id}">Options ▾</button></footer></article>`;
+    const b = r.bet, v = inOrder(r), isOpen = opened.has(r.id);
+    const tone = r.result === "won" ? "w" : r.result === "lost" || v.some((x) => x.cls === "miss") ? "l" : "p";
+    const title = v.length === 1 ? v[0].game : v.map((x) => x.game.split(" v ")[0]).join(", ");
+    const live = r.result === "pending" && v.some((x) => x.live);
+    return `<article class="mb-card ${tone}${isOpen ? " open" : ""}">
+      <button class="mb-head" data-card="${r.id}" aria-expanded="${isOpen}">
+        <span class="mb-top"><small>${r.plan ? `€${r.plan.stake} plan` : "Your slip"} · ${money(r.cur, b.stake)}</small>${live ? `<i class="mb-live">Live</i>` : ""}</span>
+        <span class="mb-mid"><b>${title}</b><em>${money(r.cur, b.stake * b.odds)}</em></span>
+        <span class="mb-steps">${v.map((x) => `<i class="${x.cls}"></i>`).join("")}</span>
+        <span class="mb-bottom"><small>${summary(r)}</small><i class="mb-arrow">⌄</i></span>
+      </button>
+      ${isOpen ? `<div class="mb-games">${v.map((x) => gameRow(r, x)).join("")}<button class="mb-more" data-opts="${r.id}">Options</button></div>` : ""}</article>`;
   }
 
   function sheetBody(r) {
@@ -149,6 +160,7 @@
     const on = (root, sel, fn) => root.querySelectorAll(sel).forEach((x) => { x.onclick = () => fn(x); });
     const shut = () => { sheet = null; render(); };
     box.querySelector(".mb-show").onchange = (e) => { filter = e.target.value; render(); };
+    on(box, "[data-card]", (x) => { const id = x.dataset.card; if (!opened.delete(id)) opened.add(id); render(); });
     on(box, "[data-game]", (x) => { const [id, i] = x.dataset.game.split("|"); sheet = { id, game: +i }; render(); });
     on(box, "[data-opts]", (x) => { sheet = { id: x.dataset.opts, game: null }; render(); });
     pop.onclick = (e) => { if (e.target === pop) shut(); };
@@ -220,7 +232,7 @@
     $("scanSave").onclick = () => {
       if (!(Number(form.stake) > 0) || !(Number(form.odds) > 1)) { alert("Fill in the stake and the total odds."); return; }
       const bet = g.Scan.toBet(form);
-      save([bet, ...load()]); form = null; $("scanCheck").innerHTML = ""; filter = "running"; render(); analyse(bet.leg);
+      save([bet, ...load()]); form = null; $("scanCheck").innerHTML = ""; filter = "running"; opened.add("s" + bet.leg); render(); analyse(bet.leg);
     };
   }
 

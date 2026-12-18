@@ -52,7 +52,7 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null, news = null
     const r = analysis ? A.assess(c.sel, c.e, analysis) : null;
     return r && r.level === "good" && newsOf(c) && newsOf(c).cap ? { ...r, level: "ok" } : r;
   };
-  const playable = (c) => !(newsOf(c) && newsOf(c).drop);   // too many key players out: not sent at all
+  const playable = (c) => !(newsOf(c) && newsOf(c).drop) && rank(c) >= 0;   // Risky, or too many key players out: not sent
   const rank = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   const end = new Date(now); end.setUTCDate(end.getUTCDate() + 2); end.setUTCHours(0, 0, 0, 0);   // today and tomorrow
   const events = ((odds && odds.sports && odds.sports.football) || [])

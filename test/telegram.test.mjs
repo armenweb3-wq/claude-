@@ -113,7 +113,7 @@ test("with analysis, each pick gets a Good / OK / Risky line, and risky legs sta
   const analysis = { teams, byKey: { "alpha": "1", "beta": "2", "gamma": "3", "delta": "4", "eps": "5", "zeta": "6" } };
   const s = buildSignals(odds, now, "UTC", analysis);
   const all = s.items.map((i) => i.text).join("\n");
-  assert.match(all, /Good/); assert.match(all, /Risky/);
+  assert.match(all, /Good/); assert.ok(!/Risky|Gamma FC to win/.test(all), "a Risky pick is never sent");
   const pkg = s.items.find((i) => i.kind === "package");
   assert.ok(pkg && !pkg.legs.some((l) => l.label === "Gamma FC to win"));
 });

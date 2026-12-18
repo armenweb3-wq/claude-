@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="Matchday" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=54" />
 </head>
 <body>
   <div id="updateBar" class="updatebar" hidden><span>A new version is ready.</span><button id="updateNow">Refresh</button></div>
@@ -64,6 +64,7 @@
   <div class="wrap">
     <!-- DASHBOARD -->
     <section class="view" id="view-home">
+      <div id="runWarn"></div>
       <div id="pkgRun"></div>
       <div class="card hero">
         <div class="leg" id="legLabel">—</div>
@@ -89,10 +90,11 @@
     </section>
 
     <!-- PLANS -->
-    <section class="view active" id="view-plans">
+    <section class="view" id="view-plans">
       <div class="section">
         <h2>My bets</h2>
         <div id="plans"></div>
+        <details class="backup"><summary>Finished bets and track record</summary><div id="planResults"></div></details>
         <details class="backup">
           <summary>Backup and restore</summary>
           <p class="fine">Your plans and bets live only on this phone. Press <b>Copy my bets</b>, then paste the text into Notes. To restore on this or another phone, paste it back here and press <b>Restore</b>.</p>
@@ -103,12 +105,14 @@
     </section>
 
     <!-- PICKS -->
-    <section class="view" id="view-picks">
+    <section class="view active" id="view-picks">
       <div class="section">
-        <h2>Today and tomorrow <span class="live-updated">· tap one to add it</span></h2>
         <div id="pick"></div>
       </div>
     </section>
+
+    <!-- WHY THIS BET -->
+    <section class="view" id="view-why"><div class="section"><div id="why"></div></div></section>
 
     <!-- ADD A BET -->
     <section class="view" id="view-bet">
@@ -131,7 +135,6 @@
     <section class="view" id="view-history">
       <div class="section">
         <h2>Results</h2>
-        <div id="planResults"></div>
         <div id="results" hidden></div>
       </div>
     </section>
@@ -180,21 +183,21 @@
   </div>
 
   <nav class="tabbar" aria-label="Sections">
-    <button class="tab active" data-view="plans"><span>💵</span>My bets</button>
-    <button class="tab" data-view="picks"><span>⭐</span>Today</button>
-    <button class="tab" data-view="home"><span>📈</span>Runs</button>
-    <button class="tab" data-view="history"><span>✓</span>Results</button>
+    <button class="tab active" data-view="picks"><span>⭐</span>Today</button>
+    <button class="tab" data-view="plans"><span>💵</span>My money</button>
+    <button class="tab" data-view="home"><span>📈</span>AI runs</button>
   </nav>
 
   <!-- bet builder modal -->
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=53"></script>
-  <script src="lib/picks.js?v=53"></script>
-  <script src="lib/analysis.js?v=53"></script>
-  <script src="lib/news.js?v=53"></script>
-  <script src="data.js?v=53"></script>
-  <script src="app.js?v=53"></script>
+  <script src="lib/teams.js?v=54"></script>
+  <script src="lib/picks.js?v=54"></script>
+  <script src="lib/analysis.js?v=54"></script>
+  <script src="lib/news.js?v=54"></script>
+  <script src="lib/why.js?v=54"></script>
+  <script src="data.js?v=54"></script>
+  <script src="app.js?v=54"></script>
 </body>
 </html>

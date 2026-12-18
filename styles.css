@@ -377,3 +377,21 @@ button { touch-action: manipulation; }
 .pk-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); font-size: .88rem; } .pk-hist { color: var(--muted); font-size: .8rem; margin-top: 10px; }
 
 .pc-news { font-size: 12px; margin: 4px 0; line-height: 1.4; }
+
+.mini-h { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #6b7280; margin: 16px 2px 8px; }
+.warnbox { background: #fef2f2; border: 1px solid #fecaca; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-size: 14px; line-height: 1.45; }
+.pick-card button.why-btn { background: none; border: 0; font: inherit; cursor: pointer; }
+.bet-big, .bet-small { display: block; width: 100%; margin-top: 10px; border: 0; border-radius: 12px; font: inherit; font-weight: 800; cursor: pointer; }
+.bet-big { background: var(--accent); color: #fff; padding: 14px; }
+.bet-small { background: #ecfdf5; color: var(--accent); padding: 10px; }
+.leftbox { background: #fff; border-radius: 16px; padding: 2px 14px; margin-bottom: 10px; }
+.left-row, .why-row { display: flex; gap: 10px; justify-content: space-between; padding: 10px 0; border-top: 1px solid #eef1f6; font-size: 14px; }
+.left-row:first-child, .why-row:first-child { border-top: 0; }
+.left-row span { display: block; color: #6b7280; font-size: 12.5px; }
+.left-row i { font-style: normal; color: #6b7280; }
+.why-row { justify-content: flex-start; }
+.pitch { background: repeating-linear-gradient(#1f8a4c 0 48px, #1c7f46 48px 96px); border-radius: 18px; padding: 12px 4px; display: flex; flex-direction: column; gap: 14px; }
+.pitch-row { display: flex; justify-content: space-around; }
+.pl { background: none; border: 0; padding: 0; width: 64px; cursor: pointer; font: inherit; }
+.pl img { width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 2px solid #fff; display: block; margin: 0 auto 2px; }
+.pl span { display: block; font-size: 10.5px; font-weight: 700; color: #fff; background: #0008; border-radius: 6px; padding: 1px 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

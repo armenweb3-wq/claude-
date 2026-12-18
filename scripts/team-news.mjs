@@ -42,7 +42,7 @@ export async function buildNews({ get, now, old }) {
   const squads = { ...((old && old.squads) || {}) };
   async function squad(id) {
     const have = squads[id];
-    if (have && now - new Date(have.at) < 3 * DAY) return have;
+    if (have && have.roster && now - new Date(have.at) < DAY) return have;
     const rows = [];
     for (let page = 1; page <= 4; page++) {
       const r = await get(`/players?team=${id}&season=${SEASON}&page=${page}`);
@@ -50,7 +50,9 @@ export async function buildNews({ get, now, old }) {
       if (!r.paging || page >= r.paging.total) break;
     }
     const next = (await get(`/fixtures?team=${id}&next=4`)).response.map((f) => ({ at: f.fixture.date, league: f.league.id }));
-    return (squads[id] = { at: now.toISOString(), key: keyPlayers(rows), next });
+    const prev = (await get(`/fixtures?team=${id}&last=1`)).response[0];
+    const lu = prev ? (await get(`/fixtures/lineups?fixture=${prev.fixture.id}&team=${id}`)).response[0] : null;
+    return (squads[id] = { at: now.toISOString(), key: keyPlayers(rows), roster: rosterOf(rows), last: lu ? { formation: lu.formation, players: xiOf(lu) } : null, next });
   }
   const games = [];
   for (const league of LEAGUES) {
@@ -62,9 +64,10 @@ export async function buildNews({ get, now, old }) {
       const lineups = kickoff - now <= 75 * 60000 ? (await get(`/fixtures/lineups?fixture=${f.fixture.id}`)).response : [];
       const side = async (team) => {
         const s = await squad(team.id), out = missingList(injuries, team.id, s.key);
-        const rested = restedList(lineups.find((l) => l.team.id === team.id), s.key, out);
+        const lineup = lineups.find((l) => l.team.id === team.id), rested = restedList(lineup, s.key, out);
+        const eleven = elevenOf(lineup, s.last, s.roster, out);
         const big = s.next.find((n) => EUROPE[n.league] && new Date(n.at) - kickoff > HOUR && new Date(n.at) - kickoff <= 4 * DAY);
-        return { name: team.name, out, rested, ...(big ? { bigGame: `${EUROPE[big.league]} game ${Math.max(1, Math.round((new Date(big.at) - kickoff) / DAY))} days later` } : {}) };
+        return { name: team.name, out, rested, eleven, ...(big ? { bigGame: `${EUROPE[big.league]} game ${Math.max(1, Math.round((new Date(big.at) - kickoff) / DAY))} days later` } : {}) };
       };
       games.push({ id: f.fixture.id, kickoff: f.fixture.date, lineups: lineups.length > 0, home: await side(f.teams.home), away: await side(f.teams.away) });
     }
@@ -73,8 +76,35 @@ export async function buildNews({ get, now, old }) {
   return { updatedAt: now.toISOString(), games, squads };
 }
 
+// Everyone who has started this season: what the app needs to draw a team and to say who matters.
+export function rosterOf(rows) {
+  return rows.map((r) => ({ id: r.player.id, name: r.player.name,
+    starts: r.statistics.reduce((a, s) => a + (s.games.lineups || 0), 0),
+    goals: r.statistics.reduce((a, s) => a + (s.goals.total || 0), 0),
+    pos: ((r.statistics.find((s) => s.games.position) || { games: {} }).games.position || "Midfielder")[0].replace("A", "F") }))
+    .filter((p) => p.starts > 0).sort((a, b) => b.starts - a.starts).slice(0, 30);
+}
+const xiOf = (lineup) => ((lineup && lineup.startXI) || []).map((p) => ({ id: p.player.id, name: p.player.name, pos: p.player.pos, grid: p.player.grid }));
+
+// The eleven to draw: the official one once it is out; before that, the last one with anybody missing
+// replaced by the fit player of the same position who has started most.
+export function elevenOf(lineup, last, roster, out) {
+  const info = (p) => { const r = roster.find((x) => x.id === p.id); return { ...p, starts: r ? r.starts : 0, goals: r ? r.goals : 0 }; };
+  if (xiOf(lineup).length) return { confirmed: true, formation: lineup.formation, players: xiOf(lineup).map(info) };
+  if (!last || !last.players.length) return null;
+  const gone = new Set(out.filter((o) => !o.doubt).map((o) => o.id)), used = new Set(last.players.map((p) => p.id));
+  const players = last.players.map((p) => {
+    if (!gone.has(p.id)) return info(p);
+    const sub = roster.find((r) => r.pos === p.pos && !used.has(r.id) && !gone.has(r.id));
+    if (!sub) return null;
+    used.add(sub.id);
+    return info({ id: sub.id, name: sub.name, pos: p.pos, grid: p.grid });
+  }).filter(Boolean);
+  return { confirmed: false, formation: last.formation, players };
+}
+
 // Read again when it is two hours old, or a game without line-ups starts within 75 minutes.
-export const due = (old, now) => !old || now - new Date(old.updatedAt) > 2 * HOUR
+export const due = (old, now) => !old || old.games.some((g) => g.home.eleven === undefined) || now - new Date(old.updatedAt) > 2 * HOUR
   || old.games.some((g) => !g.lineups && new Date(g.kickoff) > now && new Date(g.kickoff) - now <= 75 * 60000);
 
 async function main() {
@@ -82,6 +112,7 @@ async function main() {
   if (!KEY) { console.log("No API_FOOTBALL_KEY. Team news not read."); return; }
   let old = null;
   try { old = JSON.parse(readFileSync("team-news.json", "utf8")); } catch {}
+  try { old.squads = JSON.parse(readFileSync("squads.json", "utf8")); } catch {}
   const now = new Date();
   if (!due(old, now)) { console.log("Team news is fresh."); return; }
   let calls = 0;
@@ -94,7 +125,9 @@ async function main() {
   };
   try {
     const news = await buildNews({ get, now, old });
-    writeFileSync("team-news.json", JSON.stringify(news) + "\n");
+    const { squads, ...forApp } = news;   // the squads are the job's own cache; the phone only needs the games
+    writeFileSync("squads.json", JSON.stringify(squads) + "\n");
+    writeFileSync("team-news.json", JSON.stringify(forApp) + "\n");
     console.log(`Team news: ${news.games.length} games, ${calls} requests.`);
   } catch (e) { console.log("::error title=Team news not read::" + e.message); }
 }

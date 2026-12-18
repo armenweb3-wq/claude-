@@ -348,30 +348,53 @@
     const n = newsOf(c);
     return r && r.level === "good" && n && n.cap ? { ...r, level: "ok" } : r;
   };
-  const playable = (c) => { const n = newsOf(c); return !(n && n.drop); };
-  const newsHtml = (c) => { const n = newsOf(c); if (!n) return ""; return `<div class="pc-news">${!n.checked ? "❔ Missing players not checked" : n.lines.length ? n.lines.map((l) => "🚑 " + l).join("<br>") : "✔️ No key players reported missing"}</div>`; };
   const rankOf = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
-  let whyOpen = "";
+  const playable = (c) => { const n = newsOf(c); return !(n && n.drop) && rankOf(c) >= 0; };
+  const plainOf = (sel) => (globalThis.Why ? globalThis.Why.plain(sel) : sel.label);
+  const leftWhy = (c) => { const n = newsOf(c); return n && n.drop ? n.lines[0] : "Risky: form and results don't back it"; };
+  let shown = [], whyC = null, whyTeam = "home";
+
+  // Running bets (the phone's own and the AI run's) that the team news has since turned against.
+  function warnings() {
+    if (!globalThis.News || !teamNews) return [];
+    const open = [];
+    const plans = loadPlans();
+    STAKES.forEach((s) => ((plans[s] && plans[s].bets) || []).forEach((b) => { if (b.result === "pending") open.push({ who: `Your $${s} bet`, bet: b }); }));
+    ((pkgRun && pkgRun.bets) || []).forEach((b) => { if (b.result === "pending") open.push({ who: "AI run bet", bet: b }); });
+    const out = [];
+    open.forEach(({ who, bet }) => (bet.selections || []).forEach((l) => {
+      if (!l.kickoff || new Date(l.kickoff) < new Date()) return;
+      const n = globalThis.News.forLeg(teamNews, l);
+      if (n.drop) out.push({ who, text: `${l.match.replace(" vs ", " v ")}: ${n.lines[0]}` });
+    }));
+    return out;
+  }
+  const warnHtml = (list) => (list.length ? `<div class="warnbox"><b>⚠️ Bad team news on ${list.length === 1 ? "a running bet" : "running bets"}</b>${list.map((w) => `<div>${w.who} · ${w.text}</div>`).join("")}</div>` : "");
+
   function renderPicks() {
     const now = Date.now();
     const upcoming = ((odds && odds.sports && odds.sports.football) || []).filter((e) => new Date(e.commence).getTime() > now);
     const inDay = (n) => upcoming.filter((e) => { const t = new Date(e.commence); return t >= dayStart(n) && t < dayStart(n + 1); });
     const soon = inDay(dayOff);
-    // one list: everything priced near 1.20 or near 1.40, best-looking first, then by kick-off
-    const list = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4)).filter(playable)
-      .sort((x, y) => rankOf(y) - rankOf(x) || new Date(x.e.commence) - new Date(y.e.commence)).slice(0, 14);
+    const all = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4))
+      .sort((x, y) => rankOf(y) - rankOf(x) || new Date(x.e.commence) - new Date(y.e.commence));
+    const seen = new Set();
+    shown = all.filter(playable).filter((c) => { const k = P.gameKey(c.e); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+    const left = all.filter((c) => !playable(c)).filter((c) => { const k = P.gameKey(c.e); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5);
     slip = slip.filter((c) => upcoming.some((e) => P.gameKey(e) === pickKey(c)));   // drop games that have started
     const isPicked = (c) => slip.some((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
     const plans = loadPlans();
     const open = STAKES.filter((s) => { const st = planState(s, plans[s]); return !st.lost && !st.pending && (!planFor || s === planFor); });
+    const tagOf = (r) => (r ? `<span class="tag ${r.level}">${LV[r.level]}</span>` : "");
     const card = (c, i) => {
-      const r = readOf(c), picked = isPicked(c), key = pickKey(c) + c.sel.label;
-      return `<div class="pick-card ${picked ? "picked" : ""}" data-idea="${i}" role="button" tabindex="0">
-        <div class="pc-top"><div class="pc-name">${c.sel.label}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
+      const r = readOf(c), n = newsOf(c), picked = isPicked(c);
+      const short = [r && r.notes[0], n && !n.checked ? "Missing players not checked." : n && n.lines[0]].filter(Boolean);
+      return `<div class="pick-card ${picked ? "picked" : ""}">
+        <div class="pc-top"><div class="pc-name">${plainOf(c.sel)}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
         <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>
-        ${r ? `<div class="pc-facts">${(whyOpen === key ? r.notes : r.notes.slice(0, 3)).map((n) => `<div>${n}</div>`).join("")}</div>` : ""}
-        ${newsHtml(c)}
-        <div class="pc-foot">${r ? `<span class="tag ${r.level}">${LV[r.level]}</span>${r.notes.length > 3 ? `<span class="why-btn" data-why="${i}">${whyOpen === key ? "Fewer facts" : "All " + r.notes.length + " facts"}</span>` : ""}` : "<span></span>"}<span class="pc-add">${picked ? "✓ Added" : "Tap to add"}</span></div>
+        ${i === 0 ? `<div class="pc-facts">${short.map((x) => `<div>${x}</div>`).join("")}</div>` : ""}
+        <div class="pc-foot">${tagOf(r)}<button class="why-btn" data-why="${i}">Why? ›</button></div>
+        <button class="${i === 0 ? "bet-big" : "bet-small"}" data-idea="${i}">${picked ? "✓ Added · tap to remove" : "Bet on this"}</button>
       </div>`;
     };
     const total = slip.length ? P.combined(slip) : 0;
@@ -380,20 +403,54 @@
       <div class="tray-btns">${open.length ? open.map((s) => `<button class="tray-go" data-pkgplan="${s}">Put in $${s}<small>stake ${usd(planState(s, plans[s]).bank)}</small></button>`).join("") : `<span class="tray-no">No plan can take a bet right now.</span>`}</div>
       <button class="link-btn" data-clear>Clear</button>
     </div>`;
-    const best = P.betsInBand(soon, 1.2).concat(P.betsInBand(soon, 1.4)).filter((c) => rankOf(c) >= 0 && playable(c));
-    $("pick").innerHTML = `<div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
-      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap one game, or several to play them together.</div>` : `<p class="lead">Tap the games you like. One game is a single bet. Two or more are played together.</p>`}
-      ${list.length ? list.map(card).join("") : `<div class="hint">No priced games on this day yet. Prices update through the day, so try another day.</div>`}
-      ${list.length > 2 ? `<button class="link-btn center" data-fill>Pick the best 3 together for me</button>` : ""}
-      <p class="fine">Good, OK and Risky is a rule of thumb from the table, recent form and goals. It is not a prediction. A game where 2 or more key players are out is not listed.</p>
+    $("pick").innerHTML = `${warnHtml(warnings())}
+      <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
+      ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap one game, or several to play them together.</div>` : ""}
+      ${shown.length ? `<h3 class="mini-h">Best pick</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">Nothing worth betting on this day. Try another day.</div>`}
+      ${left.length ? `<h3 class="mini-h">Left out, and why</h3><div class="leftbox">${left.map((c) => `<div class="left-row"><div><b>${plainOf(c.sel)}</b><span>${c.e.home} v ${c.e.away}</span><span>${leftWhy(c)}</span></div><i>${c.price.toFixed(2)}</i></div>`).join("")}</div>` : ""}
+      <p class="fine">Good and OK come from the table, form, goals and who is missing. They are not a promise.</p>
       ${tray}`;
+    $("runWarn").innerHTML = warnHtml(warnings().filter((w) => w.who === "AI run bet"));
     const box = $("pick");
     box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });
-    box.querySelectorAll("[data-why]").forEach((x) => { x.onclick = (ev) => { ev.stopPropagation(); const c = list[+x.dataset.why], k = pickKey(c) + c.sel.label; whyOpen = whyOpen === k ? "" : k; renderPicks(); }; });
-    box.querySelectorAll("[data-idea]").forEach((x) => { x.onclick = () => { toggleSlip(list[+x.dataset.idea]); renderPicks(); }; });
-    box.querySelectorAll("[data-fill]").forEach((x) => { x.onclick = () => { slip = P.buildPackage(best.slice().sort((a, b) => rankOf(b) - rankOf(a)), 3) || []; renderPicks(); }; });
+    box.querySelectorAll("[data-why]").forEach((x) => { x.onclick = () => { whyC = shown[+x.dataset.why]; whyTeam = whyC.sel.type === "team_win" && globalThis.Teams.key(whyC.sel.team) === globalThis.Teams.key(whyC.e.away) ? "away" : "home"; renderWhy(); showView("why"); window.scrollTo(0, 0); }; });
+    box.querySelectorAll("[data-idea]").forEach((x) => { x.onclick = () => { toggleSlip(shown[+x.dataset.idea]); renderPicks(); }; });
     box.querySelectorAll("[data-clear]").forEach((x) => { x.onclick = () => { slip = []; renderPicks(); }; });
     box.querySelectorAll("[data-pkgplan]").forEach((x) => { x.onclick = () => placePackage(+x.dataset.pkgplan); });
+  }
+
+  // The official pitch position is "row:column", row 1 the goalkeeper. Without one, group by position.
+  function pitch(players) {
+    const rows = {};
+    players.forEach((p) => { const r = p.grid ? +p.grid.split(":")[0] : { G: 1, D: 2, M: 3, F: 4 }[p.pos] || 3; (rows[r] = rows[r] || []).push(p); });
+    return Object.keys(rows).sort((a, b) => b - a).map((r) => `<div class="pitch-row">${rows[r]
+      .sort((a, b) => (+String(a.grid || "0:0").split(":")[1]) - (+String(b.grid || "0:0").split(":")[1]))
+      .map((p) => `<button class="pl" data-player="${p.id}"><img src="https://media.api-sports.io/football/players/${+p.id}.png" alt="" loading="lazy"><span>${p.name.replace(/^\p{Lu}\. /u, "")}</span></button>`).join("")}</div>`).join("");
+  }
+  function renderWhy() {
+    const c = whyC;
+    if (!c) return;
+    const r = readOf(c), game = globalThis.News && teamNews ? globalThis.News.game(teamNews, c.e) : null;
+    const why = globalThis.Why.reasons(c.sel, c.e, analysis, game);
+    const side = game && game[whyTeam], eleven = side && side.eleven;
+    const out = side ? side.out.filter((p) => p.key || !p.doubt) : [];
+    const list = (items, icon) => (items.length ? items.map((t) => `<div class="why-row"><span>${icon}</span><div>${t}</div></div>`).join("") : `<div class="why-row"><div>Nothing on this side.</div></div>`);
+    $("why").innerHTML = `<button class="link-btn" data-back>‹ Back</button>
+      <div class="pick-card"><div class="pc-top"><div class="pc-name">${plainOf(c.sel)}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
+        <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>${r ? `<div class="pc-foot"><span class="tag ${r.level}">${LV[r.level]}</span><span></span></div>` : ""}</div>
+      <h3 class="mini-h">Why it could win</h3><div class="leftbox">${list(why.yes, "✅")}</div>
+      <h3 class="mini-h">Why it might not</h3><div class="leftbox">${list(why.no, "⚠️")}</div>
+      ${game ? `<h3 class="mini-h">Who plays ${eleven ? (eleven.confirmed ? "· confirmed line-up" : "· expected, official line-up 1 hour before") : ""}</h3>
+      <div class="daybar">${["home", "away"].map((s) => `<button class="sporttab ${s === whyTeam ? "active" : ""}" data-team="${s}">${game[s].name}</button>`).join("")}</div>
+      ${eleven ? `<div class="pitch">${pitch(eleven.players)}</div><div class="hint" id="plInfo">Tap a face to see starts and goals.</div>` : `<div class="hint">No line-up to draw for this team yet.</div>`}
+      ${out.length ? `<div class="leftbox">${out.map((p) => `<div class="left-row"><div><b>${p.name}</b><span>${p.doubt ? "doubtful" : p.why}${p.key ? " · regular player" : ""}</span></div></div>`).join("")}</div>` : ""}` : `<div class="hint">No team news for this game yet.</div>`}`;
+    const box = $("why");
+    box.querySelector("[data-back]").onclick = () => { showView("picks"); };
+    box.querySelectorAll("[data-team]").forEach((x) => { x.onclick = () => { whyTeam = x.dataset.team; renderWhy(); }; });
+    box.querySelectorAll("[data-player]").forEach((x) => { x.onclick = () => {
+      const p = eleven.players.find((q) => q.id === +x.dataset.player);
+      $("plInfo").innerHTML = `<b>${p.name}</b> · ${p.starts} start${p.starts === 1 ? "" : "s"}, ${p.goals} goal${p.goals === 1 ? "" : "s"} this season`;
+    }; });
   }
   function firstCandidate() {
     const list = curated && curated.picks;

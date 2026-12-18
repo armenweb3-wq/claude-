@@ -63,3 +63,16 @@ test("a dropped pick is not sent; a pick already sent gets one SIGNAL CHANGED re
   await run({ odds, matches: [], state: second.state, now, news: bad, send });
   assert.equal(sent.length, 2, "warned once");
 });
+
+test("the eleven is the official one once out; before that, the last one with the missing replaced by position", async () => {
+  const { elevenOf, rosterOf } = await import("../scripts/team-news.mjs");
+  const row = (id, lineups, total, position) => ({ player: { id, name: "p" + id }, statistics: [{ games: { lineups, position }, goals: { total } }] });
+  const roster = rosterOf([row(1, 10, 0, "Goalkeeper"), row(2, 9, 4, "Attacker"), row(3, 5, 1, "Attacker"), row(4, 0, 0, "Defender")]);
+  assert.deepEqual(roster.map((p) => p.pos), ["G", "F", "F"]);
+  const last = { formation: "4-4-2", players: [{ id: 1, name: "p1", pos: "G", grid: "1:1" }, { id: 2, name: "p2", pos: "F", grid: "4:1" }] };
+  const before = elevenOf(undefined, last, roster, [{ id: 2, doubt: false }]);
+  assert.equal(before.confirmed, false);
+  assert.deepEqual(before.players.map((p) => [p.id, p.grid]), [[1, "1:1"], [3, "4:1"]]);
+  const official = elevenOf({ formation: "3-5-2", startXI: [{ player: { id: 2, name: "p2", pos: "F", grid: "4:1" } }] }, last, roster, []);
+  assert.equal(official.confirmed, true); assert.equal(official.players[0].goals, 4);
+});

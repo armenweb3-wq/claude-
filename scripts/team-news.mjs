@@ -67,7 +67,7 @@ export async function buildNews({ get, now, old }) {
         const lineup = lineups.find((l) => l.team.id === team.id), rested = restedList(lineup, s.key, out);
         const eleven = elevenOf(lineup, s.last, s.roster, out);
         const big = s.next.find((n) => EUROPE[n.league] && new Date(n.at) - kickoff > HOUR && new Date(n.at) - kickoff <= 4 * DAY);
-        return { name: team.name, out, rested, eleven, ...(big ? { bigGame: `${EUROPE[big.league]} game ${Math.max(1, Math.round((new Date(big.at) - kickoff) / DAY))} days later` } : {}) };
+        return { id: team.id, name: team.name, out, rested, eleven, ...(big ? { bigGame: `${EUROPE[big.league]} game ${Math.max(1, Math.round((new Date(big.at) - kickoff) / DAY))} days later` } : {}) };
       };
       games.push({ id: f.fixture.id, kickoff: f.fixture.date, lineups: lineups.length > 0, home: await side(f.teams.home), away: await side(f.teams.away) });
     }
@@ -104,7 +104,7 @@ export function elevenOf(lineup, last, roster, out) {
 }
 
 // Read again when it is two hours old, or a game without line-ups starts within 75 minutes.
-export const due = (old, now) => !old || old.games.some((g) => g.home.eleven === undefined) || now - new Date(old.updatedAt) > 2 * HOUR
+export const due = (old, now) => !old || old.games.some((g) => g.home.id === undefined) || now - new Date(old.updatedAt) > 2 * HOUR
   || old.games.some((g) => !g.lineups && new Date(g.kickoff) > now && new Date(g.kickoff) - now <= 75 * 60000);
 
 async function main() {

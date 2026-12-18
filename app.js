@@ -351,7 +351,6 @@
   const rankOf = (c) => { const r = readOf(c); return r ? (r.level === "good" ? 2 : r.level === "ok" ? 1 : -1) : 0; };
   const playable = (c) => { const n = newsOf(c); return !(n && n.drop) && rankOf(c) >= 0; };
   const plainOf = (sel) => (globalThis.Why ? globalThis.Why.plain(sel) : sel.label);
-  const leftWhy = (c) => { const n = newsOf(c); return n && n.drop ? n.lines[0] : "Risky: form and results don't back it"; };
   let shown = [], whyC = null, whyTeam = "home";
 
   // Running bets (the phone's own and the AI run's) that the team news has since turned against.
@@ -369,7 +368,18 @@
     }));
     return out;
   }
-  const warnHtml = (list) => (list.length ? `<div class="warnbox"><b>⚠️ Bad team news on ${list.length === 1 ? "a running bet" : "running bets"}</b>${list.map((w) => `<div>${w.who} · ${w.text}</div>`).join("")}</div>` : "");
+  const warnHtml = (list) => (list.length ? `<details class="warnline"><summary>Team news against ${list.length === 1 ? "a running bet" : list.length + " running bets"}</summary>${list.map((w) => `<div>${w.who} · ${w.text}</div>`).join("")}</details>` : "");
+  const LEAGUE = { soccer_epl: "Premier League", soccer_spain_la_liga: "La Liga", soccer_germany_bundesliga: "Bundesliga", soccer_italy_serie_a: "Serie A", soccer_uefa_champs_league: "Champions League" };
+  const crest = (id) => (id ? `<img class="crest" src="https://media.api-sports.io/football/teams/${+id}.png" alt="">` : "");
+  const gameOf = (e) => (globalThis.News && teamNews ? globalThis.News.game(teamNews, e) : null);
+  const sideOf = (c) => (c.sel.type === "team_win" && globalThis.Teams.key(c.sel.team) === globalThis.Teams.key(c.e.away) ? "away" : "home");
+  function shortWhy(c) {
+    const n = newsOf(c), g = gameOf(c.e);
+    if (!(n && n.drop)) return "Weak form and results";
+    const gone = (t) => t.out.filter((p) => p.key && !p.doubt).length + (t.rested || []).length;
+    const most = g ? Math.max(...(c.sel.type === "team_win" ? [gone(g[sideOf(c)])] : [gone(g.home), gone(g.away)])) : 0;
+    return most ? `${most} key players out` : "Key players out";
+  }
 
   function renderPicks() {
     const now = Date.now();
@@ -385,16 +395,16 @@
     const isPicked = (c) => slip.some((x) => pickKey(x) === pickKey(c) && x.sel.label === c.sel.label);
     const plans = loadPlans();
     const open = STAKES.filter((s) => { const st = planState(s, plans[s]); return !st.lost && !st.pending && (!planFor || s === planFor); });
-    const tagOf = (r) => (r ? `<span class="tag ${r.level}">${LV[r.level]}</span>` : "");
     const card = (c, i) => {
-      const r = readOf(c), n = newsOf(c), picked = isPicked(c);
-      const short = [r && r.notes[0], n && !n.checked ? "Missing players not checked." : n && n.lines[0]].filter(Boolean);
+      const r = readOf(c), n = newsOf(c), picked = isPicked(c), g = gameOf(c.e);
+      const goals = r && /about ([\d.]+) \(line/.exec(r.notes[0] || "");
+      const note = n && !n.checked ? "Missing players not checked" : goals ? `${goals[1]} goals expected` : r && r.notes[0];
       return `<div class="pick-card ${picked ? "picked" : ""}">
-        <div class="pc-top"><div class="pc-name">${plainOf(c.sel)}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
-        <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>
-        ${i === 0 ? `<div class="pc-facts">${short.map((x) => `<div>${x}</div>`).join("")}</div>` : ""}
-        <div class="pc-foot">${tagOf(r)}<button class="why-btn" data-why="${i}">Why? ›</button></div>
-        <button class="${i === 0 ? "bet-big" : "bet-small"}" data-idea="${i}">${picked ? "✓ Added · tap to remove" : "Bet on this"}</button>
+        <div class="mc-top"><span>${LEAGUE[c.e.sportKey] || "Football"}</span><span>${fmtKick(c.e.commence)}</span></div>
+        <div class="mc-team">${crest(g && g.home.id)}${c.e.home}</div><div class="mc-team">${crest(g && g.away.id)}${c.e.away}</div>
+        <div class="mc-bet"><div><small>Bet</small><b>${plainOf(c.sel)}</b></div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
+        <div class="mc-note">${r ? `Rating <b>${LV[r.level]}</b>` : "Not rated"}${i === 0 && note ? ` · ${note}` : ""}</div>
+        <div class="mc-btns"><button class="mc-add ${picked ? "on" : i === 0 ? "" : "soft"}" data-idea="${i}">${picked ? "Added · remove" : "Add bet"}</button><button class="mc-why" data-why="${i}">Analysis</button></div>
       </div>`;
     };
     const total = slip.length ? P.combined(slip) : 0;
@@ -406,8 +416,8 @@
     $("pick").innerHTML = `${warnHtml(warnings())}
       <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
       ${planFor ? `<div class="hint">Adding to your <b>$${planFor} plan</b>. Tap one game, or several to play them together.</div>` : ""}
-      ${shown.length ? `<h3 class="mini-h">Best pick</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">Nothing worth betting on this day. Try another day.</div>`}
-      ${left.length ? `<h3 class="mini-h">Left out, and why</h3><div class="leftbox">${left.map((c) => `<div class="left-row"><div><b>${plainOf(c.sel)}</b><span>${c.e.home} v ${c.e.away}</span><span>${leftWhy(c)}</span></div><i>${c.price.toFixed(2)}</i></div>`).join("")}</div>` : ""}
+      ${shown.length ? `<h3 class="mini-h">Pick of the day</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">Nothing worth betting on this day. Try another day.</div>`}
+      ${left.length ? `<h3 class="mini-h">Not recommended</h3><div class="leftbox">${left.map((c) => { const g = gameOf(c.e); return `<div class="left-row">${crest(g && g[sideOf(c)].id)}<div><b>${plainOf(c.sel)}</b><span>${c.e.home} v ${c.e.away}</span><span>${shortWhy(c)}</span></div><i>${c.price.toFixed(2)}</i></div>`; }).join("")}</div>` : ""}
       <p class="fine">Good and OK come from the table, form, goals and who is missing. They are not a promise.</p>
       ${tray}`;
     $("runWarn").innerHTML = warnHtml(warnings().filter((w) => w.who === "AI run bet"));
@@ -434,12 +444,12 @@
     const why = globalThis.Why.reasons(c.sel, c.e, analysis, game);
     const side = game && game[whyTeam], eleven = side && side.eleven;
     const out = side ? side.out.filter((p) => p.key || !p.doubt) : [];
-    const list = (items, icon) => (items.length ? items.map((t) => `<div class="why-row"><span>${icon}</span><div>${t}</div></div>`).join("") : `<div class="why-row"><div>Nothing on this side.</div></div>`);
+    const list = (items) => (items.length ? items.map((t) => `<div class="why-row"><div>${t}</div></div>`).join("") : `<div class="why-row"><div>Nothing on this side.</div></div>`);
     $("why").innerHTML = `<button class="link-btn" data-back>‹ Back</button>
       <div class="pick-card"><div class="pc-top"><div class="pc-name">${plainOf(c.sel)}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
-        <div class="pc-game">${c.e.home} v ${c.e.away} · ${fmtKick(c.e.commence)}</div>${r ? `<div class="pc-foot"><span class="tag ${r.level}">${LV[r.level]}</span><span></span></div>` : ""}</div>
-      <h3 class="mini-h">Why it could win</h3><div class="leftbox">${list(why.yes, "✅")}</div>
-      <h3 class="mini-h">Why it might not</h3><div class="leftbox">${list(why.no, "⚠️")}</div>
+        <div class="mc-team">${crest(game && game.home.id)}${c.e.home}</div><div class="mc-team">${crest(game && game.away.id)}${c.e.away}</div><div class="mc-note">${fmtKick(c.e.commence)}</div>${r ? `<div class="pc-foot"><span class="tag ${r.level}">${LV[r.level]}</span><span></span></div>` : ""}</div>
+      <h3 class="mini-h">Why it could win</h3><div class="leftbox why-yes">${list(why.yes)}</div>
+      <h3 class="mini-h">Why it might not</h3><div class="leftbox why-no">${list(why.no)}</div>
       ${game ? `<h3 class="mini-h">Who plays ${eleven ? (eleven.confirmed ? "· confirmed line-up" : "· expected, official line-up 1 hour before") : ""}</h3>
       <div class="daybar">${["home", "away"].map((s) => `<button class="sporttab ${s === whyTeam ? "active" : ""}" data-team="${s}">${game[s].name}</button>`).join("")}</div>
       ${eleven ? `<div class="pitch">${pitch(eleven.players)}</div><div class="hint" id="plInfo">Tap a face to see starts and goals.</div>` : `<div class="hint">No line-up to draw for this team yet.</div>`}
@@ -1065,6 +1075,9 @@
   }
   async function refresh() { await loadAi(); const m = await loadLive(); render(m || []); }
   setupMenu();
+  const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
+  document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });
+  $("settingsBtn").onclick = () => { markLook(); showView("settings"); };
   renderNextUp();
   renderCalc();
   render([]);

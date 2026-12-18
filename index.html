@@ -17,7 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="Matchday" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=54" />
+  <link rel="stylesheet" href="styles.css?v=55" />
+  <link rel="stylesheet" href="theme.css?v=55" />
+  <script src="theme.js?v=55"></script>
 </head>
 <body>
   <div id="updateBar" class="updatebar" hidden><span>A new version is ready.</span><button id="updateNow">Refresh</button></div>
@@ -27,6 +29,7 @@
       <button id="menuBtn" class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="brand">Matchday</div>
       <span id="feedHealth" class="feedhealth" title="Scores feed freshness"></span>
+      <button id="settingsBtn" class="icon-btn">Settings</button>
       <button id="refreshBtn" class="refresh-btn" aria-label="Refresh the app" title="Refresh">⟳</button>
     </div>
   </div>
@@ -114,6 +117,19 @@
     <!-- WHY THIS BET -->
     <section class="view" id="view-why"><div class="section"><div id="why"></div></div></section>
 
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="section">
+        <h2>Look</h2>
+        <div class="looks">
+          <button class="look" data-look="dark"><i style="background:linear-gradient(135deg,#0b0e13 55%,#2ee59d 55%)"></i><span><b>Dark</b><small>Black, green numbers</small></span></button>
+          <button class="look" data-look="light"><i style="background:linear-gradient(135deg,#ffffff 55%,#1f4fd8 55%)"></i><span><b>Light</b><small>White, blue numbers</small></span></button>
+          <button class="look" data-look="green"><i style="background:linear-gradient(135deg,#0f2a20 55%,#e8c766 55%)"></i><span><b>Green</b><small>Deep green, gold numbers</small></span></button>
+        </div>
+        <p class="fine">Kept on this phone.</p>
+      </div>
+    </section>
+
     <!-- ADD A BET -->
     <section class="view" id="view-bet">
       <div class="section">
@@ -183,21 +199,21 @@
   </div>
 
   <nav class="tabbar" aria-label="Sections">
-    <button class="tab active" data-view="picks"><span>⭐</span>Today</button>
-    <button class="tab" data-view="plans"><span>💵</span>My money</button>
-    <button class="tab" data-view="home"><span>📈</span>AI runs</button>
+    <button class="tab active" data-view="picks">Today</button>
+    <button class="tab" data-view="plans">My money</button>
+    <button class="tab" data-view="home">AI runs</button>
   </nav>
 
   <!-- bet builder modal -->
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=54"></script>
-  <script src="lib/picks.js?v=54"></script>
-  <script src="lib/analysis.js?v=54"></script>
-  <script src="lib/news.js?v=54"></script>
-  <script src="lib/why.js?v=54"></script>
-  <script src="data.js?v=54"></script>
-  <script src="app.js?v=54"></script>
+  <script src="lib/teams.js?v=55"></script>
+  <script src="lib/picks.js?v=55"></script>
+  <script src="lib/analysis.js?v=55"></script>
+  <script src="lib/news.js?v=55"></script>
+  <script src="lib/why.js?v=55"></script>
+  <script src="data.js?v=55"></script>
+  <script src="app.js?v=55"></script>
 </body>
 </html>

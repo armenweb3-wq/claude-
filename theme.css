@@ -1,0 +1,65 @@
+/* The three looks. Loaded after styles.css, so it decides every colour. */
+:root, html[data-theme="dark"] { color-scheme: dark; --bg:#0b0e13; --panel:#141922; --panel2:#1b2230; --text:#f2f4f8; --muted:#8a93a6; --border:#232a36; --accent:#2ee59d; --onacc:#06130d; --green:#2ee59d; --red:#ff6b7a; --amber:#f5b455; --r:12px; }
+html[data-theme="light"] { color-scheme: light; --bg:#f7f8fa; --panel:#ffffff; --panel2:#f1f3f6; --text:#101828; --muted:#667085; --border:#e6e8ec; --accent:#1f4fd8; --onacc:#ffffff; --green:#067647; --red:#b42318; --amber:#b54708; --r:10px; }
+html[data-theme="green"] { color-scheme: dark; --bg:#0f2a20; --panel:#15372a; --panel2:#1b4434; --text:#f4f1e8; --muted:#9db3a6; --border:#244a3a; --accent:#e8c766; --onacc:#1b1606; --green:#8fe0a8; --red:#ff8f85; --amber:#f0b866; --r:5px; }
+html[data-theme] { --shadow:none; --shadow-lg:0 10px 30px rgba(0,0,0,.3); --bg-solid:var(--bg); }
+html[data-theme] body { background: var(--bg); color: var(--text); }
+html[data-theme] .appbar, html[data-theme] .tabbar { background: var(--bg); border-color: var(--border); }
+html[data-theme] .tabbar { background: var(--panel); }
+html[data-theme] :is(.card,.pick,.plan,.backup,.match,.bet,.track,.chart-box,.nextcard,.res-sum div,.pick-card,.leftbox,.modal-card,.gamebtn,details.cand,.slip) { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r); box-shadow: none; }
+html[data-theme] .pick-card.picked { border-color: var(--accent); background: var(--panel); }
+html[data-theme] :is(.pc-name,.hero .bankroll,.mini .v,.plan-bank,.pk-bank) { color: var(--text); }
+html[data-theme] :is(.pc-facts,.reality,.pick .r,.cand-body .r,.pend-money,.pend-sum,.pc-game,.pk-sub,.fine,footer) { color: var(--muted); }
+html[data-theme] :is(.sporttab,.seg-btn,.refresh-btn,.attbtn,.del-btn,.inp,.backup textarea,.mchip,.modal-x,.ctab,.icon-btn) { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r); box-shadow: none; }
+html[data-theme] .sporttab { background: transparent; border-color: transparent; color: var(--muted); }
+html[data-theme] .sporttab.active { background: var(--text); color: var(--bg); }
+html[data-theme] :is(.place-btn,.restart-btn,.addbtn,.tray-go,.bet-big) { background: var(--accent); color: var(--onacc); border-radius: var(--r); box-shadow: none; }
+html[data-theme] .tab { border-radius: var(--r); padding: 11px 4px; font-size: .8rem; color: var(--muted); background: transparent; }
+html[data-theme] .tab.active { color: var(--accent); background: var(--panel2); }
+html[data-theme] :is(.seg,.progress,.plan-dots i,.pleg em,.hero .pace,.dot,.pend) { background: var(--panel2); border-color: var(--border); color: var(--muted); }
+html[data-theme] .seg button.active { background: var(--panel); color: var(--accent); }
+html[data-theme] .plan-dots i.on, html[data-theme] .dot.won { background: var(--green); color: var(--bg); }
+html[data-theme] .plan-dots i.wait, html[data-theme] .dot.pending { background: var(--amber); color: var(--bg); }
+html[data-theme] .plan-dots i.off, html[data-theme] .dot.lost { background: var(--red); color: var(--bg); }
+html[data-theme] :is(.hint,.verdict,.tag,.pill,.risk) { background: var(--panel2); border-color: var(--border); color: var(--text); }
+html[data-theme] :is(.tag.good,.verdict.won,.pill.won,.pleg.hit em) { color: var(--green); }
+html[data-theme] :is(.tag.risky,.verdict.lost,.pill.lost,.pleg.miss em) { color: var(--red); }
+html[data-theme] :is(.verdict.wait,.pill.pending,.pleg.live em) { color: var(--amber); }
+html[data-theme] :is(.pc-odds,.pend-head span,.price b,.go,.res-sum .pos,.tr-row em,.hist-row b.w) { color: var(--accent); }
+html[data-theme] :is(.res-sum .neg,.hist-row b.l) { color: var(--red); }
+html[data-theme] .tray { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: var(--r); }
+html[data-theme] .tray .link-btn { color: var(--muted); }
+html[data-theme] .disclaimer { background: none; border: 0; color: var(--muted); font-size: .7rem; }
+html[data-theme] .left-row, html[data-theme] .why-row, html[data-theme] .pk-row { border-color: var(--border); }
+html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); }
+
+/* header button, match card, rows */
+.icon-btn { margin-left: auto; font: inherit; font-size: .82rem; font-weight: 600; padding: 8px 12px; cursor: pointer; }
+.appbar-inner .refresh-btn { margin-left: 8px; }
+.mc-top { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-bottom: 10px; }
+.mc-team { display: flex; align-items: center; gap: 10px; font-weight: 600; padding: 3px 0; }
+.crest { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.mc-bet { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.mc-bet small { display: block; color: var(--muted); font-size: .72rem; }
+.mc-bet b { font-size: 1.05rem; }
+.mc-bet .pc-odds { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.mc-note { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+.mc-note b { color: var(--text); }
+.mc-btns { display: flex; gap: 8px; margin-top: 14px; }
+.mc-btns button { font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; border-radius: var(--r); padding: 11px 18px; }
+.mc-add { flex: 1; border: 1px solid var(--accent); background: var(--accent); color: var(--onacc); }
+.mc-add.soft, .mc-add.on { background: transparent; color: var(--accent); }
+.mc-why { border: 1px solid var(--border); background: transparent; color: var(--text); }
+.left-row { align-items: center; justify-content: flex-start; }
+.left-row > div { flex: 1; }
+.warnline { border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: var(--r); background: var(--panel); padding: 10px 12px; margin-bottom: 12px; font-size: .82rem; }
+.warnline summary { cursor: pointer; font-weight: 700; }
+.warnline div { color: var(--muted); margin-top: 6px; }
+.why-row::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; margin-top: 7px; background: var(--muted); }
+.why-yes .why-row::before { background: var(--green); }
+.why-no .why-row::before { background: var(--amber); }
+.looks { display: grid; gap: 10px; }
+.look { display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; cursor: pointer; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
+.look.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.look i { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); flex: none; }
+.look b { display: block; } .look small { color: var(--muted); }

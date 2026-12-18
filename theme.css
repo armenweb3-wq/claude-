@@ -124,3 +124,5 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .mb-pop h3 { margin: 0 0 8px; } .mb-pop p { margin: 6px 0; } .mb-logos .crest { width: 36px; height: 36px; margin-right: 8px; }
 .mb-act { display: block; width: 100%; margin-top: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
 .mb-act.red { color: var(--red); } .mb-act.close { color: var(--muted); }
+.mb-teams small.mb-goal { display: block; color: var(--text); font-weight: 400; } .mb-teams small.mb-when { display: block; color: var(--muted); font-weight: 400; }
+.mb-teams small { display: block; }

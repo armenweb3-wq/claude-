@@ -98,8 +98,12 @@
     const kind = v.cls === "hit" || v.cls === "miss" || v.cls === "live" ? v.cls : v.cls === "man" || v.cls === "nf" ? "man" : "wait";
     const mark = { hit: "✓", miss: "✕", live: "", man: "?", wait: "" }[kind];
     const right = v.score ? `<em>${v.score.replace("-", " – ")}</em>` : soon ? `<em class="time">${when(v.kick)}</em>` : "";
+    const started = v.kick && new Date(v.kick) <= Date.now();
+    const time = started && v.found ? `<small class="mb-when">Kick-off ${when(v.kick)}</small>` : "";
+    const lost = r.result === "pending" && !v.found && (started || !v.kick) && still(v) ? `<small class="mb-when">No live score found for this game</small>` : "";
+    const goals = v.goals.map((x) => `<small class="mb-goal">⚽ ${x.at} ${x.score.replace("-", "–")} ${x.who}</small>`).join("");
     const under = !still(v) ? (v.cls === "hit" ? "Won" : "Lost") : r.result !== "pending" ? "" : kind === "man" ? v.chip : "Needs " + v.need;
-    return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}</span>${kind === "live" ? `<span class="mb-score"><i>${liveLabel(v)}</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
+    return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}${goals}${time}${lost}</span>${kind === "live" ? `<span class="mb-score"><i>${liveLabel(v)}</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
   }
 
   function summary(r) {
@@ -131,7 +135,7 @@
     if (sheet.game != null) {   // one game
       const v = r.views[sheet.game], a = b.analysis && b.analysis.games[sheet.game];
       return `<h3>${v.game}</h3><p class="mb-logos">${(v.logos || []).map(app.badge).join("")}</p>
-        <p>Your pick: <b>${v.label}</b></p><p>${v.chip}</p>${still(v) && r.result === "pending" ? `<p>You need: <b>${v.need}</b></p>` : ""}
+        <p>Your pick: <b>${v.label}</b></p><p>${v.chip}</p>${v.kick ? `<p>Kick-off ${when(v.kick)}</p>` : ""}${v.goals.map((x) => `<p>⚽ ${x.at} · ${x.score.replace("-", "–")} · ${x.who}</p>`).join("")}${still(v) && r.result === "pending" ? `<p>You need: <b>${v.need}</b></p>` : ""}
         ${a ? `<div class="ai-line ${TONE[a.verdict]}"><b>${SAY[a.verdict]}</b><span>For: ${a.for}</span><span>Against: ${a.against}</span>${a.source ? `<a href="${a.source}" target="_blank" rel="noopener">Source</a>` : ""}</div>` : ""}`;
     }
     const waiting = r.result === "pending", hid = hidden().has(r.id);

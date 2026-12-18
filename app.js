@@ -333,7 +333,7 @@
     if (st.lost || st.pending) { alert("This plan can't take a bet right now."); return; }
     const odds = P.combined(slip);
     plan.bets.push({
-      leg: plan.bets.length + 1, date: new Date().toISOString().slice(0, 10), package: slip.length > 1,
+      leg: Math.max(0, ...plan.bets.map((x) => x.leg || 0)) + 1, date: new Date().toISOString().slice(0, 10), package: slip.length > 1,
       match: slip.length > 1 ? "Package: " + slip.map((c) => c.e.home + " v " + c.e.away).join(" + ") : slip[0].e.home + " vs " + slip[0].e.away,
       kickoff: slip.map((c) => c.e.commence).sort().pop(),
       selections: slip.map((c) => c.sel), stake: st.bank, odds, result: "pending", returnAmount: 0,
@@ -405,7 +405,7 @@
       const note = n && !n.checked ? "Missing players not checked" : goals ? `${goals[1]} goals expected` : r && r.notes[0];
       return `<div class="pick-card ${picked ? "picked" : ""}">
         <div class="mc-top"><span>${LEAGUE[c.e.sportKey] || "Football"}</span><span>${fmtKick(c.e.commence)}</span></div>
-        <div class="mc-team">${crest(g && g.home.id)}${c.e.home}</div><div class="mc-team">${crest(g && g.away.id)}${c.e.away}</div>
+        <div class="mc-team">${badge(crestUrl(c.e.home))}${c.e.home}</div><div class="mc-team">${badge(crestUrl(c.e.away))}${c.e.away}</div>
         <div class="mc-bet"><div><small>Bet</small><b>${plainOf(c.sel)}</b></div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
         <div class="mc-note">${r ? `Rating <b>${LV[r.level]}</b>` : "Not rated"}${i === 0 && note ? ` · ${note}` : ""}</div>${aiLine(c)}
         <div class="mc-btns"><button class="mc-add ${picked ? "on" : i === 0 ? "" : "soft"}" data-idea="${i}">${picked ? "Added · remove" : "Add bet"}</button><button class="mc-why" data-why="${i}">Analysis</button></div>
@@ -451,7 +451,7 @@
     const list = (items) => (items.length ? items.map((t) => `<div class="why-row"><div>${t}</div></div>`).join("") : `<div class="why-row"><div>Nothing on this side.</div></div>`);
     $("why").innerHTML = `<button class="link-btn" data-back>‹ Back</button>
       <div class="pick-card"><div class="pc-top"><div class="pc-name">${plainOf(c.sel)}</div><div class="pc-odds">${c.price.toFixed(2)}</div></div>
-        <div class="mc-team">${crest(game && game.home.id)}${c.e.home}</div><div class="mc-team">${crest(game && game.away.id)}${c.e.away}</div><div class="mc-note">${fmtKick(c.e.commence)}</div>${r ? `<div class="pc-foot"><span class="tag ${r.level}">${LV[r.level]}</span><span></span></div>` : ""}</div>
+        <div class="mc-team">${badge(crestUrl(c.e.home))}${c.e.home}</div><div class="mc-team">${badge(crestUrl(c.e.away))}${c.e.away}</div><div class="mc-note">${fmtKick(c.e.commence)}</div>${r ? `<div class="pc-foot"><span class="tag ${r.level}">${LV[r.level]}</span><span></span></div>` : ""}</div>
       ${aiLine(c)}
       <h3 class="mini-h">Why it could win</h3><div class="leftbox why-yes">${list(why.yes)}</div>
       <h3 class="mini-h">Why it might not</h3><div class="leftbox why-no">${list(why.no)}</div>
@@ -699,6 +699,15 @@
   }
   document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { planFor = null; renderPicks(); renderResults(); showView(b.dataset.view); }; });
   // What is happening with each game of a bet, from the same feed the app settles with.
+  // A team's badge: from the team news (API-Sports) or, for the big five leagues, football-data.
+  function crestUrl(name) {
+    if (!name) return "";
+    const key = globalThis.Teams.key(name);
+    for (const x of (teamNews && teamNews.games) || []) for (const t of [x.home, x.away]) if (t && globalThis.Teams.key(t.name) === key) return `https://media.api-sports.io/football/teams/${+t.id}.png`;
+    const id = analysis && analysis.byKey && analysis.byKey[key];
+    return id ? `https://crests.football-data.org/${+id}.png` : "";
+  }
+  const badge = (u) => (u ? `<img class="crest" src="${u}" alt="" onerror="this.remove()">` : "");
   function betView(bet, matches) {
     return (bet.selections || []).map((s) => {
       const sel = typeof s === "string" ? { label: s } : s;
@@ -707,25 +716,30 @@
       const state = legState(sel, m);
       const live = !!m && (m.status === "IN_PLAY" || m.status === "PAUSED");
       const score = m && m.homeScore != null && m.awayScore != null ? m.homeScore + "-" + m.awayScore : "";
+      const minute = live && m.minute ? " · " + m.minute : "";
+      const [home, away] = (name || "").split(" vs ");
       const started = kick && new Date(kick).getTime() <= Date.now();
       const overdue = kick && Date.now() - new Date(kick).getTime() > 3 * 3600000;
       let cls = "wait", chip = "Kicks off " + (kick ? new Date(kick).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "");
       if (state === "manual") { cls = "man"; chip = "Settle by hand"; }
-      else if (state === "hit") { cls = "hit"; chip = live ? "Hit so far " + score : "Won " + score; }
+      else if (state === "hit") { cls = "hit"; chip = live ? "Hit so far " + score + minute : "Won " + score; }
       else if (state === "miss") { cls = "miss"; chip = "Lost " + score; }
-      else if (live) { cls = "live"; chip = "Live " + score; }
+      else if (live) { cls = "live"; chip = "Live " + score + minute; }
       else if (!m && started) { cls = overdue ? "nf" : "wait"; chip = overdue ? "Game not found in results" : "Started, waiting for score"; }
       else if (m && started && !live) { cls = "wait"; chip = "Waiting for result"; }
       const gameName = (sel.match || bet.match || "").replace(" vs ", " v ");
-      return { label: plainOf(sel), game: gameName, cls, chip, kick, nf: cls === "nf" || cls === "man" };
+      const logos = [(m && m.homeLogo) || crestUrl(home), (m && m.awayLogo) || crestUrl(away)];
+      return { label: plainOf(sel), game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
     });
   }
-  const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${v.game}</small></div><em>${v.chip}</em></div>`).join("");
+  const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${(v.logos || []).map(badge).join("")}${v.game}</small></div><em>${v.chip}</em></div>`).join("");
   // Deps for the one "My bets" list (slips.js).
   const planBets = () => { const p = loadPlans(); return STAKES.flatMap((stake) => p[stake].bets.map((bet) => ({ stake, bet, result: effectiveResult(bet, lastMatches).result }))); };
   const planSummaries = () => { const p = loadPlans(); return STAKES.map((stake) => { const st = planState(stake, p[stake]); return { stake, bank: st.bank, won: st.won, lost: st.lost, pending: !!st.pending }; }); };
   function handPlan(stake, res) {
-    const p = loadPlans(), bet = planState(stake, p[stake]).pending;
+    const p = loadPlans();
+    if (String(res).startsWith("remove:")) { p[stake].bets = p[stake].bets.filter((b) => String(b.leg) !== res.slice(7)); savePlans(p); renderPlans(); renderResults(); return; }
+    const bet = planState(stake, p[stake]).pending;
     if (!bet) return;
     bet.result = res; bet.returnAmount = res === "won" ? Math.round(bet.stake * bet.odds * 100) / 100 : 0;
     savePlans(p); renderPlans(); renderResults();
@@ -976,7 +990,7 @@
     if (planFor) {
       const plans = loadPlans(), plan = plans[planFor], st = planState(planFor, plan);
       if (st.lost || st.pending) { alert("This plan can't take a bet right now."); return; }
-      plan.bets.push({ leg: plan.bets.length + 1, date: new Date().toISOString().slice(0, 10), match: m.home + " vs " + m.away, kickoff: m.commence, selections: draftLegs.slice(), stake: st.bank, odds: odds, result: "pending", returnAmount: 0 });
+      plan.bets.push({ leg: Math.max(0, ...plan.bets.map((x) => x.leg || 0)) + 1, date: new Date().toISOString().slice(0, 10), match: m.home + " vs " + m.away, kickoff: m.commence, selections: draftLegs.slice(), stake: st.bank, odds: odds, result: "pending", returnAmount: 0 });
       savePlans(plans);
       closeModal();
       planFor = null;
@@ -1083,7 +1097,43 @@
     try { const r = await fetch("./picks.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) curated = await r.json(); } catch {}
     try { const r = await fetch("./odds.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) odds = await r.json(); } catch {}
   }
-  async function refresh() { await loadAi(); const m = await loadLive(); render(m || []); }
+  let liveNow = [], feed = [];
+  const seenLegs = {};
+  const withLive = (m) => liveNow.concat(m);
+  async function refresh() { await loadAi(); const m = await loadLive(); if (m) feed = m; render(withLive(feed)); }
+
+  // Every bet still open, from this phone: plan bets and scanned slips.
+  function openBets() {
+    let slips = []; try { slips = JSON.parse(localStorage.getItem("md_slips_v1")) || []; } catch {}
+    const plans = loadPlans();
+    return STAKES.flatMap((s) => plans[s].bets).concat(slips).filter((b) => b.result !== "won" && b.result !== "lost");
+  }
+  // While a bet's game is on, read the scores often and say when something happens.
+  async function liveTick() {
+    if (document.hidden) return;
+    const bets = openBets(), now = Date.now();
+    const playing = bets.some((b) => (b.selections || []).some((s) => { const t = new Date(s.kickoff || b.kickoff).getTime(); return t <= now && now - t < 4 * 3600000; }));
+    if (!playing) return;
+    try { liveNow = await globalThis.Live.read(); } catch { return; }
+    const all = withLive(feed);
+    for (const b of bets) betView(b, all).forEach((v, i) => {
+      const id = betKey(b) + "|" + i, after = { score: v.score, state: v.cls }, what = globalThis.Live.news(seenLegs[id], after);
+      seenLegs[id] = after;
+      if (what) alertBet(what, v);
+    });
+    render(all);
+  }
+  function alertBet(what, v) {
+    let box = document.getElementById("alerts");
+    if (!box) { box = document.createElement("div"); box.id = "alerts"; document.body.appendChild(box); }
+    const el = document.createElement("button");
+    el.className = "alert " + (what === "won" ? "w" : what === "lost" ? "l" : "");
+    el.innerHTML = `<b>${what === "goal" ? "⚽ Goal!" : what === "won" ? "✅ Your pick is in" : "⛔ Your pick is lost"} ${v.game} ${v.score}</b><span>${v.label} · ${v.chip}</span>`;
+    el.onclick = () => el.remove();
+    box.appendChild(el);
+    if (navigator.vibrate) navigator.vibrate(200);
+    setTimeout(() => el.remove(), 30000);
+  }
   setupMenu();
   if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
@@ -1095,4 +1145,5 @@
   refresh().catch(() => {});
   setInterval(() => refresh().catch(() => {}), 60000);
   setInterval(updateCountdowns, 1000); // smooth kickoff countdowns
+  if (globalThis.Live) { setInterval(liveTick, 40000); setTimeout(liveTick, 1500); document.addEventListener && document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); }); }
 })();

@@ -86,7 +86,7 @@
     const b = r.bet, waiting = r.result === "pending";
     const head = `<div class="pend-money">Stake ${money(r.cur, b.stake)} at ${b.odds.toFixed(2)} · returns ${money(r.cur, b.stake * b.odds)}</div>${app.legRows(r.views)}`;
     const mine = waiting ? `<button class="link-btn inline" data-mark="${r.id}|won">I won</button> · <button class="link-btn inline" data-mark="${r.id}|lost">I lost</button>` : "";
-    if (r.plan) return `${head}<div class="pend-hand">${mine}</div>`;
+    if (r.plan) return `${head}<div class="pend-hand">${mine}${mine ? " · " : ""}<button class="link-btn inline" data-mark="${r.id}|remove">Remove</button></div>`;
     return `${head}${waiting || b.analysis ? analysisOf(b) : ""}
       ${waiting && unknown(b) ? `<button class="seg-btn" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
       <div class="pend-hand">${mine}${mine ? " · " : ""}<button class="link-btn inline" data-mark="${r.id}|remove">Remove</button></div>`;
@@ -124,8 +124,8 @@
     on("[data-mark]", (x) => {
       const [id, what] = x.dataset.mark.split("|"), r = all.find((y) => y.id === id);
       if (!r) return;
-      if (!confirm(what === "remove" ? "Remove this slip?" : "Mark this bet as " + what.toUpperCase() + "?")) return;
-      if (r.plan) { app.hand(r.plan.stake, what); return; }
+      if (!confirm(what === "remove" ? "Remove this bet?" : "Mark this bet as " + what.toUpperCase() + "?")) return;
+      if (r.plan) { app.hand(r.plan.stake, what === "remove" ? "remove:" + r.bet.leg : what); return; }
       const next = what === "remove" ? load().filter((b) => b.leg !== r.bet.leg) : load().map((b) => (b.leg === r.bet.leg ? { ...b, result: what, returnAmount: what === "won" ? b.stake * b.odds : 0 } : b));
       save(next); render();
     });

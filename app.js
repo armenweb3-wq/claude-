@@ -1059,7 +1059,7 @@
       if (!r.ok) return null;
       const j = await r.json();
       if (j.updatedAt) { feedUpdatedAt = j.updatedAt; const t = new Date(j.updatedAt); $("liveUpdated").textContent = "· updated " + t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
-      try { const nr = await fetch("./team-news.json?t=" + Math.floor(Date.now() / 600000)); if (nr.ok) teamNews = await nr.json(); } catch {}
+      try { const nr = await fetch("./team-news.json?t=" + Date.now(), { cache: "no-store" }); if (nr.ok) teamNews = await nr.json(); } catch {}
       if (j.analysis) analysis = j.analysis;   // an older live.json still carried it
       if (!analysis || Date.now() - analysisAt > 3 * 3600000) { try { const ar = await fetch("./analysis.json?t=" + Math.floor(Date.now() / 3600000)); if (ar.ok) { analysis = await ar.json(); analysisAt = Date.now(); } } catch {} }
       try { const tr = await fetch("./telegram-state.json?t=" + Date.now(), { cache: "no-store" }); if (tr.ok) { const st = await tr.json(); trackRecord = st.record || null; pkgRun = st.packageRun || null; } } catch {}

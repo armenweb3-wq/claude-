@@ -42,8 +42,8 @@ jobs:
         run: |
           git config user.name "scores-bot"
           git config user.email "actions@github.com"
-          if ! git diff --quiet -- live.json ai-track.json ai2-track.json ai3-track.json telegram-state.json analysis.json team-news.json; then
-            git add live.json ai-track.json ai2-track.json ai3-track.json telegram-state.json analysis.json team-news.json
+          if ! git diff --quiet -- live.json ai-track.json ai2-track.json ai3-track.json telegram-state.json analysis.json team-news.json squads.json; then
+            git add live.json ai-track.json ai2-track.json ai3-track.json telegram-state.json analysis.json team-news.json squads.json
             git commit -m "chore: update scores + autopilot [skip ci]"
             git pull --rebase origin claude/world-cup-betting-strategy-tsvivl
             git push

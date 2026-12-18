@@ -4,13 +4,13 @@
  "lastRecapDay": "2026-12-17",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 0,
+  "won": 2,
   "lost": 0
  },
  "record": {
-  "since": "",
+  "since": "2026-12-18",
   "good": {
-   "won": 0,
+   "won": 2,
    "lost": 0
   },
   "ok": {
@@ -69,7 +69,7 @@
    "level": "good",
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Frosinone vs Lazio|Over 2.5 goals"
    ],
@@ -135,7 +135,7 @@
    "level": "good",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 8,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Frosinone vs Lazio|Over 2.5 goals"
    ],

@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-16T18:40:07.459Z",
+  "updatedAt": "2026-12-18T19:32:33.999Z",
   "bets": [
     {
       "leg": 1,
@@ -1019,6 +1019,26 @@
         }
       ],
       "stake": 101.77,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 142.48,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 52,
+      "date": "2026-12-18",
+      "match": "Lecce vs Inter",
+      "kickoff": "2026-12-18T19:45:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 105.84,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

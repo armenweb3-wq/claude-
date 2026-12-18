@@ -7,6 +7,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import "../lib/teams.js";
 import "../lib/picks.js";
 import "../lib/analysis.js";
 import "../lib/check.js";
@@ -93,12 +94,11 @@ export function record(checks, results, stage, now) {
   }
 }
 
-async function main() {
-  const key = process.env.ANTHROPIC_API_KEY;
+const readFile = (f, d) => { try { return JSON.parse(readFileSync(new URL("../" + f, import.meta.url), "utf8")); } catch { return d; } };
+export async function main({ key = process.env.ANTHROPIC_API_KEY, now = new Date(), read = readFile, write = (x) => writeFileSync(FILE, JSON.stringify(x, null, 1) + "\n"), fetcher = fetch } = {}) {
   if (!key) { console.log("The AI check is not set up (no ANTHROPIC_API_KEY). Nothing checked."); return; }
-  const read = (f, d) => { try { return JSON.parse(readFileSync(new URL("../" + f, import.meta.url), "utf8")); } catch { return d; } };
   const checks = { games: {}, morningDay: "", tries: {}, ...read("ai-checks.json", {}) };
-  const now = new Date(), day = now.toISOString().slice(0, 10);
+  const day = now.toISOString().slice(0, 10);
   for (const [k, g] of Object.entries(checks.games)) if (now - new Date(g.kickoff) > 3 * 86400000) delete checks.games[k];
   for (const k of Object.keys(checks.tries)) if (!k.startsWith(day)) delete checks.tries[k];
   const odds = read("odds.json", null);
@@ -112,14 +112,14 @@ async function main() {
     if ((checks.tries[id] || 0) >= MAX_TRIES) continue;
     checks.tries[id] = (checks.tries[id] || 0) + 1;
     try {
-      const { results, cost } = await ask(key, list, stage, now);
+      const { results, cost } = await ask(key, list, stage, now, fetcher);
       record(checks, results, stage, now);
       if (stage === "morning") checks.morningDay = day;
       console.log(`${stage} check: ${results.length} of ${list.length} bets, about $${cost.toFixed(2)}`);
     } catch (e) { console.log(`::error title=AI check failed::${e.message}`); }
   }
   checks.updatedAt = now.toISOString();
-  writeFileSync(FILE, JSON.stringify(checks, null, 1) + "\n");
+  write(checks);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

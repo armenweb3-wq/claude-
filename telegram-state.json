@@ -114,7 +114,10 @@
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Lecce vs Inter Milan|Inter Milan to win"
+   ]
   },
   "2026-12-18-s1.4-1": {
    "id": "2026-12-18-s1.4-1",
@@ -177,7 +180,10 @@
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 10,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Lecce vs Inter Milan|Over 2.5 goals"
+   ]
   },
   "2026-12-18-s1.2-1": {
    "id": "2026-12-18-s1.2-1",

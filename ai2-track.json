@@ -4,7 +4,7 @@
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
   "status": "active",
-  "updatedAt": "2026-12-18T19:32:33.992Z",
+  "updatedAt": "2026-12-18T21:45:34.139Z",
   "bets": [
     {
       "leg": 1,
@@ -60,6 +60,26 @@
       ],
       "stake": 1700,
       "odds": 1.42,
+      "oddsReal": true,
+      "result": "won",
+      "returnAmount": 2414,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 4,
+      "date": "2026-12-19",
+      "match": "Brentford vs Newcastle",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "selections": [
+        {
+          "label": "Over 2.5 total goals",
+          "type": "over_goals",
+          "line": 2.5
+        }
+      ],
+      "stake": 2414,
+      "odds": 1.63,
       "oddsReal": true,
       "result": "pending",
       "returnAmount": 0,

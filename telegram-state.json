@@ -4,13 +4,13 @@
  "lastRecapDay": "2026-12-18",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 4,
+  "won": 6,
   "lost": 1
  },
  "record": {
   "since": "2026-12-18",
   "good": {
-   "won": 4,
+   "won": 6,
    "lost": 1
   },
   "ok": {
@@ -113,7 +113,7 @@
    "level": "good",
    "sent": "2026-12-17T15:19:44.543Z",
    "msgId": 5,
-   "result": null,
+   "result": "won",
    "warned": true,
    "confirmed": [
     "Lecce vs Inter Milan|Inter Milan to win"
@@ -179,7 +179,7 @@
    "level": "good",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 10,
-   "result": null,
+   "result": "won",
    "warned": true,
    "confirmed": [
     "Lecce vs Inter Milan|Over 2.5 goals"

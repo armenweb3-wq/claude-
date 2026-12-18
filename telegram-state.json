@@ -69,7 +69,8 @@
    "result": null,
    "confirmed": [
     "Frosinone vs Lazio|Over 2.5 goals"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-17-s1.4-2": {
    "id": "2026-12-17-s1.4-2",
@@ -128,7 +129,8 @@
    "result": null,
    "confirmed": [
     "Frosinone vs Lazio|Over 2.5 goals"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-18-s1.4-2": {
    "id": "2026-12-18-s1.4-2",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:15:41.873Z",
+  "updatedAt": "2026-12-18T20:30:43.401Z",
   "matches": [
     {
       "home": "HSV",
@@ -57,17 +57,6 @@
       "utcDate": "2026-12-12T14:00:00Z"
     },
     {
-      "home": "Dortmund",
-      "away": "Augsburg",
-      "homeFull": "Borussia Dortmund",
-      "awayFull": "FC Augsburg",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 4,
-      "awayScore": 2,
-      "utcDate": "2026-12-12T14:30:00Z"
-    },
-    {
       "home": "SC Paderborn",
       "away": "Elversberg",
       "homeFull": "SC Paderborn 07",
@@ -98,6 +87,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-12T14:30:00Z"
+    },
+    {
+      "home": "Dortmund",
+      "away": "Augsburg",
+      "homeFull": "Borussia Dortmund",
+      "awayFull": "FC Augsburg",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 4,
+      "awayScore": 2,
       "utcDate": "2026-12-12T14:30:00Z"
     },
     {
@@ -156,17 +156,6 @@
       "utcDate": "2026-12-12T17:00:00Z"
     },
     {
-      "home": "Málaga",
-      "away": "Barça",
-      "homeFull": "Málaga CF",
-      "awayFull": "FC Barcelona",
-      "competition": "Primera Division",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 6,
-      "utcDate": "2026-12-12T17:30:00Z"
-    },
-    {
       "home": "M'gladbach",
       "away": "Frankfurt",
       "homeFull": "Borussia Mönchengladbach",
@@ -175,6 +164,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 2,
+      "utcDate": "2026-12-12T17:30:00Z"
+    },
+    {
+      "home": "Málaga",
+      "away": "Barça",
+      "homeFull": "Málaga CF",
+      "awayFull": "FC Barcelona",
+      "competition": "Primera Division",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 6,
       "utcDate": "2026-12-12T17:30:00Z"
     },
     {
@@ -409,17 +409,6 @@
       "utcDate": "2026-12-14T19:45:00Z"
     },
     {
-      "home": "Hull City",
-      "away": "Tottenham",
-      "homeFull": "Hull City AFC",
-      "awayFull": "Tottenham Hotspur FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
-      "utcDate": "2026-12-14T20:00:00Z"
-    },
-    {
       "home": "Espanyol",
       "away": "Celta",
       "homeFull": "RCD Espanyol de Barcelona",
@@ -431,14 +420,25 @@
       "utcDate": "2026-12-14T20:00:00Z"
     },
     {
+      "home": "Hull City",
+      "away": "Tottenham",
+      "homeFull": "Hull City AFC",
+      "awayFull": "Tottenham Hotspur FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2026-12-14T20:00:00Z"
+    },
+    {
       "home": "Frosinone",
       "away": "Lazio",
       "homeFull": "Frosinone Calcio",
       "awayFull": "SS Lazio",
       "competition": "Serie A",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 6,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-18T17:30:00Z"
     },
     {
@@ -447,9 +447,9 @@
       "homeFull": "FC Bayern München",
       "awayFull": "SV Werder Bremen",
       "competition": "Bundesliga",
-      "status": "IN_PLAY",
-      "homeScore": 1,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-18T19:30:00Z"
     },
     {
@@ -458,9 +458,9 @@
       "homeFull": "US Lecce",
       "awayFull": "FC Internazionale Milano",
       "competition": "Serie A",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 2,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-18T19:45:00Z"
     },
     {
@@ -497,6 +497,17 @@
       "utcDate": "2026-12-19T14:00:00Z"
     },
     {
+      "home": "Leverkusen",
+      "away": "Frankfurt",
+      "homeFull": "Bayer 04 Leverkusen",
+      "awayFull": "Eintracht Frankfurt",
+      "competition": "Bundesliga",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -530,15 +541,15 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Leverkusen",
-      "away": "Frankfurt",
-      "homeFull": "Bayer 04 Leverkusen",
-      "awayFull": "Eintracht Frankfurt",
-      "competition": "Bundesliga",
+      "home": "Man City",
+      "away": "Hull City",
+      "homeFull": "Manchester City FC",
+      "awayFull": "Hull City AFC",
+      "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
-      "utcDate": "2026-12-19T14:30:00Z"
+      "utcDate": "2026-12-19T15:00:00Z"
     },
     {
       "home": "Leeds United",
@@ -556,17 +567,6 @@
       "away": "Coventry City",
       "homeFull": "AFC Bournemouth",
       "awayFull": "Coventry City FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
-      "home": "Man City",
-      "away": "Hull City",
-      "homeFull": "Manchester City FC",
-      "awayFull": "Hull City AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -596,11 +596,11 @@
       "utcDate": "2026-12-19T17:00:00Z"
     },
     {
-      "home": "Osasuna",
-      "away": "Villarreal",
-      "homeFull": "CA Osasuna",
-      "awayFull": "Villarreal CF",
-      "competition": "Primera Division",
+      "home": "RB Leipzig",
+      "away": "Dortmund",
+      "homeFull": "RB Leipzig",
+      "awayFull": "Borussia Dortmund",
+      "competition": "Bundesliga",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
@@ -618,11 +618,11 @@
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
-      "home": "RB Leipzig",
-      "away": "Dortmund",
-      "homeFull": "RB Leipzig",
-      "awayFull": "Borussia Dortmund",
-      "competition": "Bundesliga",
+      "home": "Osasuna",
+      "away": "Villarreal",
+      "homeFull": "CA Osasuna",
+      "awayFull": "Villarreal CF",
+      "competition": "Primera Division",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
@@ -673,22 +673,22 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Everton",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
+      "home": "Torino",
+      "away": "Cagliari",
+      "homeFull": "Torino FC",
+      "awayFull": "Cagliari Calcio",
+      "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Cagliari",
-      "homeFull": "Torino FC",
-      "awayFull": "Cagliari Calcio",
-      "competition": "Serie A",
+      "home": "Nottingham",
+      "away": "Everton",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
@@ -783,10 +783,10 @@
       "utcDate": "2026-12-20T17:00:00Z"
     },
     {
-      "home": "Alavés",
-      "away": "Elche",
-      "homeFull": "Deportivo Alavés",
-      "awayFull": "Elche CF",
+      "home": "Getafe",
+      "away": "Levante",
+      "homeFull": "Getafe CF",
+      "awayFull": "Levante UD",
       "competition": "Primera Division",
       "status": "TIMED",
       "homeScore": null,
@@ -794,10 +794,10 @@
       "utcDate": "2026-12-20T17:30:00Z"
     },
     {
-      "home": "Getafe",
-      "away": "Levante",
-      "homeFull": "Getafe CF",
-      "awayFull": "Levante UD",
+      "home": "Alavés",
+      "away": "Elche",
+      "homeFull": "Deportivo Alavés",
+      "awayFull": "Elche CF",
       "competition": "Primera Division",
       "status": "TIMED",
       "homeScore": null,

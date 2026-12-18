@@ -59,6 +59,21 @@
   const signed = (c, n) => (n < 0 ? "-" : "+") + money(c, n);
   const day = (t) => new Date(t).toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
   const when = (t) => new Date(t).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  // What you chose not to see. Hidden bets still count in the totals; nothing is deleted.
+  const HID = "md_hidden_v1", SHOW = "md_show_v1";
+  const read = (k, d) => { try { return JSON.parse(get(k)) || d; } catch { return d; } };
+  const hidden = () => new Set(read(HID, []));
+  const setHidden = (set) => localStorage.setItem(HID, JSON.stringify([...set]));
+  let showHidden = false;
+  // The switches in Settings: everything shows until you turn it off.
+  function applyShow() {
+    const off = read(SHOW, {});
+    document.querySelectorAll("[data-part]").forEach((x) => x.classList.toggle("off", !!off[x.dataset.part]));
+    document.querySelectorAll("[data-show]").forEach((x) => {
+      x.checked = !off[x.dataset.show];
+      x.onchange = () => { const next = read(SHOW, {}); next[x.dataset.show] = !x.checked; localStorage.setItem(SHOW, JSON.stringify(next)); applyShow(); };
+    });
+  }
   let filter = "all";
   const open = new Set();
 
@@ -77,10 +92,10 @@
     const t = g.Scan.totals(list.map((r) => ({ bet: { stake: r.bet.stake, odds: r.bet.odds, currency: cur(r.cur) }, result: r.result })));
     const sums = Object.entries(t.money);
     const big = sums.length ? sums.map(([c, n]) => `<span class="mb-big ${n < 0 ? "neg" : "pos"}">${n < 0 ? "-" : "+"}${c}${Math.abs(n).toFixed(2)}</span>`).join(" ") : `<span class="mb-big">€0.00</span>`;
-    return `<div class="mb-total">${big}<small>${t.won} won · ${t.lost} lost · ${t.running} running</small></div>`;
+    return `<div class="mb-total" data-part="total">${big}<small>${t.won} won · ${t.lost} lost · ${t.running} running</small></div>`;
   }
 
-  const plansBar = () => `<div class="mb-plans">${app.plans().map((p) => `<button data-plan="${p.stake}" data-do="${p.lost ? "reset" : p.pending ? "show" : "choose"}"><b>€${p.stake} plan</b><span>${money("EUR", p.bank)}${p.won ? " · " + p.won + " in a row" : ""}</span><i>${p.lost ? "Lost · start again" : p.pending ? "Running" : "Choose a bet"}</i></button>`).join("")}</div>`;
+  const plansBar = () => `<div class="mb-plans" data-part="plans">${app.plans().map((p) => `<button data-plan="${p.stake}" data-do="${p.lost ? "reset" : p.pending ? "show" : "choose"}"><b>€${p.stake} plan</b><span>${money("EUR", p.bank)}${p.won ? " · " + p.won + " in a row" : ""}</span><i>${p.lost ? "Lost · start again" : p.pending ? "Running" : "Choose a bet"}</i></button>`).join("")}</div>`;
 
   // The opened bet: one line on how far it is, then each game once, in playing order.
   const open_ = (v) => v.cls !== "hit" && v.cls !== "miss";
@@ -100,7 +115,7 @@
   function detail(r) {
     const b = r.bet, waiting = r.result === "pending";
     const mine = waiting ? `<button data-mark="${r.id}|won">I won</button><button data-mark="${r.id}|lost">I lost</button>` : "";
-    const acts = `<div class="mb-acts">${mine}<button data-mark="${r.id}|remove">Remove</button></div>`;
+    const acts = `<div class="mb-acts">${mine}<button data-hide="${r.id}">${hidden().has(r.id) ? "Unhide" : "Hide"}</button><button data-mark="${r.id}|remove">Remove</button></div>`;
     if (r.plan) return games(r) + acts;
     return `${games(r)}${waiting || b.analysis ? analysisOf(b) : ""}
       ${waiting && unknown(b) ? `<button class="seg-btn" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
@@ -121,13 +136,22 @@
   function render() {
     const box = $("slips"); if (!box || !app) return;
     const all = rows(), match = { all: () => true, running: (r) => r.result === "pending", won: (r) => r.result === "won", lost: (r) => r.result === "lost" };
-    const list = all.filter(match[filter]);
+    const hid = hidden(), inTab = all.filter(match[filter]), tucked = inTab.filter((r) => hid.has(r.id)).length;
+    const list = showHidden ? inTab : inTab.filter((r) => !hid.has(r.id));
+    const finished = list.filter((r) => r.result !== "pending" && !hid.has(r.id));
+    const tidy = (tucked ? `<button class="link-btn inline" data-peek>${showHidden ? "Put hidden away" : "Show " + tucked + " hidden"}</button>` : "")
+      + (finished.length ? `<button class="link-btn inline" data-sweep>Hide finished (${finished.length})</button>` : "");
     $("moneyTop").innerHTML = top(all);
     box.innerHTML = plansBar() + `<div class="mb-filters">${[["all", "All"], ["running", "Running"], ["won", "Won"], ["lost", "Lost"]].map(([k, n]) => `<button class="${k === filter ? "on" : ""}" data-filter="${k}">${n}</button>`).join("")}</div>`
-      + (list.length ? list.map(line).join("") + `<p class="fine">Tap a bet to see each game.</p>` : `<div class="hint">${all.length ? "No bets here." : "No bets yet. Scan a slip, or choose a bet for a plan."}</div>`);
+      + (list.length ? list.map(line).join("") + `<p class="fine">Tap a bet to see each game.</p>` : `<div class="hint">${tucked ? "Everything here is hidden." : all.length ? "No bets here." : "No bets yet. Scan a slip, or choose a bet for a plan."}</div>`)
+      + `<div class="mb-tidy">${tidy}</div>`;
+    applyShow();
     const on = (sel, fn) => box.querySelectorAll(sel).forEach((x) => { x.onclick = () => fn(x); });
     on("[data-filter]", (x) => { filter = x.dataset.filter; render(); });
     on("[data-open]", (x) => { const id = x.dataset.open; if (!open.delete(id)) open.add(id); render(); });
+    on("[data-hide]", (x) => { const h = hidden(), id = x.dataset.hide; if (!h.delete(id)) { h.add(id); open.delete(id); } setHidden(h); render(); });
+    on("[data-peek]", () => { showHidden = !showHidden; render(); });
+    on("[data-sweep]", () => { const h = hidden(); finished.forEach((r) => h.add(r.id)); setHidden(h); render(); });
     on("[data-res]", (x) => lookUp(+x.dataset.res));
     on("[data-ana]", (x) => analyse(+x.dataset.ana));
     on("[data-plan]", (x) => {
@@ -220,6 +244,7 @@
     $("aiForget").onclick = () => { localStorage.removeItem(KEY); state(); };
     $("aiSave2").onclick = () => { const v = $("aiKey2").value.trim(); if (!v) return; localStorage.setItem(KEY, v); $("aiKey2").value = ""; $("keyHere").hidden = true; state(); $("scanFile").value = ""; $("scanFile").click(); };
     state(); render();
+    if (read(SHOW, {}).today) { const mine = document.querySelector(".tab[data-view='plans']"); if (mine) mine.click(); }
   }
   g.Slips = { start, render };
 })(globalThis);

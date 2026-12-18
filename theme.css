@@ -79,7 +79,7 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .mb-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
 .mb-plans button { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; color: var(--text); display: flex; flex-direction: column; gap: 2px; font: inherit; cursor: pointer; }
 .mb-plans b { font-size: .74rem; } .mb-plans span { font-size: .7rem; color: var(--muted); } .mb-plans i { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--accent); }
-.mb-filters { display: flex; gap: 6px; margin-bottom: 6px; }
+.mb-filters { display: flex; gap: 6px; margin: 12px 0 6px; }
 .mb-filters button { flex: 1; background: var(--panel); border: 0; border-radius: 10px; padding: 9px 0; color: var(--muted); font: inherit; font-weight: 700; font-size: .82rem; cursor: pointer; }
 .mb-filters button.on { background: var(--text); color: var(--bg); }
 .mb-bet { border-bottom: 1px solid var(--border); }
@@ -108,3 +108,7 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .mb-game.hit em { color: var(--green); } .mb-game.miss em { color: var(--red); } .mb-game.live em { color: var(--amber); }
 .mb-tag { display: block; font-style: normal; font-size: .64rem; text-transform: uppercase; color: var(--amber); }
 .mb-acts { display: flex; gap: 6px; margin-top: 8px; } .mb-acts button { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 0; color: var(--muted); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.off { display: none !important; }
+.mb-tidy { display: flex; justify-content: center; gap: 16px; margin-top: 8px; }
+.showrow { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
+.showrow input { width: 22px; height: 22px; accent-color: var(--green); }

@@ -63,3 +63,7 @@ html[data-theme] :is(.left-row span,.left-row i,.mini-h) { color: var(--muted); 
 .look.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .look i { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); flex: none; }
 .look b { display: block; } .look small { color: var(--muted); }
+.sc-game { border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 8px; }
+.sc-game label, .sc-two label { display: flex; flex-direction: column; gap: 4px; font-size: .72rem; color: var(--muted); margin-bottom: 8px; }
+.sc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sc-two .inp, .sc-game .inp { width: 100%; min-width: 0; }

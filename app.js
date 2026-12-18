@@ -282,6 +282,7 @@
     if (lastMatches.length) renderLiveList(lastMatches, activeEff ? activeEff.bet : firstCandidate());
     renderBuilder(lastMatches);
     renderPlans();
+    if (globalThis.Slips) globalThis.Slips.render();
     renderResults();
     renderPkgRun();
     renderInsights(lastMatches);
@@ -1016,7 +1017,7 @@
   // ---- Version label and backup / restore of everything kept on this phone ----
   $("ver").textContent = "version " + (myVersion || "?");
   $("bkCopy").onclick = async () => {
-    const data = JSON.stringify({ app: "matchday", v: 1, savedAt: new Date().toISOString(), plans: localStorage.getItem(PLAN_KEY), runs: localStorage.getItem(LS_KEY) });
+    const data = JSON.stringify({ app: "matchday", v: 1, savedAt: new Date().toISOString(), plans: localStorage.getItem(PLAN_KEY), runs: localStorage.getItem(LS_KEY), slips: localStorage.getItem("md_slips_v1") });
     $("bkText").value = data;
     try { await navigator.clipboard.writeText(data); alert("Copied. Paste it into Notes to keep it safe."); }
     catch { $("bkText").select(); alert("Press and hold the text, choose Copy, then paste it into Notes."); }
@@ -1028,6 +1029,7 @@
     if (!confirm("Replace the bets on this phone with this backup (saved " + new Date(d.savedAt).toLocaleString() + ")?")) return;
     if (d.plans != null) localStorage.setItem(PLAN_KEY, d.plans);
     if (d.runs != null) localStorage.setItem(LS_KEY, d.runs);
+    if (d.slips != null) localStorage.setItem("md_slips_v1", d.slips);
     location.reload();
   };
 
@@ -1075,6 +1077,7 @@
   }
   async function refresh() { await loadAi(); const m = await loadLive(); render(m || []); }
   setupMenu();
+  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b) => effectiveResult(b, lastMatches), betView: (b) => betView(b, lastMatches), legRows, events: () => (odds && odds.sports && odds.sports.football) || [] });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
   document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });
   $("settingsBtn").onclick = () => { markLook(); showView("settings"); };

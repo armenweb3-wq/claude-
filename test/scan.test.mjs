@@ -1,0 +1,24 @@
+import { test } from "node:test";
+import assert from "node:assert";
+await import("../lib/scan.js");
+const { Scan } = globalThis;
+
+test("a checked slip becomes a bet the app can settle; markup is removed; an unclear pick is left to the person", () => {
+  const b = Scan.toBet({ stake: "20", odds: "2.1", currency: "EUR", games: [
+    { home: "Lazio", away: "<img>", pick: "Lazio to win", type: "team_win", team: "Lazio", kickoff: "2026-12-19T15:00:00Z" },
+    { home: "A", away: "B", pick: "Over", type: "over_goals", line: null },
+  ] }, new Date("2026-12-18T12:00:00Z"));
+  assert.equal(b.stake, 20); assert.equal(b.odds, 2.1); assert.equal(b.package, true);
+  assert.equal(b.selections[0].match, "Lazio vs img"); assert.equal(b.selections[0].type, "team_win");
+  assert.equal(b.selections[1].type, "other");
+  assert.ok(!/[<>]/.test(JSON.stringify(b)));
+});
+
+test("the reader is asked for a fixed shape, and its refusals are said plainly", async () => {
+  const body = JSON.parse(Scan.request("k", "abc", "2026-12-18").body);
+  assert.equal(body.output_config.format.type, "json_schema");
+  const answer = (ok, status, j) => async () => ({ ok, status, json: async () => j });
+  await assert.rejects(Scan.read("k", "a", "d", answer(false, 401, { error: {} })), /key was not accepted/);
+  await assert.rejects(Scan.read("k", "a", "d", answer(true, 200, { stop_reason: "refusal", content: [] })), /couldn't finish/);
+  await assert.rejects(Scan.read("k", "a", "d", answer(true, 200, { stop_reason: "end_turn", content: [{ type: "text", text: '{"is_slip":false,"games":[]}' }] })), /betting slip/);
+});

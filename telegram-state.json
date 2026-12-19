@@ -204,7 +204,8 @@
    "result": null,
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-18-s1.2-3": {
    "id": "2026-12-18-s1.2-3",
@@ -293,7 +294,8 @@
    "result": null,
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-19-s1.4-1": {
    "id": "2026-12-19-s1.4-1",
@@ -420,7 +422,8 @@
    "result": null,
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
-   ]
+   ],
+   "warned": true
   }
  },
  "packageRun": {
@@ -464,7 +467,8 @@
     "msgId": 41,
     "confirmed": [
      "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
-    ]
+    ],
+    "warned": true
    }
   ],
   "history": [

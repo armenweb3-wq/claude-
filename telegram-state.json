@@ -1,6 +1,6 @@
 {
  "hello": true,
- "lastSignalDay": "2026-12-18",
+ "lastSignalDay": "2026-12-19",
  "lastRecapDay": "2026-12-18",
  "lastWeeklyDay": "",
  "tally": {
@@ -264,6 +264,145 @@
    "msgId": 14,
    "result": null,
    "warned": true
+  },
+  "2026-12-19-s1.2-1": {
+   "id": "2026-12-19-s1.2-1",
+   "kind": "single",
+   "odds": 1.22,
+   "legs": [
+    {
+     "label": "Over 2.5 goals",
+     "type": "over_goals",
+     "line": 2.5,
+     "match": "Bayer Leverkusen vs Eintracht Frankfurt",
+     "kickoff": "2026-12-19T14:30:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 44,
+   "result": null
+  },
+  "2026-12-19-s1.4-1": {
+   "id": "2026-12-19-s1.4-1",
+   "kind": "single",
+   "odds": 1.44,
+   "legs": [
+    {
+     "label": "Bournemouth to win",
+     "type": "team_win",
+     "team": "Bournemouth",
+     "match": "Bournemouth vs Coventry City",
+     "kickoff": "2026-12-19T15:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 45,
+   "result": null
+  },
+  "2026-12-19-s1.2-2": {
+   "id": "2026-12-19-s1.2-2",
+   "kind": "single",
+   "odds": 1.15,
+   "legs": [
+    {
+     "label": "Barcelona to win",
+     "type": "team_win",
+     "team": "Barcelona",
+     "match": "Barcelona vs Real Sociedad",
+     "kickoff": "2026-12-19T20:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 46,
+   "result": null
+  },
+  "2026-12-19-s1.4-2": {
+   "id": "2026-12-19-s1.4-2",
+   "kind": "single",
+   "odds": 1.35,
+   "legs": [
+    {
+     "label": "Brighton and Hove Albion to win",
+     "type": "team_win",
+     "team": "Brighton and Hove Albion",
+     "match": "Brighton and Hove Albion vs Ipswich Town",
+     "kickoff": "2026-12-20T14:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 47,
+   "result": null
+  },
+  "2026-12-19-s1.4-3": {
+   "id": "2026-12-19-s1.4-3",
+   "kind": "single",
+   "odds": 1.41,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Arsenal vs Manchester United",
+     "kickoff": "2026-12-20T16:30:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 48,
+   "result": null
+  },
+  "2026-12-19-s1.2-3": {
+   "id": "2026-12-19-s1.2-3",
+   "kind": "single",
+   "odds": 1.26,
+   "legs": [
+    {
+     "label": "Real Madrid to win",
+     "type": "team_win",
+     "team": "Real Madrid",
+     "match": "Deportivo La Coruña vs Real Madrid",
+     "kickoff": "2026-12-20T20:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 49,
+   "result": null
+  },
+  "2026-12-19-pkg-1": {
+   "id": "2026-12-19-pkg-1",
+   "kind": "package",
+   "odds": 1.77,
+   "legs": [
+    {
+     "label": "Over 2.5 goals",
+     "type": "over_goals",
+     "line": 2.5,
+     "match": "Bayer Leverkusen vs Eintracht Frankfurt",
+     "kickoff": "2026-12-19T14:30:00Z"
+    },
+    {
+     "label": "Barcelona to win",
+     "type": "team_win",
+     "team": "Barcelona",
+     "match": "Barcelona vs Real Sociedad",
+     "kickoff": "2026-12-19T20:00:00Z"
+    },
+    {
+     "label": "Real Madrid to win",
+     "type": "team_win",
+     "team": "Real Madrid",
+     "match": "Deportivo La Coruña vs Real Madrid",
+     "kickoff": "2026-12-20T20:00:00Z"
+    }
+   ],
+   "sent": "2026-12-19T07:01:11.526Z",
+   "msgId": 50,
+   "result": null
   }
  },
  "packageRun": {

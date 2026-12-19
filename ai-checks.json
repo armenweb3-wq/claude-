@@ -107,9 +107,131 @@
      }
     }
    }
+  },
+  "bayer leverkusen|eintracht frankfurt|2026-12-19": {
+   "kickoff": "2026-12-19T14:30:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Bayer Leverkusen vs Eintracht Frankfurt",
+      "kickoff": "2026-12-19T14:30:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Both teams have scored in eight straight matches and no injury news was found.",
+      "source": "https://sports.yahoo.com/soccer/articles/preview-bayer-leverkusen-vs-eintracht-133500037.html",
+      "at": "2026-12-19T07:00:46.080Z"
+     }
+    }
+   }
+  },
+  "manchester city|hull city|2026-12-19": {
+   "kickoff": "2026-12-19T15:00:00Z",
+   "picks": {
+    "Manchester City to win": {
+     "sel": {
+      "label": "Manchester City to win",
+      "type": "team_win",
+      "team": "Manchester City",
+      "match": "Manchester City vs Hull City",
+      "kickoff": "2026-12-19T15:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "City have only one player out and are heavy favourites, though Hull are in good form.",
+      "source": "https://sports.yahoo.com/soccer/articles/preview-manchester-city-vs-hull-141000286.html",
+      "at": "2026-12-19T07:00:46.080Z"
+     }
+    }
+   }
+  },
+  "barcelona|real sociedad|2026-12-19": {
+   "kickoff": "2026-12-19T20:00:00Z",
+   "picks": {
+    "Barcelona to win": {
+     "sel": {
+      "label": "Barcelona to win",
+      "type": "team_win",
+      "team": "Barcelona",
+      "match": "Barcelona vs Real Sociedad",
+      "kickoff": "2026-12-19T20:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Barcelona are top of the table and Pedri's possible absence is a minor doubt.",
+      "source": "https://worldsoccertalk.com/amp/news/fc-barcelona-news-and-rumors-today-december-17-2026/",
+      "at": "2026-12-19T07:00:46.080Z"
+     }
+    }
+   }
+  },
+  "sevilla|real racing santander|2026-12-19": {
+   "kickoff": "2026-12-19T13:00:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Sevilla vs Real Racing Club de Santander",
+      "kickoff": "2026-12-19T13:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "A current preview confirms the game with Sevilla as favourites and nothing against goals was found.",
+      "source": "https://www.goal.com/es/noticias/sevilla-v-racing-santander-canal-de-tv/blta74e95deda3f2ad2",
+      "at": "2026-12-19T07:00:46.080Z"
+     }
+    }
+   }
+  },
+  "augsburg|paderborn|2026-12-19": {
+   "kickoff": "2026-12-19T14:30:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Augsburg vs SC Paderborn",
+      "kickoff": "2026-12-19T14:30:00Z"
+     },
+     "morning": {
+      "verdict": "warn",
+      "reason": "Paderborn failed to score in three of the last four meetings with Augsburg.",
+      "source": "https://www.whoscored.com/matches/1995550/preview/germany-bundesliga-2026-2027-augsburg-paderborn",
+      "at": "2026-12-19T07:00:46.080Z"
+     }
+    }
+   }
+  },
+  "bournemouth|coventry city|2026-12-19": {
+   "kickoff": "2026-12-19T15:00:00Z",
+   "picks": {
+    "Bournemouth to win": {
+     "sel": {
+      "label": "Bournemouth to win",
+      "type": "team_win",
+      "team": "Bournemouth",
+      "match": "Bournemouth vs Coventry City",
+      "kickoff": "2026-12-19T15:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Bournemouth have no new injuries, Coventry are missing key forwards, and Bournemouth are on a winless run.",
+      "source": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-coventry-injury-suspension-list-predicted-xis_611341.html",
+      "at": "2026-12-19T07:00:46.080Z"
+     }
+    }
+   }
   }
  },
- "morningDay": "2026-12-18",
- "tries": {},
- "updatedAt": "2026-12-19T06:45:36.244Z"
+ "morningDay": "2026-12-19",
+ "tries": {
+  "2026-12-19|morning|": 1
+ },
+ "updatedAt": "2026-12-19T07:00:46.080Z"
 }

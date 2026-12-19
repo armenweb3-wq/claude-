@@ -201,7 +201,10 @@
    "level": "good",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 11,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+   ]
   },
   "2026-12-18-s1.2-3": {
    "id": "2026-12-18-s1.2-3",
@@ -263,7 +266,10 @@
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 14,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+   ]
   },
   "2026-12-19-s1.2-1": {
    "id": "2026-12-19-s1.2-1",
@@ -281,7 +287,10 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 44,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+   ]
   },
   "2026-12-19-s1.4-1": {
    "id": "2026-12-19-s1.4-1",
@@ -402,7 +411,10 @@
    ],
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 50,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+   ]
   }
  },
  "packageRun": {
@@ -443,7 +455,10 @@
     "odds": 1.77,
     "result": "pending",
     "returnAmount": 0,
-    "msgId": 41
+    "msgId": 41,
+    "confirmed": [
+     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+    ]
    }
   ],
   "history": [

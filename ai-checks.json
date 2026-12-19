@@ -124,6 +124,12 @@
       "reason": "Both teams have scored in eight straight matches and no injury news was found.",
       "source": "https://sports.yahoo.com/soccer/articles/preview-bayer-leverkusen-vs-eintracht-133500037.html",
       "at": "2026-12-19T07:00:46.080Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Current previews show both teams in form with only routine absences and nothing against goals; line-ups were not yet published.",
+      "source": "https://www.flashscore.com/match/football/bayer-leverkusen-4jcj2zMd/eintracht-frankfurt-8vndvXTk/",
+      "at": "2026-12-19T13:15:53.429Z"
      }
     }
    }
@@ -210,6 +216,12 @@
       "reason": "Paderborn failed to score in three of the last four meetings with Augsburg.",
       "source": "https://www.whoscored.com/matches/1995550/preview/germany-bundesliga-2026-2027-augsburg-paderborn",
       "at": "2026-12-19T07:00:46.080Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Current news shows Augsburg's defence weakened by Matsima's injury and Paderborn out of form, though Augsburg kept clean sheets in their last four home games against Paderborn; line-ups were not yet published.",
+      "source": "https://www.whoscored.com/matches/1995550/preview/germany-bundesliga-2026-2027-augsburg-paderborn",
+      "at": "2026-12-19T13:15:53.429Z"
      }
     }
    }
@@ -238,7 +250,8 @@
  "morningDay": "2026-12-19",
  "tries": {
   "2026-12-19|morning|": 1,
-  "2026-12-19|final|Sevilla vs Real Racing Club de Santander": 1
+  "2026-12-19|final|Sevilla vs Real Racing Club de Santander": 1,
+  "2026-12-19|final|Bayer Leverkusen vs Eintracht Frankfurt,Augsburg vs SC Paderborn": 1
  },
- "updatedAt": "2026-12-19T13:10:34.110Z"
+ "updatedAt": "2026-12-19T13:15:53.429Z"
 }

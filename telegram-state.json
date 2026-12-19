@@ -4,17 +4,17 @@
  "lastRecapDay": "2026-12-18",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 6,
+  "won": 8,
   "lost": 1
  },
  "record": {
   "since": "2026-12-18",
   "good": {
-   "won": 6,
+   "won": 7,
    "lost": 1
   },
   "ok": {
-   "won": 0,
+   "won": 1,
    "lost": 0
   },
   "risky": {
@@ -201,7 +201,7 @@
    "level": "good",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 11,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
    ],
@@ -291,7 +291,7 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 44,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
    ],

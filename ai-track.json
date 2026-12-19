@@ -4,7 +4,7 @@
   "targetLegs": 17,
   "targetMultiplierPerLeg": 1.4,
   "status": "active",
-  "updatedAt": "2026-12-19T17:30:43.057Z",
+  "updatedAt": "2026-12-19T21:45:36.372Z",
   "bets": [
     {
       "leg": 1,
@@ -219,6 +219,26 @@
         }
       ],
       "stake": 14357.98,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 20101.17,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 12,
+      "date": "2026-12-20",
+      "match": "Fiorentina vs Bologna",
+      "kickoff": "2026-12-20T11:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 20101.17,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

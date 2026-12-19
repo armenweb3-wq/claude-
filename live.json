@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:45:33.941Z",
+  "updatedAt": "2026-12-19T02:00:46.934Z",
   "matches": [
     {
       "home": "Levante",
@@ -24,17 +24,6 @@
       "utcDate": "2026-12-12T14:00:00Z"
     },
     {
-      "home": "Dortmund",
-      "away": "Augsburg",
-      "homeFull": "Borussia Dortmund",
-      "awayFull": "FC Augsburg",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 4,
-      "awayScore": 2,
-      "utcDate": "2026-12-12T14:30:00Z"
-    },
-    {
       "home": "1. FC Köln",
       "away": "RB Leipzig",
       "homeFull": "1. FC Köln",
@@ -43,6 +32,17 @@
       "status": "FINISHED",
       "homeScore": 4,
       "awayScore": 1,
+      "utcDate": "2026-12-12T14:30:00Z"
+    },
+    {
+      "home": "Dortmund",
+      "away": "Augsburg",
+      "homeFull": "Borussia Dortmund",
+      "awayFull": "FC Augsburg",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 4,
+      "awayScore": 2,
       "utcDate": "2026-12-12T14:30:00Z"
     },
     {
@@ -211,17 +211,6 @@
       "utcDate": "2026-12-13T14:00:00Z"
     },
     {
-      "home": "Sunderland",
-      "away": "Nottingham",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Nottingham Forest FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-13T14:00:00Z"
-    },
-    {
       "home": "Arsenal",
       "away": "Bournemouth",
       "homeFull": "Arsenal FC",
@@ -241,6 +230,17 @@
       "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 3,
+      "utcDate": "2026-12-13T14:00:00Z"
+    },
+    {
+      "home": "Sunderland",
+      "away": "Nottingham",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
       "utcDate": "2026-12-13T14:00:00Z"
     },
     {
@@ -508,17 +508,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Man City",
-      "away": "Hull City",
-      "homeFull": "Manchester City FC",
-      "awayFull": "Hull City AFC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
       "home": "Leeds United",
       "away": "Fulham",
       "homeFull": "Leeds United FC",
@@ -534,6 +523,17 @@
       "away": "Coventry City",
       "homeFull": "AFC Bournemouth",
       "awayFull": "Coventry City FC",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-19T15:00:00Z"
+    },
+    {
+      "home": "Man City",
+      "away": "Hull City",
+      "homeFull": "Manchester City FC",
+      "awayFull": "Hull City AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -640,17 +640,6 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Cagliari",
-      "homeFull": "Torino FC",
-      "awayFull": "Cagliari Calcio",
-      "competition": "Serie A",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Sunderland",
       "away": "Crystal Palace",
       "homeFull": "Sunderland AFC",
@@ -667,6 +656,17 @@
       "homeFull": "Brighton & Hove Albion FC",
       "awayFull": "Ipswich Town FC",
       "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Torino",
+      "away": "Cagliari",
+      "homeFull": "Torino FC",
+      "awayFull": "Cagliari Calcio",
+      "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,

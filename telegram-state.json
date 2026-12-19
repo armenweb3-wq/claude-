@@ -4,17 +4,17 @@
  "lastRecapDay": "2026-12-19",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 9,
+  "won": 12,
   "lost": 2
  },
  "record": {
   "since": "2026-12-18",
   "good": {
-   "won": 7,
+   "won": 8,
    "lost": 1
   },
   "ok": {
-   "won": 1,
+   "won": 2,
    "lost": 1
   },
   "risky": {
@@ -26,7 +26,7 @@
    "lost": 0
   },
   "package": {
-   "won": 0,
+   "won": 1,
    "lost": 0
   }
  },
@@ -223,7 +223,7 @@
    "level": "good",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 12,
-   "result": null,
+   "result": "won",
    "warned": true,
    "confirmed": [
     "Barcelona vs Real Sociedad|Barcelona to win"
@@ -272,7 +272,7 @@
    ],
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 14,
-   "result": null,
+   "result": "won",
    "warned": true,
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
@@ -338,7 +338,7 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 46,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Barcelona vs Real Sociedad|Barcelona to win"
    ],

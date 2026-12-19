@@ -4,8 +4,8 @@
  "lastRecapDay": "2026-12-18",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 8,
-  "lost": 1
+  "won": 9,
+  "lost": 2
  },
  "record": {
   "since": "2026-12-18",
@@ -15,10 +15,10 @@
   },
   "ok": {
    "won": 1,
-   "lost": 0
+   "lost": 1
   },
   "risky": {
-   "won": 0,
+   "won": 1,
    "lost": 0
   },
   "none": {
@@ -242,7 +242,7 @@
    "level": "risky",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 13,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Manchester City vs Hull City|Manchester City to win"
    ]
@@ -313,7 +313,7 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 45,
-   "result": null,
+   "result": "lost",
    "confirmed": [
     "Bournemouth vs Coventry City|Bournemouth to win"
    ]

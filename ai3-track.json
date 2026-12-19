@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-18T21:45:34.150Z",
+  "updatedAt": "2026-12-19T14:45:36.297Z",
   "bets": [
     {
       "leg": 1,
@@ -1059,6 +1059,26 @@
         }
       ],
       "stake": 110.07,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 154.1,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 54,
+      "date": "2026-12-19",
+      "match": "Leeds United vs Fulham",
+      "kickoff": "2026-12-19T15:00:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 114.47,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

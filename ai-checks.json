@@ -150,6 +150,12 @@
       "reason": "City have only one player out and are heavy favourites, though Hull are in good form.",
       "source": "https://sports.yahoo.com/soccer/articles/preview-manchester-city-vs-hull-141000286.html",
       "at": "2026-12-19T07:00:46.080Z"
+     },
+     "final": {
+      "verdict": "warn",
+      "reason": "City are near full strength but have won once in eight league games, and in-form Hull sit sixth, four points behind them.",
+      "source": "https://www.flashscore.com/match/football/hull-city-S66R0t75/manchester-city-Wtn9Stg0/",
+      "at": "2026-12-19T13:45:51.732Z"
      }
     }
    }
@@ -242,6 +248,12 @@
       "reason": "Bournemouth have no new injuries, Coventry are missing key forwards, and Bournemouth are on a winless run.",
       "source": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-coventry-injury-suspension-list-predicted-xis_611341.html",
       "at": "2026-12-19T07:00:46.080Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Bournemouth have no new injuries or suspensions, Coventry miss four players and are the weakest away side, so only Bournemouth's winless run counts against the bet.",
+      "source": "https://www.goal.com/en-gb/news/afc-bournemouth-v-coventry-city-preview-team-news-injury-latest/blt307fdf4a973f8e73",
+      "at": "2026-12-19T13:45:51.732Z"
      }
     }
    }
@@ -251,7 +263,8 @@
  "tries": {
   "2026-12-19|morning|": 1,
   "2026-12-19|final|Sevilla vs Real Racing Club de Santander": 1,
-  "2026-12-19|final|Bayer Leverkusen vs Eintracht Frankfurt,Augsburg vs SC Paderborn": 1
+  "2026-12-19|final|Bayer Leverkusen vs Eintracht Frankfurt,Augsburg vs SC Paderborn": 1,
+  "2026-12-19|final|Manchester City vs Hull City,Bournemouth vs Coventry City": 1
  },
- "updatedAt": "2026-12-19T13:31:03.546Z"
+ "updatedAt": "2026-12-19T13:45:51.732Z"
 }

@@ -241,7 +241,10 @@
    "level": "risky",
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 13,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Manchester City vs Hull City|Manchester City to win"
+   ]
   },
   "2026-12-18-pkg-1": {
    "id": "2026-12-18-pkg-1",
@@ -308,7 +311,10 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 45,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Bournemouth vs Coventry City|Bournemouth to win"
+   ]
   },
   "2026-12-19-s1.2-2": {
    "id": "2026-12-19-s1.2-2",

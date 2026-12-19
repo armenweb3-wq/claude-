@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T11:30:43.190Z",
+  "updatedAt": "2026-12-19T11:45:51.307Z",
   "matches": [
     {
       "home": "Levante",
@@ -24,17 +24,6 @@
       "utcDate": "2026-12-12T14:00:00Z"
     },
     {
-      "home": "Dortmund",
-      "away": "Augsburg",
-      "homeFull": "Borussia Dortmund",
-      "awayFull": "FC Augsburg",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 4,
-      "awayScore": 2,
-      "utcDate": "2026-12-12T14:30:00Z"
-    },
-    {
       "home": "1. FC Köln",
       "away": "RB Leipzig",
       "homeFull": "1. FC Köln",
@@ -46,14 +35,14 @@
       "utcDate": "2026-12-12T14:30:00Z"
     },
     {
-      "home": "Stuttgart",
-      "away": "Union Berlin",
-      "homeFull": "VfB Stuttgart",
-      "awayFull": "1. FC Union Berlin",
+      "home": "Dortmund",
+      "away": "Augsburg",
+      "homeFull": "Borussia Dortmund",
+      "awayFull": "FC Augsburg",
       "competition": "Bundesliga",
       "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
+      "homeScore": 4,
+      "awayScore": 2,
       "utcDate": "2026-12-12T14:30:00Z"
     },
     {
@@ -65,6 +54,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 4,
+      "utcDate": "2026-12-12T14:30:00Z"
+    },
+    {
+      "home": "Stuttgart",
+      "away": "Union Berlin",
+      "homeFull": "VfB Stuttgart",
+      "awayFull": "1. FC Union Berlin",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-12T14:30:00Z"
     },
     {
@@ -123,17 +123,6 @@
       "utcDate": "2026-12-12T17:00:00Z"
     },
     {
-      "home": "M'gladbach",
-      "away": "Frankfurt",
-      "homeFull": "Borussia Mönchengladbach",
-      "awayFull": "Eintracht Frankfurt",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-12T17:30:00Z"
-    },
-    {
       "home": "Man City",
       "away": "Chelsea",
       "homeFull": "Manchester City FC",
@@ -142,6 +131,17 @@
       "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 3,
+      "utcDate": "2026-12-12T17:30:00Z"
+    },
+    {
+      "home": "M'gladbach",
+      "away": "Frankfurt",
+      "homeFull": "Borussia Mönchengladbach",
+      "awayFull": "Eintracht Frankfurt",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
       "utcDate": "2026-12-12T17:30:00Z"
     },
     {
@@ -475,17 +475,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Augsburg",
-      "away": "SC Paderborn",
-      "homeFull": "FC Augsburg",
-      "awayFull": "SC Paderborn 07",
-      "competition": "Bundesliga",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -501,6 +490,17 @@
       "away": "HSV",
       "homeFull": "SV 07 Elversberg",
       "awayFull": "Hamburger SV",
+      "competition": "Bundesliga",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
+      "home": "Augsburg",
+      "away": "SC Paderborn",
+      "homeFull": "FC Augsburg",
+      "awayFull": "SC Paderborn 07",
       "competition": "Bundesliga",
       "status": "TIMED",
       "homeScore": null,

@@ -184,6 +184,12 @@
       "reason": "A current preview confirms the game with Sevilla as favourites and nothing against goals was found.",
       "source": "https://www.goal.com/es/noticias/sevilla-v-racing-santander-canal-de-tv/blta74e95deda3f2ad2",
       "at": "2026-12-19T07:00:46.080Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Today's previews show no major absences and predict a 2-1 home win, though the official line-ups are not out yet.",
+      "source": "https://www.whoscored.com/articles/X-fenyJvL0aZpw3T85jO9Q/show/cng111-20261219-sevilla-vs-racing-santander-prediction-1797656762",
+      "at": "2026-12-19T11:46:10.235Z"
      }
     }
    }
@@ -231,7 +237,8 @@
  },
  "morningDay": "2026-12-19",
  "tries": {
-  "2026-12-19|morning|": 1
+  "2026-12-19|morning|": 1,
+  "2026-12-19|final|Sevilla vs Real Racing Club de Santander": 1
  },
- "updatedAt": "2026-12-19T11:33:50.509Z"
+ "updatedAt": "2026-12-19T11:46:10.235Z"
 }

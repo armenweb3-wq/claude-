@@ -110,11 +110,6 @@
   }
  },
  "morningDay": "2026-12-18",
- "tries": {
-  "2026-12-18|morning|": 2,
-  "2026-12-18|final|Frosinone vs Lazio": 1,
-  "2026-12-18|final|Bayern Munich vs Werder Bremen,Bayern Munich vs Werder Bremen": 1,
-  "2026-12-18|final|Lecce vs Inter Milan,Lecce vs Inter Milan": 1
- },
- "updatedAt": "2026-12-18T23:45:50.288Z"
+ "tries": {},
+ "updatedAt": "2026-12-19T00:00:52.486Z"
 }

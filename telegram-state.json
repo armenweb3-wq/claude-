@@ -224,7 +224,10 @@
    "sent": "2026-12-18T07:24:10.876Z",
    "msgId": 12,
    "result": null,
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Barcelona vs Real Sociedad|Barcelona to win"
+   ]
   },
   "2026-12-18-s1.2-2": {
    "id": "2026-12-18-s1.2-2",
@@ -272,7 +275,8 @@
    "result": null,
    "warned": true,
    "confirmed": [
-    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
+    "Barcelona vs Real Sociedad|Barcelona to win"
    ]
   },
   "2026-12-19-s1.2-1": {
@@ -334,7 +338,10 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 46,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Barcelona vs Real Sociedad|Barcelona to win"
+   ]
   },
   "2026-12-19-s1.4-2": {
    "id": "2026-12-19-s1.4-2",
@@ -421,7 +428,8 @@
    "msgId": 50,
    "result": null,
    "confirmed": [
-    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+    "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
+    "Barcelona vs Real Sociedad|Barcelona to win"
    ],
    "warned": true
   }
@@ -466,7 +474,8 @@
     "returnAmount": 0,
     "msgId": 41,
     "confirmed": [
-     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals"
+     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
+     "Barcelona vs Real Sociedad|Barcelona to win"
     ],
     "warned": true
    }

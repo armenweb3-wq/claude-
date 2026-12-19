@@ -176,6 +176,12 @@
       "reason": "Barcelona are top of the table and Pedri's possible absence is a minor doubt.",
       "source": "https://worldsoccertalk.com/amp/news/fc-barcelona-news-and-rumors-today-december-17-2026/",
       "at": "2026-12-19T07:00:46.080Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Today's previews show Barcelona top of the league and bringing back rested regulars, with no injury, weather or postponement problems found; official line-ups aren't out yet.",
+      "source": "https://sports.yahoo.com/soccer/articles/barcelona-vs-real-sociedad-match-062700494.html",
+      "at": "2026-12-19T18:45:54.730Z"
      }
     }
    }
@@ -264,7 +270,8 @@
   "2026-12-19|morning|": 1,
   "2026-12-19|final|Sevilla vs Real Racing Club de Santander": 1,
   "2026-12-19|final|Bayer Leverkusen vs Eintracht Frankfurt,Augsburg vs SC Paderborn": 1,
-  "2026-12-19|final|Manchester City vs Hull City,Bournemouth vs Coventry City": 1
+  "2026-12-19|final|Manchester City vs Hull City,Bournemouth vs Coventry City": 1,
+  "2026-12-19|final|Barcelona vs Real Sociedad": 1
  },
- "updatedAt": "2026-12-19T18:30:56.062Z"
+ "updatedAt": "2026-12-19T18:45:54.730Z"
 }

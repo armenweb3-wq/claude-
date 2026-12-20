@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:15:33.952Z",
+  "updatedAt": "2026-12-20T18:30:47.070Z",
   "matches": [
     {
       "home": "Lazio",
@@ -398,17 +398,6 @@
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
-      "home": "Liverpool",
-      "away": "Tottenham",
-      "homeFull": "Liverpool FC",
-      "awayFull": "Tottenham Hotspur FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-19T17:30:00Z"
-    },
-    {
       "home": "RB Leipzig",
       "away": "Dortmund",
       "homeFull": "RB Leipzig",
@@ -417,6 +406,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 0,
+      "utcDate": "2026-12-19T17:30:00Z"
+    },
+    {
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "homeFull": "Liverpool FC",
+      "awayFull": "Tottenham Hotspur FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
@@ -546,7 +546,7 @@
       "homeFull": "Arsenal FC",
       "awayFull": "Manchester United FC",
       "competition": "Premier League",
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 2,
       "utcDate": "2026-12-20T16:30:00Z"
@@ -557,9 +557,9 @@
       "homeFull": "1. FC Union Berlin",
       "awayFull": "TSG 1899 Hoffenheim",
       "competition": "Bundesliga",
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 4,
+      "awayScore": 5,
       "utcDate": "2026-12-20T16:30:00Z"
     },
     {

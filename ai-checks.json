@@ -378,6 +378,12 @@
       "reason": "The game is confirmed for tonight, and only a minor Napoli injury was found.",
       "source": "https://www.fotmob.com/matches/atalanta-vs-napoli/2ss9sz",
       "at": "2026-12-20T07:00:49.161Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Current previews show near-full-strength attacks and a weakened Napoli defence, with no postponement or rotation news, but official line-ups were not out yet.",
+      "source": "https://www.whoscored.com/articles/JM2rlYEPBUm4iVTcaovZHA/show/cng111-20261220-atalanta-vs-napoli-prediction-1797767374",
+      "at": "2026-12-20T18:30:51.324Z"
      }
     }
    }
@@ -387,7 +393,8 @@
  "tries": {
   "2026-12-20|morning|": 1,
   "2026-12-20|final|Brighton and Hove Albion vs Ipswich Town": 1,
-  "2026-12-20|final|Arsenal vs Manchester United,Union Berlin vs TSG Hoffenheim": 1
+  "2026-12-20|final|Arsenal vs Manchester United,Union Berlin vs TSG Hoffenheim": 1,
+  "2026-12-20|final|Atalanta BC vs Napoli": 1
  },
- "updatedAt": "2026-12-20T18:15:38.084Z"
+ "updatedAt": "2026-12-20T18:30:51.324Z"
 }

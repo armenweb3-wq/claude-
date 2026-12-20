@@ -4,7 +4,7 @@
  "lastRecapDay": "2026-12-19",
  "lastWeeklyDay": "",
  "tally": {
-  "won": 14,
+  "won": 16,
   "lost": 2
  },
  "record": {
@@ -14,7 +14,7 @@
    "lost": 1
   },
   "ok": {
-   "won": 4,
+   "won": 6,
    "lost": 1
   },
   "risky": {
@@ -381,7 +381,7 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 48,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Arsenal vs Manchester United|Arsenal to win"
    ],
@@ -478,7 +478,7 @@
    "level": "ok",
    "sent": "2026-12-20T07:01:09.780Z",
    "msgId": 77,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Arsenal vs Manchester United|Arsenal to win"
    ],

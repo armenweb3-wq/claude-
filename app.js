@@ -122,6 +122,54 @@
   function render(matches) {
     try { renderInner(matches); } catch (e) { console.error("render error:", e); }
   }
+  // ---- tap a numbered box: what was bet that day and how it ended ----
+  let boxBets = {};
+  const openRuns = new Set();
+  function renderOldRuns(track) {
+    const box = $("oldRuns"); if (!box) return;
+    const old = ((track && track.history) || []).slice().reverse();
+    box.innerHTML = old.length ? `<h2>Earlier runs</h2>` + old.map((r) => {
+      const lost = r.bets.find((b) => b.result === "lost");
+      const dots = r.bets.map((b) => { const id = r.run + ":" + b.leg; boxBets[id] = { bet: b, result: b.result }; return `<button class="dot ${b.result === "won" ? "won" : b.result === "lost" ? "lost" : "pending"}" data-box="${id}">${b.leg}</button>`; }).join("");
+      return `<details class="backup" data-run="${r.run}" ${openRuns.has(String(r.run)) ? "open" : ""}><summary>Run ${r.run} · ${r.wins} won${lost ? " · lost at " + lost.leg : ""}</summary><div class="streak">${dots}</div></details>`;
+    }).join("") : "";
+    box.querySelectorAll("details").forEach((d) => { d.ontoggle = () => { if (d.open) openRuns.add(d.dataset.run); else openRuns.delete(d.dataset.run); }; });
+  }
+  function wireBoxes() {
+    document.querySelectorAll("[data-box]").forEach((x) => { x.onclick = () => showBox(x.dataset.box); });
+  }
+  const scoreDays = {};   // one question per date, kept while the app is open
+  async function scoreOf(bet) {
+    const at = new Date(bet.kickoff || bet.date + "T12:00:00Z");
+    for (const back of [0, 1]) {   // a late game can sit under the day before
+      const day = new Date(at.getTime() - back * 86400000).toISOString().slice(0, 10).replace(/-/g, "");
+      if (!scoreDays[day]) scoreDays[day] = globalThis.Live.read(null, day).catch((e) => { delete scoreDays[day]; throw e; });
+      const m = globalThis.Teams.findMatch(bet.match, await scoreDays[day], bet.kickoff);
+      if (m) return m;
+    }
+    return null;
+  }
+  let boxShown = null;
+  function showBox(id) {
+    const e = boxBets[id]; if (!e) return;
+    const b = e.bet, won = e.result === "won", lost = e.result === "lost", pop = $("legSheet");
+    boxShown = id;
+    const picks = (b.selections || []).map((s) => `<p>Bet: <b>${typeof s === "string" ? s : plainOf(s)}</b></p>`).join("");
+    pop.innerHTML = `<div class="mb-pop" role="dialog"><h3>${(b.match || "").replace(" vs ", " v ")}</h3>
+      <p>Leg ${b.leg} · ${new Date(b.date + "T12:00:00").toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })}</p>${picks}
+      <p>${fmt(b.stake)} at ${b.odds.toFixed(2)}</p>
+      <p class="box-res ${won ? "w" : lost ? "l" : ""}">${won ? "✅ Won " + fmt(b.stake * b.odds) : lost ? "❌ Lost " + fmt(b.stake) : "⏳ Not finished yet"}</p>
+      <div id="boxScore"><p>Looking for the score…</p></div>
+      <button class="mb-act close">Close</button></div>`;
+    pop.hidden = false;
+    const shut = () => { pop.hidden = true; boxShown = null; };
+    pop.onclick = (ev) => { if (ev.target === pop) shut(); };
+    pop.querySelector(".close").onclick = shut;
+    const put = (html) => { if (boxShown === id) $("boxScore").innerHTML = html; };
+    scoreOf(b).then((m) => put(m ? `<p class="box-score">${m.home} <b>${m.homeScore} – ${m.awayScore}</b> ${m.away}${m.status === "FINISHED" ? "" : m.status === "EXTRA" ? " · after extra time" : " · " + m.minute}</p>` + (m.goals || []).map((g) => `<p>⚽ ${g.at} · ${g.score.replace("-", "–")} · ${g.who}</p>`).join("") : "<p>No score found for this game.</p>"))
+      .catch(() => put("<p>Couldn't get the score. Check your connection and tap the box again.</p>"));
+  }
+
   function renderInner(matches) {
     lastMatches = matches || [];
     const attempts = getAttempts();
@@ -222,20 +270,24 @@
 
     // STREAK / bet history dots
     let dots = "";
+    boxBets = {};
+    eff.forEach((e) => { boxBets["now:" + e.bet.leg] = { bet: e.bet, result: e.result }; });
     if (flat) {
       eff.forEach((e, i) => {
         const cls = "dot " + (e.result === "won" ? "won" : e.result === "lost" ? "lost" : "pending");
-        dots += `<div class="${cls}" title="${e.bet.match}">${i + 1}</div>`;
+        dots += `<button class="${cls}" data-box="now:${e.bet.leg}">${i + 1}</button>`;
       });
       if (!eff.length) dots = `<div class="sub" style="color:var(--muted)">No bets yet.</div>`;
     } else {
       for (let i = 1; i <= tLegs; i++) {
         const e = eff.find((x) => x.bet.leg === i);
         let cls = "dot"; if (e) cls += " " + (e.result === "won" ? "won" : e.result === "lost" ? "lost" : "pending");
-        dots += `<div class="${cls}" title="${e ? e.bet.match : "Leg " + i}">${i}</div>`;
+        dots += `<button class="${cls}" ${e ? `data-box="now:${i}"` : "disabled"}>${i}</button>`;
       }
     }
     $("streak").innerHTML = dots;
+    renderOldRuns(A.owner === "AI" ? aiTrack : A.owner === "AI2" ? aiTrack2 : A.owner === "AI3" ? aiTrack3 : null);
+    wireBoxes();
 
     // RESULTS
     $("results").innerHTML = eff.slice().reverse().map((e) => {

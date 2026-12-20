@@ -1166,7 +1166,34 @@
   }
   let liveNow = [], feed = [];
   const seenLegs = {};
-  const withLive = (m) => liveNow.concat(m);
+  const withLive = (m) => liveNow.concat(pastNow, m);
+  // Today's scores don't hold yesterday's games, so a scanned bet's earlier days are asked for as well.
+  let pastNow = [];
+  const pastDays = {};
+  const dayId = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+  async function loadPast() {
+    let slips = []; try { slips = JSON.parse(localStorage.getItem("md_slips_v1")) || []; } catch {}
+    const open = slips.filter((b) => b.result !== "won" && b.result !== "lost");
+    if (!open.length) return;
+    const now = Date.now(), from = Math.max(now - 10 * 86400000, Math.min(...open.map((b) => b.leg)) - 3 * 86400000);
+    for (let t = from; dayId(new Date(t)) < dayId(new Date(now)); t += 86400000) {
+      const day = dayId(new Date(t));
+      if (!pastDays[day]) { try { pastDays[day] = await globalThis.Live.read(null, day); } catch {} }
+    }
+    pastNow = Object.values(pastDays).flat();
+    healKickoffs(slips);
+  }
+  // A kick-off misread from the slip would leave a played game "not started": take the real one from the result.
+  function healKickoffs(slips) {
+    const T = globalThis.Teams, games = liveNow.concat(pastNow).filter((m) => m.status === "FINISHED");
+    let changed = false;
+    slips.forEach((b) => (b.selections || []).forEach((s) => {
+      if (b.result === "won" || b.result === "lost" || !s.match || T.findMatch(s.match, games, s.kickoff)) return;
+      const m = T.findMatch(s.match, games.filter((x) => new Date(x.utcDate).getTime() > b.leg - 3 * 86400000));
+      if (m) { s.kickoff = m.utcDate; changed = true; }
+    }));
+    if (changed) localStorage.setItem("md_slips_v1", JSON.stringify(slips));
+  }
   async function refresh() { await loadAi(); const m = await loadLive(); if (m) feed = m; render(withLive(feed)); }
 
   // Every bet still open, from this phone: plan bets and scanned slips.
@@ -1182,6 +1209,7 @@
     const bets = openBets();
     if (!bets.length) return;
     try { liveNow = await globalThis.Live.read(); } catch { return; }
+    await loadPast();
     const all = withLive(feed);
     for (const b of bets) betView(b, all).forEach((v, i) => {
       const id = betKey(b) + "|" + i, after = { score: v.score, state: v.cls }, what = globalThis.Live.news(seenLegs[id], after);

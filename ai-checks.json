@@ -326,6 +326,12 @@
       "reason": "Arsenal are listed without Saka and Zubimendi, although they remain clear favourites.",
       "source": "https://www.fotmob.com/matches/arsenal-vs-manchester-united/3c3mu0",
       "at": "2026-12-20T07:00:49.161Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Arsenal are top and close to full strength, while bottom-three United have several injuries and doubts.",
+      "source": "https://www.aljazeera.com/sports/2026/12/19/arsenal-vs-manchester-united-premier-league-teams-prediction-lineups",
+      "at": "2026-12-20T15:15:42.417Z"
      }
     }
    }
@@ -346,6 +352,12 @@
       "reason": "Several players on both sides are injured, but nothing found clearly points against goals.",
       "source": "https://www.fotmob.com/matches/union-berlin-vs-hoffenheim/27txza",
       "at": "2026-12-20T07:00:49.161Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Both teams often concede, Hoffenheim have had no away clean sheet in 13 games, and both sides have defenders suspended.",
+      "source": "https://www.flashscore.com/match/football/hoffenheim-hQAtP9Sl/union-berlin-pzHW4oaE/",
+      "at": "2026-12-20T15:15:42.417Z"
      }
     }
    }
@@ -374,7 +386,8 @@
  "morningDay": "2026-12-20",
  "tries": {
   "2026-12-20|morning|": 1,
-  "2026-12-20|final|Brighton and Hove Albion vs Ipswich Town": 1
+  "2026-12-20|final|Brighton and Hove Albion vs Ipswich Town": 1,
+  "2026-12-20|final|Arsenal vs Manchester United,Union Berlin vs TSG Hoffenheim": 1
  },
- "updatedAt": "2026-12-20T15:00:55.558Z"
+ "updatedAt": "2026-12-20T15:15:42.417Z"
 }

@@ -381,7 +381,10 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 48,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Arsenal vs Manchester United|Arsenal to win"
+   ]
   },
   "2026-12-19-s1.2-3": {
    "id": "2026-12-19-s1.2-3",
@@ -474,7 +477,10 @@
    "level": "ok",
    "sent": "2026-12-20T07:01:09.780Z",
    "msgId": 77,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Arsenal vs Manchester United|Arsenal to win"
+   ]
   },
   "2026-12-20-s1.2-1": {
    "id": "2026-12-20-s1.2-1",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:22:14.394Z",
+  "updatedAt": "2026-12-20T14:30:42.901Z",
   "matches": [
     {
       "home": "Lazio",
@@ -299,17 +299,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Mainz",
-      "away": "1. FC Köln",
-      "homeFull": "1. FSV Mainz 05",
-      "awayFull": "1. FC Köln",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
       "home": "Elversberg",
       "away": "HSV",
       "homeFull": "SV 07 Elversberg",
@@ -328,6 +317,17 @@
       "competition": "Bundesliga",
       "status": "FINISHED",
       "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
+      "home": "Mainz",
+      "away": "1. FC Köln",
+      "homeFull": "1. FSV Mainz 05",
+      "awayFull": "1. FC Köln",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 2,
       "awayScore": 2,
       "utcDate": "2026-12-19T14:30:00Z"
     },
@@ -387,17 +387,6 @@
       "utcDate": "2026-12-19T17:00:00Z"
     },
     {
-      "home": "Liverpool",
-      "away": "Tottenham",
-      "homeFull": "Liverpool FC",
-      "awayFull": "Tottenham Hotspur FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-19T17:30:00Z"
-    },
-    {
       "home": "RB Leipzig",
       "away": "Dortmund",
       "homeFull": "RB Leipzig",
@@ -406,6 +395,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 0,
+      "utcDate": "2026-12-19T17:30:00Z"
+    },
+    {
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "homeFull": "Liverpool FC",
+      "awayFull": "Tottenham Hotspur FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
@@ -447,9 +447,9 @@
       "homeFull": "ACF Fiorentina",
       "awayFull": "Bologna FC 1909",
       "competition": "Serie A",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T11:30:00Z"
     },
     {
@@ -458,9 +458,9 @@
       "homeFull": "Rayo Vallecano de Madrid",
       "awayFull": "Málaga CF",
       "competition": "Primera Division",
-      "status": "IN_PLAY",
-      "homeScore": 3,
-      "awayScore": 1,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
@@ -469,9 +469,9 @@
       "homeFull": "Venezia FC",
       "awayFull": "AC Monza",
       "competition": "Serie A",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -480,9 +480,9 @@
       "homeFull": "Nottingham Forest FC",
       "awayFull": "Everton FC",
       "competition": "Premier League",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -491,9 +491,9 @@
       "homeFull": "Torino FC",
       "awayFull": "Cagliari Calcio",
       "competition": "Serie A",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -502,9 +502,9 @@
       "homeFull": "Sunderland AFC",
       "awayFull": "Crystal Palace FC",
       "competition": "Premier League",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -513,9 +513,9 @@
       "homeFull": "Brighton & Hove Albion FC",
       "awayFull": "Ipswich Town FC",
       "competition": "Premier League",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {

@@ -4,7 +4,7 @@
  "lastRecapDay": "2026-12-20",
  "lastWeeklyDay": "2026-12-20",
  "tally": {
-  "won": 16,
+  "won": 19,
   "lost": 2
  },
  "record": {
@@ -14,7 +14,7 @@
    "lost": 1
   },
   "ok": {
-   "won": 6,
+   "won": 8,
    "lost": 1
   },
   "risky": {
@@ -26,7 +26,7 @@
    "lost": 0
   },
   "package": {
-   "won": 1,
+   "won": 2,
    "lost": 0
   }
  },
@@ -403,7 +403,7 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 49,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
    ],
@@ -438,7 +438,7 @@
    ],
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 50,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
     "Barcelona vs Real Sociedad|Barcelona to win",
@@ -505,7 +505,7 @@
    "level": "ok",
    "sent": "2026-12-20T07:01:09.780Z",
    "msgId": 78,
-   "result": null,
+   "result": "won",
    "confirmed": [
     "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
    ],
@@ -548,15 +548,16 @@
     ],
     "stake": 100,
     "odds": 1.77,
-    "result": "pending",
-    "returnAmount": 0,
+    "result": "won",
+    "returnAmount": 177,
     "msgId": 41,
     "confirmed": [
      "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
      "Barcelona vs Real Sociedad|Barcelona to win",
      "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
     ],
-    "warned": true
+    "warned": true,
+    "settled": "2026-12-20T22:00:52.512Z"
    }
   ],
   "history": [

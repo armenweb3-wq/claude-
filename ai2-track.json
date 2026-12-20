@@ -4,7 +4,7 @@
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
   "status": "active",
-  "updatedAt": "2026-12-20T19:15:47.241Z",
+  "updatedAt": "2026-12-20T22:00:49.825Z",
   "bets": [
     {
       "leg": 1,
@@ -20,6 +20,26 @@
       ],
       "stake": 500,
       "odds": 1.47,
+      "oddsReal": true,
+      "result": "won",
+      "returnAmount": 735,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 2,
+      "date": "2026-12-21",
+      "match": "Chelsea vs Aston Villa",
+      "kickoff": "2026-12-21T20:00:00Z",
+      "selections": [
+        {
+          "label": "Over 2.5 total goals",
+          "type": "over_goals",
+          "line": 2.5
+        }
+      ],
+      "stake": 735,
+      "odds": 1.51,
       "oddsReal": true,
       "result": "pending",
       "returnAmount": 0,

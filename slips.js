@@ -136,6 +136,7 @@
       const v = r.views[sheet.game], a = b.analysis && b.analysis.games[sheet.game];
       return `<h3>${v.game}</h3><p class="mb-logos">${(v.logos || []).map(app.badge).join("")}</p>
         <p>Your pick: <b>${v.label}</b></p><p>${v.chip}</p>${v.kick ? `<p>Kick-off ${when(v.kick)}</p>` : ""}${v.goals.map((x) => `<p>⚽ ${x.at} · ${x.score.replace("-", "–")} · ${x.who}</p>`).join("")}${still(v) && r.result === "pending" ? `<p>You need: <b>${v.need}</b></p>` : ""}
+        ${v.id ? `<button class="mb-act" data-match="${v.id}">📺 Follow this match</button>` : ""}
         ${a ? `<div class="ai-line ${TONE[a.verdict]}"><b>${SAY[a.verdict]}</b><span>For: ${a.for}</span><span>Against: ${a.against}</span>${a.source ? `<a href="${a.source}" target="_blank" rel="noopener">Source</a>` : ""}</div>` : ""}`;
     }
     const waiting = r.result === "pending", hid = hidden().has(r.id);

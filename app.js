@@ -166,7 +166,7 @@
     pop.onclick = (ev) => { if (ev.target === pop) shut(); };
     pop.querySelector(".close").onclick = shut;
     const put = (html) => { if (boxShown === id) $("boxScore").innerHTML = html; };
-    scoreOf(b).then((m) => put(m ? `<p class="box-score">${m.home} <b>${m.homeScore} – ${m.awayScore}</b> ${m.away}${m.status === "FINISHED" ? "" : m.status === "EXTRA" ? " · after extra time" : " · " + m.minute}</p>` + (m.goals || []).map((g) => `<p>⚽ ${g.at} · ${g.score.replace("-", "–")} · ${g.who}</p>`).join("") : "<p>No score found for this game.</p>"))
+    scoreOf(b).then((m) => put(m ? `<p class="box-score">${m.home} <b>${m.homeScore} – ${m.awayScore}</b> ${m.away}${m.status === "FINISHED" ? "" : m.status === "EXTRA" ? " · after extra time" : " · " + m.minute}</p>` + (m.goals || []).map((g) => `<p>⚽ ${g.at} · ${g.score.replace("-", "–")} · ${g.who}</p>`).join("") + (m.id ? `<button class="mb-act" data-match="${m.id}">Full match details</button>` : "") : "<p>No score found for this game.</p>"))
       .catch(() => put("<p>Couldn't get the score. Check your connection and tap the box again.</p>"));
   }
 
@@ -266,7 +266,7 @@
         <div class="h">${b.match}</div>
         <div class="m">Leg ${b.leg} · odds ${b.odds.toFixed(2)}${b.oddsReal ? " (real)" : ""} · returns ${fmt(ret)} if it lands</div>
         ${cd}
-        <ul class="legs">${legsHtml}</ul>${v}<div id="activeLive"></div>`;
+        <ul class="legs">${legsHtml}</ul>${v}<div id="activeLive"></div>${ev.match && ev.match.id ? `<button class="mb-act" data-match="${ev.match.id}">📺 Follow this match</button>` : ""}`;
     } else { $("activeSection").style.display = "none"; }
 
     renderPicks();
@@ -796,7 +796,7 @@
       else if (m && started && !live) { cls = "wait"; chip = "Waiting for result"; }
       const gameName = (sel.match || bet.match || "").replace(" vs ", " v ");
       const logos = [(m && m.homeLogo) || crestUrl(home), (m && m.awayLogo) || crestUrl(away)];
-      return { label: plainOf(sel), need: needs(sel, m, live), live, minute: live ? m.minute || (m.status === "PAUSED" ? "HT" : "") : "", goals: (m && m.goals) || [], found: !!m, game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
+      return { label: plainOf(sel), need: needs(sel, m, live), live, minute: live ? m.minute || (m.status === "PAUSED" ? "HT" : "") : "", goals: (m && m.goals) || [], found: !!m, id: (m && m.id) || "", game: gameName, cls, chip, kick, logos, score: live || m && m.status === "FINISHED" ? score : "", nf: cls === "nf" || cls === "man" };
     });
   }
   const legRows = (views) => views.map((v) => `<div class="pleg ${v.cls}"><span class="pdot"></span><div class="pl-t"><b>${v.label}</b><small>${(v.logos || []).map(badge).join("")}${v.game}</small></div><em>${v.chip}</em></div>`).join("");

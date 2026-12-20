@@ -253,6 +253,16 @@
     } catch (e) { note(e.message); }
   }
 
+  // For the Days page: scanned slips with a game on that day, each game marked won or lost.
+  function onDay(day, games) {
+    const key = (t) => { const x = new Date(t); return x.getFullYear() + "-" + pad(x.getMonth() + 1) + "-" + pad(x.getDate()); };
+    return load().filter((b) => (b.selections || []).some((s) => key(s.kickoff || b.leg) === day)).map((b) => {
+      const known = extraOf(b).concat(games || []);
+      return { stake: b.stake, odds: b.odds, result: app.effectiveResult(b, known).result,
+        games: app.betView(b, known).map((v, i) => ({ match: b.selections[i].match, bet: v.label, state: v.cls, score: v.score })) };
+    });
+  }
+
   function start(deps) {
     app = deps;
     $("scanBtn").onclick = () => {
@@ -266,5 +276,5 @@
     $("aiSave2").onclick = () => { const v = $("aiKey2").value.trim(); if (!v) return; localStorage.setItem(KEY, v); $("aiKey2").value = ""; $("keyHere").hidden = true; state(); $("scanFile").value = ""; $("scanFile").click(); };
     state(); render();
   }
-  g.Slips = { start, render };
+  g.Slips = { start, render, onDay };
 })(globalThis);

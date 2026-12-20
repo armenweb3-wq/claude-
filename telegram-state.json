@@ -406,7 +406,8 @@
    "result": null,
    "confirmed": [
     "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-19-pkg-1": {
    "id": "2026-12-19-pkg-1",
@@ -507,7 +508,8 @@
    "result": null,
    "confirmed": [
     "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
-   ]
+   ],
+   "warned": true
   }
  },
  "packageRun": {

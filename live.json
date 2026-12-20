@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T22:30:42.461Z",
+  "updatedAt": "2026-12-20T22:45:36.755Z",
   "matches": [
     {
       "home": "Lazio",
@@ -90,17 +90,6 @@
       "utcDate": "2026-12-13T15:15:00Z"
     },
     {
-      "home": "Coventry City",
-      "away": "Aston Villa",
-      "homeFull": "Coventry City FC",
-      "awayFull": "Aston Villa FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 6,
-      "utcDate": "2026-12-13T16:30:00Z"
-    },
-    {
       "home": "Hoffenheim",
       "away": "Bayern",
       "homeFull": "TSG 1899 Hoffenheim",
@@ -109,6 +98,17 @@
       "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 1,
+      "utcDate": "2026-12-13T16:30:00Z"
+    },
+    {
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "homeFull": "Coventry City FC",
+      "awayFull": "Aston Villa FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 6,
       "utcDate": "2026-12-13T16:30:00Z"
     },
     {
@@ -299,6 +299,17 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
+      "home": "Augsburg",
+      "away": "SC Paderborn",
+      "homeFull": "FC Augsburg",
+      "awayFull": "SC Paderborn 07",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -321,28 +332,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Augsburg",
-      "away": "SC Paderborn",
-      "homeFull": "FC Augsburg",
-      "awayFull": "SC Paderborn 07",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
-      "home": "Man City",
-      "away": "Hull City",
-      "homeFull": "Manchester City FC",
-      "awayFull": "Hull City AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
       "home": "Leeds United",
       "away": "Fulham",
       "homeFull": "Leeds United FC",
@@ -361,6 +350,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2026-12-19T15:00:00Z"
+    },
+    {
+      "home": "Man City",
+      "away": "Hull City",
+      "homeFull": "Manchester City FC",
+      "awayFull": "Hull City AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
       "awayScore": 1,
       "utcDate": "2026-12-19T15:00:00Z"
     },
@@ -464,17 +464,6 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Everton",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Venezia FC",
       "away": "Monza",
       "homeFull": "Venezia FC",
@@ -486,14 +475,14 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Cagliari",
-      "homeFull": "Torino FC",
-      "awayFull": "Cagliari Calcio",
-      "competition": "Serie A",
+      "home": "Nottingham",
+      "away": "Everton",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
       "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -515,6 +504,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 4,
+      "awayScore": 0,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Torino",
+      "away": "Cagliari",
+      "homeFull": "Torino FC",
+      "awayFull": "Cagliari Calcio",
+      "competition": "Serie A",
+      "status": "FINISHED",
+      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-20T14:00:00Z"
     },
@@ -629,22 +629,22 @@
       "utcDate": "2026-12-20T20:00:00Z"
     },
     {
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "homeFull": "Chelsea FC",
-      "awayFull": "Aston Villa FC",
-      "competition": "Premier League",
+      "home": "Athletic",
+      "away": "Real Betis",
+      "homeFull": "Athletic Club",
+      "awayFull": "Real Betis Balompié",
+      "competition": "Primera Division",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
       "utcDate": "2026-12-21T20:00:00Z"
     },
     {
-      "home": "Athletic",
-      "away": "Real Betis",
-      "homeFull": "Athletic Club",
-      "awayFull": "Real Betis Balompié",
-      "competition": "Primera Division",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "homeFull": "Chelsea FC",
+      "awayFull": "Aston Villa FC",
+      "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,

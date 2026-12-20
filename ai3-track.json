@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-20T13:45:38.730Z",
+  "updatedAt": "2026-12-20T16:15:35.184Z",
   "bets": [
     {
       "leg": 1,
@@ -1139,6 +1139,26 @@
         }
       ],
       "stake": 128.77,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "lost",
+      "returnAmount": 0,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 58,
+      "date": "2026-12-20",
+      "match": "Union Berlin vs Hoffenheim",
+      "kickoff": "2026-12-20T16:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 115.89,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

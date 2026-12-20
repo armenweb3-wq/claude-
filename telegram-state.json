@@ -384,7 +384,8 @@
    "result": null,
    "confirmed": [
     "Arsenal vs Manchester United|Arsenal to win"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-19-s1.2-3": {
    "id": "2026-12-19-s1.2-3",
@@ -480,7 +481,8 @@
    "result": null,
    "confirmed": [
     "Arsenal vs Manchester United|Arsenal to win"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-20-s1.2-1": {
    "id": "2026-12-20-s1.2-1",

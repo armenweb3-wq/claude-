@@ -266,12 +266,6 @@
   }
  },
  "morningDay": "2026-12-19",
- "tries": {
-  "2026-12-19|morning|": 1,
-  "2026-12-19|final|Sevilla vs Real Racing Club de Santander": 1,
-  "2026-12-19|final|Bayer Leverkusen vs Eintracht Frankfurt,Augsburg vs SC Paderborn": 1,
-  "2026-12-19|final|Manchester City vs Hull City,Bournemouth vs Coventry City": 1,
-  "2026-12-19|final|Barcelona vs Real Sociedad": 1
- },
- "updatedAt": "2026-12-19T23:45:47.140Z"
+ "tries": {},
+ "updatedAt": "2026-12-20T00:00:52.076Z"
 }

@@ -16,7 +16,7 @@ test("first run: hello, then a good-morning message with singles and a package",
   const r = await run({ odds, matches: [], state: emptyState(), now, send: f.send });
   assert.equal(f.sent.length, 1 + 3 + 1);   // the welcome, then one message per signal: three picks and the package
   f.sent.slice(1).forEach((m) => assert.match(m, /^🚨 <b>NEW SIGNAL!<\/b>/));
-  assert.match(f.sent[4], /3 games together<\/b> · odds <b>1\.80/);
+  assert.match(f.sent[4], /One bet, 3 games<\/b>[\s\S]*Odds <b>1\.80/);
   assert.equal(Object.keys(r.state.signals).length, 3 + 1);
   assert.equal(new Set(Object.values(r.state.signals).map((s) => s.msgId)).size, 4, "every signal has its own message to reply under");
 });
@@ -52,7 +52,7 @@ test("results are replies under the morning message, one per decided bet, and on
   assert.equal(results.length, 4);
   const ids = Object.values(first.state.signals).map((s) => s.msgId).sort();
   assert.deepEqual(f.replies.filter(Boolean).sort(), ids, "each result is a reply under its own signal");
-  assert.ok(f.sent.some((t) => /✅ <b>WON<\/b> · Package of 3 games · 1\.80/.test(t)));
+  assert.ok(f.sent.some((t) => /✅ <b>WON<\/b> · 3 games together · odds 1\.80/.test(t)));
   assert.ok(r.state.tally.won >= 1);
   const again = fake();
   await run({ odds, matches: allWon, state: r.state, now: later, send: again.send });

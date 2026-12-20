@@ -72,16 +72,18 @@ export function buildSignals(odds, now, tz = "UTC", analysis = null, news = null
   const NEW = "🚨 <b>NEW SIGNAL!</b>";
   const textOf = new Map();
   shown.forEach((c) => {
-    const r = readOf(c), id = items.find((it) => it.legs[0] === c.sel).id;
-    textOf.set(id, [NEW, "", `<b>${esc(plain(c.sel))}</b>`, `${esc(c.e.home)} v ${esc(c.e.away)} · ${fmtTime(c.e.commence, tz)}`,
-      `Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, ...(r && r.notes[0] ? [`<i>${esc(r.notes[0])}</i>`] : []), ...newsLines(newsOf(c)), ...(aiOf(c) ? [`${aiOf(c).title}${aiOf(c).reason ? `\n<i>${esc(aiOf(c).reason)}</i>` : ""}`] : [])].join("\n"));
+    const r = readOf(c), id = items.find((it) => it.legs[0] === c.sel).id, n = newsOf(c), ai = aiOf(c);
+    // short on purpose: the game, the bet, the price, the time, how good. Extra lines only when something is wrong.
+    textOf.set(id, [NEW, "", `⚽ <b>${esc(c.e.home)} v ${esc(c.e.away)}</b>`, `👉 Bet: <b>${esc(plain(c.sel))}</b>`,
+      `💶 Odds <b>${c.price.toFixed(2)}</b>${r ? " · " + DOT[r.level] : ""}`, `🕐 ${fmtTime(c.e.commence, tz)}`,
+      ...newsLines(n), ...(ai && ai.verdict === "warn" ? [`${ai.title}${ai.reason ? ": " + esc(ai.reason) : ""}`] : [])].join("\n"));
   });
   const pkg = P.buildPackage(P.betsInBand(events, 1.2).filter((c) => rank(c) >= 0 && playable(c)).sort((x, y) => rank(y) - rank(x)), 3);
   if (pkg) {
     const o = P.combined(pkg), id = `${day}-pkg-1`;
     items.push({ id, kind: "package", odds: o, legs: pkg.map((c) => c.sel) });
-    textOf.set(id, [NEW, "", `📦 <b>${pkg.length} games together</b> · odds <b>${o.toFixed(2)}</b>`, `All ${pkg.length} must win.`, "",
-      ...pkg.map((c) => `• ${esc(plain(c.sel))} (${esc(c.e.home)} v ${esc(c.e.away)}, ${fmtTime(c.e.commence, tz)})`)].join("\n"));
+    textOf.set(id, [NEW, "", `📦 <b>One bet, ${pkg.length} games</b> (all must win)`, `💶 Odds <b>${o.toFixed(2)}</b>`,
+      ...pkg.map((c, i) => `\n${i + 1}. <b>${esc(c.e.home)} v ${esc(c.e.away)}</b>\n👉 ${esc(plain(c.sel))} · 🕐 ${fmtTime(c.e.commence, tz)}`)].join("\n"));
   }
   // best-looking first, the package last; each signal is its own message so its result can reply right under it
   const order = [...shown.map((c) => items.find((it) => it.legs[0] === c.sel).id), ...items.filter((it) => it.kind === "package").map((it) => it.id)];
@@ -110,21 +112,15 @@ const recordLine = (t) => `Record since the channel started: <b>${t.won} won · 
 export function buildReply(sig, result, matches) {
   const icon = result === "won" ? "✅" : result === "void" ? "➖" : "❌";
   const word = result === "won" ? "WON" : result === "void" ? "NO RESULT FOUND (not counted)" : "LOST";
-  if (sig.kind === "single") {
-    const m = gameOf(sig.legs[0], matches);
-    return `${icon} <b>${word}</b> · ${esc(sig.legs[0].label)} · ${sig.odds.toFixed(2)}${m && scoreOf(m) ? `\n${esc(m.home)} ${scoreOf(m)} ${esc(m.away)}` : ""}`;
-  }
-  const lines = [`${icon} <b>${word}</b> · Package of ${sig.legs.length} games · ${sig.odds.toFixed(2)}`];
-  sig.legs.forEach((l) => {
-    const m = gameOf(l, matches), r = legResult(l, m);
-    lines.push(`${r === true ? "✅" : r === false ? "❌" : "⏳"} ${esc(l.label)}${m && scoreOf(m) ? ` (${scoreOf(m)})` : ""}`);
-  });
-  return lines.join("\n");
+  const game = (l) => { const m = gameOf(l, matches); return `<b>${esc(l.match.replace(" vs ", " v "))}</b>${m && scoreOf(m) ? ` ${scoreOf(m)}` : ""}\n👉 ${esc(plain(l))}`; };
+  if (sig.kind === "single") return [`${icon} <b>${word}</b> · odds ${sig.odds.toFixed(2)}`, "", game(sig.legs[0])].join("\n");
+  const mark = (l) => { const r = legResult(l, gameOf(l, matches)); return r === true ? "✅" : r === false ? "❌" : "⏳"; };
+  return [`${icon} <b>${word}</b> · ${sig.legs.length} games together · odds ${sig.odds.toFixed(2)}`, ...sig.legs.map((l) => `\n${mark(l)} ${game(l)}`)].join("\n");
 }
 
 const todays = (st, day) => Object.values(st.signals).filter((s) => s.id.startsWith(day));
 const count = (list) => ({ won: list.filter((s) => s.result === "won").length, lost: list.filter((s) => s.result === "lost").length, wait: list.filter((s) => !s.result).length });
-const nameOf = (s) => s.kind === "package" ? `Package of ${s.legs.length} games` : s.legs[0].label;
+const nameOf = (s) => s.kind === "package" ? `${s.legs.length} games together` : `${s.legs[0].match.replace(" vs ", " v ")}: ${plain(s.legs[0])}`;
 
 // One pass. send(text, replyToMessageId) returns the Telegram message id. Never mutates its input.
 export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 7, recapHour = 21, analysis = null, news = null, checks = null, packageRun = false, send }) {
@@ -221,8 +217,8 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
     }
     if (packageRun) await advancePackageRun(st, { odds, matches, analysis, news, now, tz, out });
   } catch (e) { return { state: st, sent, error: e }; }   // keep what did go out, so nothing is sent twice
-  // forget decided signals older than two weeks so the file stays small
-  for (const [k, s] of Object.entries(st.signals)) if (s.result && now - new Date(s.sent) > 14 * 86400000) delete st.signals[k];
+  // kept for a year: the app's Days page shows past picks from this file
+  for (const [k, s] of Object.entries(st.signals)) if (s.result && now - new Date(s.sent) > 400 * 86400000) delete st.signals[k];
   return { state: st, sent };
 }
 

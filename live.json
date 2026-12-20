@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T11:45:32.662Z",
+  "updatedAt": "2026-12-20T12:00:51.127Z",
   "matches": [
     {
       "home": "Lazio",
@@ -35,17 +35,6 @@
       "utcDate": "2026-12-13T14:00:00Z"
     },
     {
-      "home": "Brighton Hove",
-      "away": "Everton",
-      "homeFull": "Brighton & Hove Albion FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-13T14:00:00Z"
-    },
-    {
       "home": "Inter",
       "away": "Torino",
       "homeFull": "FC Internazionale Milano",
@@ -64,6 +53,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 4,
+      "awayScore": 1,
+      "utcDate": "2026-12-13T14:00:00Z"
+    },
+    {
+      "home": "Brighton Hove",
+      "away": "Everton",
+      "homeFull": "Brighton & Hove Albion FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
       "awayScore": 1,
       "utcDate": "2026-12-13T14:00:00Z"
     },
@@ -448,7 +448,7 @@
       "awayFull": "Bologna FC 1909",
       "competition": "Serie A",
       "status": "IN_PLAY",
-      "homeScore": 0,
+      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-20T11:30:00Z"
     },
@@ -464,22 +464,22 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Everton",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
+      "home": "Venezia FC",
+      "away": "Monza",
+      "homeFull": "Venezia FC",
+      "awayFull": "AC Monza",
+      "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Venezia FC",
-      "away": "Monza",
-      "homeFull": "Venezia FC",
-      "awayFull": "AC Monza",
-      "competition": "Serie A",
+      "home": "Nottingham",
+      "away": "Everton",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
       "awayScore": null,

@@ -1,6 +1,6 @@
 {
  "hello": true,
- "lastSignalDay": "2026-12-19",
+ "lastSignalDay": "2026-12-20",
  "lastRecapDay": "2026-12-19",
  "lastWeeklyDay": "",
  "tally": {
@@ -433,6 +433,60 @@
     "Barcelona vs Real Sociedad|Barcelona to win"
    ],
    "warned": true
+  },
+  "2026-12-20-s1.4-1": {
+   "id": "2026-12-20-s1.4-1",
+   "kind": "single",
+   "odds": 1.35,
+   "legs": [
+    {
+     "label": "Brighton and Hove Albion to win",
+     "type": "team_win",
+     "team": "Brighton and Hove Albion",
+     "match": "Brighton and Hove Albion vs Ipswich Town",
+     "kickoff": "2026-12-20T14:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-20T07:01:09.780Z",
+   "msgId": 76,
+   "result": null
+  },
+  "2026-12-20-s1.4-2": {
+   "id": "2026-12-20-s1.4-2",
+   "kind": "single",
+   "odds": 1.43,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Arsenal vs Manchester United",
+     "kickoff": "2026-12-20T16:30:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-20T07:01:09.780Z",
+   "msgId": 77,
+   "result": null
+  },
+  "2026-12-20-s1.2-1": {
+   "id": "2026-12-20-s1.2-1",
+   "kind": "single",
+   "odds": 1.26,
+   "legs": [
+    {
+     "label": "Real Madrid to win",
+     "type": "team_win",
+     "team": "Real Madrid",
+     "match": "Deportivo La Coruña vs Real Madrid",
+     "kickoff": "2026-12-20T20:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-20T07:01:09.780Z",
+   "msgId": 78,
+   "result": null
   }
  },
  "packageRun": {

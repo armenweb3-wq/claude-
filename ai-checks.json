@@ -263,9 +263,111 @@
      }
     }
    }
+  },
+  "deportivo la coruna|real madrid|2026-12-20": {
+   "kickoff": "2026-12-20T20:00:00Z",
+   "picks": {
+    "Real Madrid to win": {
+     "sel": {
+      "label": "Real Madrid to win",
+      "type": "team_win",
+      "team": "Real Madrid",
+      "match": "Deportivo La Coruña vs Real Madrid",
+      "kickoff": "2026-12-20T20:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "A current preview tips Real Madrid to win, and no injury or rotation news was found.",
+      "source": "https://www.sportskeeda.com/football/deportivo-la-coruna-vs-real-madrid-prediction-betting-tips-december-20th-2026",
+      "at": "2026-12-20T07:00:49.161Z"
+     }
+    }
+   }
+  },
+  "brighton hove albion|ipswich town|2026-12-20": {
+   "kickoff": "2026-12-20T14:00:00Z",
+   "picks": {
+    "Brighton and Hove Albion to win": {
+     "sel": {
+      "label": "Brighton and Hove Albion to win",
+      "type": "team_win",
+      "team": "Brighton and Hove Albion",
+      "match": "Brighton and Hove Albion vs Ipswich Town",
+      "kickoff": "2026-12-20T14:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Current team news shows only minor injuries and Brighton have a full predicted lineup.",
+      "source": "https://www.fotmob.com/matches/ipswich-town-vs-brighton-hove-albion/3ccoit",
+      "at": "2026-12-20T07:00:49.161Z"
+     }
+    }
+   }
+  },
+  "arsenal|manchester united|2026-12-20": {
+   "kickoff": "2026-12-20T16:30:00Z",
+   "picks": {
+    "Arsenal to win": {
+     "sel": {
+      "label": "Arsenal to win",
+      "type": "team_win",
+      "team": "Arsenal",
+      "match": "Arsenal vs Manchester United",
+      "kickoff": "2026-12-20T16:30:00Z"
+     },
+     "morning": {
+      "verdict": "warn",
+      "reason": "Arsenal are listed without Saka and Zubimendi, although they remain clear favourites.",
+      "source": "https://www.fotmob.com/matches/arsenal-vs-manchester-united/3c3mu0",
+      "at": "2026-12-20T07:00:49.161Z"
+     }
+    }
+   }
+  },
+  "union berlin|hoffenheim|2026-12-20": {
+   "kickoff": "2026-12-20T16:30:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Union Berlin vs TSG Hoffenheim",
+      "kickoff": "2026-12-20T16:30:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Several players on both sides are injured, but nothing found clearly points against goals.",
+      "source": "https://www.fotmob.com/matches/union-berlin-vs-hoffenheim/27txza",
+      "at": "2026-12-20T07:00:49.161Z"
+     }
+    }
+   }
+  },
+  "atalanta|napoli|2026-12-20": {
+   "kickoff": "2026-12-20T19:45:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Atalanta BC vs Napoli",
+      "kickoff": "2026-12-20T19:45:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "The game is confirmed for tonight, and only a minor Napoli injury was found.",
+      "source": "https://www.fotmob.com/matches/atalanta-vs-napoli/2ss9sz",
+      "at": "2026-12-20T07:00:49.161Z"
+     }
+    }
+   }
   }
  },
- "morningDay": "2026-12-19",
- "tries": {},
- "updatedAt": "2026-12-20T06:45:38.143Z"
+ "morningDay": "2026-12-20",
+ "tries": {
+  "2026-12-20|morning|": 1
+ },
+ "updatedAt": "2026-12-20T07:00:49.161Z"
 }

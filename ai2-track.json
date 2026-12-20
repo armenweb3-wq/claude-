@@ -3,14 +3,14 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "busted",
-  "updatedAt": "2026-12-20T16:15:35.168Z",
+  "status": "active",
+  "updatedAt": "2026-12-20T16:30:45.518Z",
   "bets": [
     {
       "leg": 1,
-      "date": "2026-07-15",
-      "match": "England vs Argentina",
-      "kickoff": "2026-07-15T19:00:00Z",
+      "date": "2026-12-20",
+      "match": "Genoa vs Udinese",
+      "kickoff": "2026-12-20T17:00:00Z",
       "selections": [
         {
           "label": "Over 2.5 total goals",
@@ -21,147 +21,7 @@
       "stake": 500,
       "odds": 2.5,
       "oddsReal": true,
-      "result": "won",
-      "returnAmount": 1250,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 2,
-      "date": "2026-12-18",
-      "match": "Frosinone vs Lazio",
-      "kickoff": "2026-12-18T17:30:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 1250,
-      "odds": 1.36,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 1700,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 3,
-      "date": "2026-12-18",
-      "match": "Lecce vs Inter",
-      "kickoff": "2026-12-18T19:45:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 1700,
-      "odds": 1.42,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 2414,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 4,
-      "date": "2026-12-19",
-      "match": "Brentford vs Newcastle",
-      "kickoff": "2026-12-19T12:30:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 2414,
-      "odds": 1.63,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 3934.82,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 5,
-      "date": "2026-12-19",
-      "match": "Leeds United vs Fulham",
-      "kickoff": "2026-12-19T15:00:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 3934.82,
-      "odds": 2.07,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 8145.08,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 6,
-      "date": "2026-12-19",
-      "match": "Roma vs Juventus",
-      "kickoff": "2026-12-19T19:45:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 8145.08,
-      "odds": 1.78,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 14498.24,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 7,
-      "date": "2026-12-20",
-      "match": "Fiorentina vs Bologna",
-      "kickoff": "2026-12-20T11:30:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 14498.24,
-      "odds": 2.01,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 29141.46,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 8,
-      "date": "2026-12-20",
-      "match": "Torino vs Cagliari",
-      "kickoff": "2026-12-20T14:00:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 29141.46,
-      "odds": 2.2,
-      "oddsReal": true,
-      "result": "lost",
+      "result": "pending",
       "returnAmount": 0,
       "auto": true,
       "curated": false
@@ -1276,9 +1136,176 @@
           "curated": false
         }
       ]
+    },
+    {
+      "run": 19,
+      "wins": 7,
+      "peak": 29141.46,
+      "bets": [
+        {
+          "leg": 1,
+          "date": "2026-07-15",
+          "match": "England vs Argentina",
+          "kickoff": "2026-07-15T19:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 500,
+          "odds": 2.5,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 1250,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 2,
+          "date": "2026-12-18",
+          "match": "Frosinone vs Lazio",
+          "kickoff": "2026-12-18T17:30:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 1250,
+          "odds": 1.36,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 1700,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 3,
+          "date": "2026-12-18",
+          "match": "Lecce vs Inter",
+          "kickoff": "2026-12-18T19:45:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 1700,
+          "odds": 1.42,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 2414,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 4,
+          "date": "2026-12-19",
+          "match": "Brentford vs Newcastle",
+          "kickoff": "2026-12-19T12:30:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 2414,
+          "odds": 1.63,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 3934.82,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 5,
+          "date": "2026-12-19",
+          "match": "Leeds United vs Fulham",
+          "kickoff": "2026-12-19T15:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 3934.82,
+          "odds": 2.07,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 8145.08,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 6,
+          "date": "2026-12-19",
+          "match": "Roma vs Juventus",
+          "kickoff": "2026-12-19T19:45:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 8145.08,
+          "odds": 1.78,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 14498.24,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 7,
+          "date": "2026-12-20",
+          "match": "Fiorentina vs Bologna",
+          "kickoff": "2026-12-20T11:30:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 14498.24,
+          "odds": 2.01,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 29141.46,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 8,
+          "date": "2026-12-20",
+          "match": "Torino vs Cagliari",
+          "kickoff": "2026-12-20T14:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 29141.46,
+          "odds": 2.2,
+          "oddsReal": true,
+          "result": "lost",
+          "returnAmount": 0,
+          "auto": true,
+          "curated": false
+        }
+      ]
     }
   ],
-  "run": 19,
+  "run": 20,
   "voided": [
     {
       "leg": 2,

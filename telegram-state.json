@@ -360,7 +360,10 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 47,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Brighton and Hove Albion vs Ipswich Town|Brighton and Hove Albion to win"
+   ]
   },
   "2026-12-19-s1.4-3": {
    "id": "2026-12-19-s1.4-3",
@@ -450,7 +453,10 @@
    "level": "ok",
    "sent": "2026-12-20T07:01:09.780Z",
    "msgId": 76,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Brighton and Hove Albion vs Ipswich Town|Brighton and Hove Albion to win"
+   ]
   },
   "2026-12-20-s1.4-2": {
    "id": "2026-12-20-s1.4-2",

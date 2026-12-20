@@ -300,6 +300,12 @@
       "reason": "Current team news shows only minor injuries and Brighton have a full predicted lineup.",
       "source": "https://www.fotmob.com/matches/ipswich-town-vs-brighton-hove-albion/3ccoit",
       "at": "2026-12-20T07:00:49.161Z"
+     },
+     "final": {
+      "verdict": "warn",
+      "reason": "Brighton have scored in only one of their last five league games, played in Europe midweek and are without Dunk, and line-ups are not confirmed yet.",
+      "source": "https://www.flashscore.com/match/football/brighton-2XrRecc3/ipswich-thqhB2MB/",
+      "at": "2026-12-20T12:45:51.305Z"
      }
     }
    }
@@ -367,7 +373,8 @@
  },
  "morningDay": "2026-12-20",
  "tries": {
-  "2026-12-20|morning|": 1
+  "2026-12-20|morning|": 1,
+  "2026-12-20|final|Brighton and Hove Albion vs Ipswich Town": 1
  },
- "updatedAt": "2026-12-20T12:30:56.309Z"
+ "updatedAt": "2026-12-20T12:45:51.305Z"
 }

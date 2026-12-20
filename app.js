@@ -256,7 +256,10 @@
       const status = ev.match && ev.match.status;
       let cd = "";
       if (kick && (status === "TIMED" || status === "SCHEDULED" || !status)) cd = `<div class="cd-line">Kicks off in <span class="cd" data-kick="${kick}">…</span></div>`;
-      else if (status === "IN_PLAY" || status === "PAUSED") cd = `<div class="cd-line live">● Live now</div>`;
+      else if (status === "IN_PLAY" || status === "PAUSED") {
+        const at = ev.match.minute ? (ev.match.minute === "HT" ? "Half time" : "Live " + ev.match.minute) : "Live now";
+        cd = `<div class="cd-line live">● ${at}${kick ? " · kick-off " + new Date(kick).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}</div>`;
+      }
       $("activeSection").style.display = "";
       $("active").innerHTML = `
         <span class="tag">Placed · ${status === "FINISHED" ? "full time" : status === "IN_PLAY" || status === "PAUSED" ? "in play" : "upcoming"}</span>
@@ -565,7 +568,7 @@
     const mineMatch = matches.find(isMine), host = $("activeLive");
     if (mineMatch && host && mineMatch.homeScore != null) {
       const t = meta(mineMatch.status);
-      host.innerHTML = `<div class="live-score-pill">${t.l}: ${mineMatch.home} ${mineMatch.homeScore} – ${mineMatch.awayScore} ${mineMatch.away}</div>`;
+      host.innerHTML = `<div class="live-score-pill">${t.l}${t.c === "live" && mineMatch.minute ? " " + mineMatch.minute : ""}: ${mineMatch.home} ${mineMatch.homeScore} – ${mineMatch.awayScore} ${mineMatch.away}</div>`;
     }
   }
 
@@ -1170,7 +1173,8 @@
   function openBets() {
     let slips = []; try { slips = JSON.parse(localStorage.getItem("md_slips_v1")) || []; } catch {}
     const plans = loadPlans();
-    return STAKES.flatMap((s) => plans[s].bets).concat(slips).filter((b) => b.result !== "won" && b.result !== "lost");
+    const runs = [aiTrack, aiTrack2, aiTrack3].flatMap((t) => ((t && t.bets) || []).filter((b) => b.result === "pending"));
+    return STAKES.flatMap((s) => plans[s].bets).concat(slips, runs).filter((b) => b.result !== "won" && b.result !== "lost");
   }
   // While a bet's game is on, read the scores often and say when something happens.
   async function liveTick() {

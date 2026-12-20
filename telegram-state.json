@@ -403,7 +403,10 @@
    "level": "ok",
    "sent": "2026-12-19T07:01:11.526Z",
    "msgId": 49,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
+   ]
   },
   "2026-12-19-pkg-1": {
    "id": "2026-12-19-pkg-1",
@@ -437,7 +440,8 @@
    "result": null,
    "confirmed": [
     "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
-    "Barcelona vs Real Sociedad|Barcelona to win"
+    "Barcelona vs Real Sociedad|Barcelona to win",
+    "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
    ],
    "warned": true
   },
@@ -500,7 +504,10 @@
    "level": "ok",
    "sent": "2026-12-20T07:01:09.780Z",
    "msgId": 78,
-   "result": null
+   "result": null,
+   "confirmed": [
+    "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
+   ]
   }
  },
  "packageRun": {
@@ -544,7 +551,8 @@
     "msgId": 41,
     "confirmed": [
      "Bayer Leverkusen vs Eintracht Frankfurt|Over 2.5 goals",
-     "Barcelona vs Real Sociedad|Barcelona to win"
+     "Barcelona vs Real Sociedad|Barcelona to win",
+     "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
     ],
     "warned": true
    }

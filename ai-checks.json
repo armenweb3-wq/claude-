@@ -280,6 +280,12 @@
       "reason": "A current preview tips Real Madrid to win, and no injury or rotation news was found.",
       "source": "https://www.sportskeeda.com/football/deportivo-la-coruna-vs-real-madrid-prediction-betting-tips-december-20th-2026",
       "at": "2026-12-20T07:00:49.161Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Courtois, Konaté and Cucurella are back and Madrid are expected to start their strongest XI; the official line-ups weren't out yet.",
+      "source": "https://www.infobae.com/america/agencias/2026/12/19/previa-del-rc-deportivo-real-madrid/",
+      "at": "2026-12-20T18:45:42.205Z"
      }
     }
    }
@@ -394,7 +400,8 @@
   "2026-12-20|morning|": 1,
   "2026-12-20|final|Brighton and Hove Albion vs Ipswich Town": 1,
   "2026-12-20|final|Arsenal vs Manchester United,Union Berlin vs TSG Hoffenheim": 1,
-  "2026-12-20|final|Atalanta BC vs Napoli": 1
+  "2026-12-20|final|Atalanta BC vs Napoli": 1,
+  "2026-12-20|final|Deportivo La Coruña vs Real Madrid": 1
  },
- "updatedAt": "2026-12-20T18:30:51.324Z"
+ "updatedAt": "2026-12-20T18:45:42.205Z"
 }

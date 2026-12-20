@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:30:47.070Z",
+  "updatedAt": "2026-12-20T18:45:37.612Z",
   "matches": [
     {
       "home": "Lazio",
@@ -22,6 +22,17 @@
       "homeScore": 2,
       "awayScore": 2,
       "utcDate": "2026-12-13T13:00:00Z"
+    },
+    {
+      "home": "Sunderland",
+      "away": "Nottingham",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2026-12-13T14:00:00Z"
     },
     {
       "home": "Inter",
@@ -54,17 +65,6 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
-      "utcDate": "2026-12-13T14:00:00Z"
-    },
-    {
-      "home": "Sunderland",
-      "away": "Nottingham",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Nottingham Forest FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
       "utcDate": "2026-12-13T14:00:00Z"
     },
     {
@@ -288,6 +288,17 @@
       "utcDate": "2026-12-19T14:00:00Z"
     },
     {
+      "home": "Leverkusen",
+      "away": "Frankfurt",
+      "homeFull": "Bayer 04 Leverkusen",
+      "awayFull": "Eintracht Frankfurt",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 4,
+      "awayScore": 1,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -318,17 +329,6 @@
       "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
-      "home": "Leverkusen",
-      "away": "Frankfurt",
-      "homeFull": "Bayer 04 Leverkusen",
-      "awayFull": "Eintracht Frankfurt",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 4,
-      "awayScore": 1,
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
@@ -387,17 +387,6 @@
       "utcDate": "2026-12-19T17:00:00Z"
     },
     {
-      "home": "Osasuna",
-      "away": "Villarreal",
-      "homeFull": "CA Osasuna",
-      "awayFull": "Villarreal CF",
-      "competition": "Primera Division",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
-      "utcDate": "2026-12-19T17:30:00Z"
-    },
-    {
       "home": "RB Leipzig",
       "away": "Dortmund",
       "homeFull": "RB Leipzig",
@@ -417,6 +406,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-19T17:30:00Z"
+    },
+    {
+      "home": "Osasuna",
+      "away": "Villarreal",
+      "homeFull": "CA Osasuna",
+      "awayFull": "Villarreal CF",
+      "competition": "Primera Division",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 3,
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
@@ -464,6 +464,28 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
+      "home": "Venezia FC",
+      "away": "Monza",
+      "homeFull": "Venezia FC",
+      "awayFull": "AC Monza",
+      "competition": "Serie A",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Nottingham",
+      "away": "Everton",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
       "home": "Torino",
       "away": "Cagliari",
       "homeFull": "Torino FC",
@@ -497,28 +519,6 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Venezia FC",
-      "away": "Monza",
-      "homeFull": "Venezia FC",
-      "awayFull": "AC Monza",
-      "competition": "Serie A",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 2,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
-      "home": "Nottingham",
-      "away": "Everton",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Freiburg",
       "away": "Stuttgart",
       "homeFull": "SC Freiburg",
@@ -541,17 +541,6 @@
       "utcDate": "2026-12-20T15:15:00Z"
     },
     {
-      "home": "Arsenal",
-      "away": "Man United",
-      "homeFull": "Arsenal FC",
-      "awayFull": "Manchester United FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 2,
-      "utcDate": "2026-12-20T16:30:00Z"
-    },
-    {
       "home": "Union Berlin",
       "away": "Hoffenheim",
       "homeFull": "1. FC Union Berlin",
@@ -563,6 +552,17 @@
       "utcDate": "2026-12-20T16:30:00Z"
     },
     {
+      "home": "Arsenal",
+      "away": "Man United",
+      "homeFull": "Arsenal FC",
+      "awayFull": "Manchester United FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2026-12-20T16:30:00Z"
+    },
+    {
       "home": "Genoa",
       "away": "Udinese",
       "homeFull": "Genoa CFC",
@@ -570,19 +570,8 @@
       "competition": "Serie A",
       "status": "IN_PLAY",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 2,
       "utcDate": "2026-12-20T17:00:00Z"
-    },
-    {
-      "home": "Alavés",
-      "away": "Elche",
-      "homeFull": "Deportivo Alavés",
-      "awayFull": "Elche CF",
-      "competition": "Primera Division",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
-      "utcDate": "2026-12-20T17:30:00Z"
     },
     {
       "home": "Getafe",
@@ -596,14 +585,25 @@
       "utcDate": "2026-12-20T17:30:00Z"
     },
     {
+      "home": "Alavés",
+      "away": "Elche",
+      "homeFull": "Deportivo Alavés",
+      "awayFull": "Elche CF",
+      "competition": "Primera Division",
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2026-12-20T17:30:00Z"
+    },
+    {
       "home": "Schalke",
       "away": "M'gladbach",
       "homeFull": "FC Schalke 04",
       "awayFull": "Borussia Mönchengladbach",
       "competition": "Bundesliga",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2026-12-20T18:30:00Z"
     },
     {

@@ -3,14 +3,14 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "busted",
-  "updatedAt": "2026-12-20T19:00:47.427Z",
+  "status": "active",
+  "updatedAt": "2026-12-20T19:15:47.241Z",
   "bets": [
     {
       "leg": 1,
       "date": "2026-12-20",
-      "match": "Genoa vs Udinese",
-      "kickoff": "2026-12-20T17:00:00Z",
+      "match": "Atalanta vs Napoli",
+      "kickoff": "2026-12-20T19:45:00Z",
       "selections": [
         {
           "label": "Over 2.5 total goals",
@@ -19,9 +19,9 @@
         }
       ],
       "stake": 500,
-      "odds": 2.5,
+      "odds": 1.47,
       "oddsReal": true,
-      "result": "lost",
+      "result": "pending",
       "returnAmount": 0,
       "auto": true,
       "curated": false
@@ -1303,9 +1303,36 @@
           "curated": false
         }
       ]
+    },
+    {
+      "run": 20,
+      "wins": 0,
+      "peak": 500,
+      "bets": [
+        {
+          "leg": 1,
+          "date": "2026-12-20",
+          "match": "Genoa vs Udinese",
+          "kickoff": "2026-12-20T17:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 500,
+          "odds": 2.5,
+          "oddsReal": true,
+          "result": "lost",
+          "returnAmount": 0,
+          "auto": true,
+          "curated": false
+        }
+      ]
     }
   ],
-  "run": 20,
+  "run": 21,
   "voided": [
     {
       "leg": 2,

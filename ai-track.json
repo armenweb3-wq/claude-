@@ -4,7 +4,7 @@
   "targetLegs": 17,
   "targetMultiplierPerLeg": 1.4,
   "status": "active",
-  "updatedAt": "2026-12-19T21:45:36.372Z",
+  "updatedAt": "2026-12-20T13:45:38.711Z",
   "bets": [
     {
       "leg": 1,
@@ -239,6 +239,26 @@
         }
       ],
       "stake": 20101.17,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 28141.64,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 13,
+      "date": "2026-12-20",
+      "match": "Torino vs Cagliari",
+      "kickoff": "2026-12-20T14:00:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 28141.64,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

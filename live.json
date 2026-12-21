@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:15:38.581Z",
+  "updatedAt": "2026-12-21T12:30:44.932Z",
   "matches": [
     {
       "home": "Atalanta",
@@ -123,6 +123,17 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
+      "home": "Augsburg",
+      "away": "SC Paderborn",
+      "homeFull": "FC Augsburg",
+      "awayFull": "SC Paderborn 07",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -145,15 +156,15 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Augsburg",
-      "away": "SC Paderborn",
-      "homeFull": "FC Augsburg",
-      "awayFull": "SC Paderborn 07",
-      "competition": "Bundesliga",
+      "home": "Man City",
+      "away": "Hull City",
+      "homeFull": "Manchester City FC",
+      "awayFull": "Hull City AFC",
+      "competition": "Premier League",
       "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2026-12-19T15:00:00Z"
     },
     {
       "home": "Leeds United",
@@ -174,17 +185,6 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 1,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
-      "home": "Man City",
-      "away": "Hull City",
-      "homeFull": "Manchester City FC",
-      "awayFull": "Hull City AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
       "awayScore": 1,
       "utcDate": "2026-12-19T15:00:00Z"
     },

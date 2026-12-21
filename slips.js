@@ -263,6 +263,9 @@
     });
   }
 
+  // Every scanned bet as money, for the Money page.
+  const all = () => load().map((b) => ({ stake: b.stake, odds: b.odds, result: app.effectiveResult(b, extraOf(b)).result }));
+
   function start(deps) {
     app = deps;
     $("scanBtn").onclick = () => {
@@ -276,5 +279,5 @@
     $("aiSave2").onclick = () => { const v = $("aiKey2").value.trim(); if (!v) return; localStorage.setItem(KEY, v); $("aiKey2").value = ""; $("keyHere").hidden = true; state(); $("scanFile").value = ""; $("scanFile").click(); };
     state(); render();
   }
-  g.Slips = { start, render, onDay };
+  g.Slips = { start, render, onDay, all };
 })(globalThis);

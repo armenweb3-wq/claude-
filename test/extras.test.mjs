@@ -25,3 +25,8 @@ test("extra prices: best price, one line each, the likeliest scorers", () => {
   const out = X.prices([{ bookmakers: [{ bets: [{ name: "Corners Over Under", values: [{ value: "Over 8.5", odd: "1.40" }, { value: "Over 9.5", odd: "1.85" }, { value: "Under 9.5", odd: "1.95" }] }, { name: "Anytime Goal Scorer", values: [{ value: "X", odd: "3" }, { value: "Y", odd: "2" }] }] }, { bets: [{ name: "Corners Over Under", values: [{ value: "Over 9.5", odd: "1.90" }] }] }] }]);
   assert.deepEqual(out, [{ title: "Corners", options: [["Over 9.5", 1.9], ["Under 9.5", 1.95]] }, { title: "To score", options: [["Y", 2], ["X", 3]] }]);
 });
+
+test("an injured player is not offered as a scorer", () => {
+  const game = { home: { out: [{ name: "E. Emegha", doubt: false }] }, away: { out: [{ name: "C. Palmer", doubt: true }] }, more: [{ title: "To score", options: [["Emanuel Emegha", 2.1], ["Cole Palmer", 2.4]] }] };
+  assert.deepEqual(X.fit(game)[0].options, [["Cole Palmer", 2.4]]);
+});

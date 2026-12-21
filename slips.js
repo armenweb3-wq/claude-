@@ -106,6 +106,8 @@
     return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}${goals}${time}${lost}</span>${kind === "live" ? `<span class="mb-score"><i>${liveLabel(v)}</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
   }
 
+  const oddsLine = (odds, games) => { const c = g.Scan.chance(odds, games); return c ? `<p class="mb-chance ${c.low ? "low" : ""}">${c.low ? "⚠️ " : ""}${c.text}</p>` : ""; };
+
   function summary(r) {
     const v = r.views, won = v.filter((x) => x.cls === "hit").length, left = v.filter(still).length;
     if (r.result === "won") return "You won " + signed(r.cur, r.bet.stake * (r.bet.odds - 1));
@@ -127,6 +129,7 @@
         <span class="mb-steps">${v.map((x) => `<i class="${x.cls}"></i>`).join("")}</span>
         <span class="mb-bottom"><small>${summary(r)}</small><i class="mb-arrow">⌄</i></span>
       </button>
+      ${r.result === "pending" && !v.some((x) => x.cls === "miss" || x.cls === "hit" || x.live) ? oddsLine(b.odds, v.length) : ""}
       ${isOpen ? `<div class="mb-games">${v.map((x) => gameRow(r, x)).join("")}<button class="mb-more" data-opts="${r.id}">Options</button></div>` : ""}</article>`;
   }
 
@@ -227,12 +230,13 @@
         <label>Team or goals<input class="inp" data-f="${i}.${/over|under/.test(x.type) ? "line" : "team"}" value="${c(/over|under/.test(x.type) ? x.line : x.team)}"></label></div>
         <label>Kick-off<input class="inp" type="datetime-local" data-f="${i}.kickoff" value="${local(x.kickoff)}"></label></div>`).join("")}
       <div class="sc-two"><label>Stake<input class="inp" inputmode="decimal" data-f="stake" value="${c(form.stake)}"></label><label>Total odds<input class="inp" inputmode="decimal" data-f="odds" value="${c(form.odds)}"></label></div>
+      <div id="scanOdds">${oddsLine(form.odds, form.games.length)}</div>
       <button class="place-btn" id="scanSave">Looks right, save</button><button class="link-btn" id="scanCancel">Cancel</button></article>`;
     $("scanCheck").querySelectorAll("[data-f]").forEach((el) => { el.onchange = () => {
       const [a, b] = el.dataset.f.split(".");
       if (!b) form[a] = el.value.replace(",", ".");
       else form.games[a][b] = b === "kickoff" ? (el.value ? new Date(el.value).toISOString() : null) : b === "line" ? el.value.replace(",", ".") : el.value;
-      if (b === "type") check();
+      if (b === "type") check(); else $("scanOdds").innerHTML = oddsLine(form.odds, form.games.length);
     }; });
     $("scanCancel").onclick = () => { form = null; $("scanCheck").innerHTML = ""; };
     $("scanSave").onclick = () => {

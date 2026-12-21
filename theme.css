@@ -157,3 +157,4 @@ button.dot { padding: 0; font-family: inherit; cursor: pointer; } button.dot:dis
 .run-card .rc-money { display: flex; gap: 28px; margin-top: 10px; font-size: 1.15rem; font-weight: 700; } .run-card u { display: block; text-decoration: none; font-size: .72rem; font-weight: 500; opacity: .6; }
 .run-card .rc-state { opacity: .95; margin-top: 8px; } .run-card .rc-next { opacity: .95; border-top: 1px solid var(--line, #2a313c); padding-top: 8px; margin-top: 8px; }
 .run-card { cursor: pointer; box-sizing: border-box; } .run-card .streak { margin-top: 10px; } .rc-past summary { padding: 10px 0 4px; font-size: .9rem; } .rc-past p { margin: 10px 0 0; font-size: .85rem; opacity: .75; }
+.mb-chance { margin: 0; padding: 8px 14px; font-size: .85rem; opacity: .8; } .mb-chance.low { color: #f5b556; opacity: 1; font-weight: 600; }

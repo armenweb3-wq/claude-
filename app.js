@@ -762,7 +762,7 @@
     const key = globalThis.Teams.key(name);
     for (const x of (teamNews && teamNews.games) || []) for (const t of [x.home, x.away]) if (t && globalThis.Teams.key(t.name) === key) return `https://media.api-sports.io/football/teams/${+t.id}.png`;
     const id = analysis && analysis.byKey && analysis.byKey[key];
-    return id ? `https://crests.football-data.org/${+id}.png` : "";
+    return id ? `https://crests.football-data.org/${+id}.png` : (globalThis.Badges ? globalThis.Badges.known(name) : "");
   }
   const badge = (u) => (u ? `<img class="crest" src="${u}" alt="" onerror="this.remove()">` : "");
   // What has to happen for this pick, in plain words; with the score, what is still missing.
@@ -1247,6 +1247,7 @@
     setTimeout(() => el.remove(), 30000);
   }
   setupMenu();
+  if (globalThis.Badges) globalThis.Badges.start(crestUrl);
   if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ ready: () => ready, effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, badge, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
   document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });

@@ -145,3 +145,5 @@ button.dot { padding: 0; font-family: inherit; cursor: pointer; } button.dot:dis
 .d-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; } .d-sub { color: var(--muted); font-size: .8rem; margin-top: 4px; }
 .d-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); font-size: .84rem; } .d-row span:first-child { color: var(--muted); }
 #dFind { width: 100%; box-sizing: border-box; margin: 4px 0 8px; padding: 10px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r); font: inherit; }
+.crest.tb { display: inline-block; width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin: 0 5px 0 0; }
+.m-score .crest.tb { display: block; width: 40px; height: 40px; margin: 0 auto 6px; }

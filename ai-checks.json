@@ -1,31 +1,5 @@
 {
  "games": {
-  "frosinone|lazio|2026-12-18": {
-   "kickoff": "2026-12-18T17:30:00Z",
-   "picks": {
-    "Over 2.5 goals": {
-     "sel": {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Frosinone vs Lazio",
-      "kickoff": "2026-12-18T17:30:00Z"
-     },
-     "morning": {
-      "verdict": "warn",
-      "reason": "Frosinone are without striker Birligea and Lazio's Zaccagni and Tavares are doubtful, which could mean fewer goals.",
-      "source": "https://footballpredictions.com/footballpredictions/serieapredictions/frosinone-vs-lazio-prediction-18-12-2026/",
-      "at": "2026-12-18T13:53:22.478Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Current previews show an open game expected and Frosinone missing their captain to a ban, with nothing against goals, though official line-ups were not yet out.",
-      "source": "https://sports.yahoo.com/soccer/articles/serie-preview-frosinone-vs-lazio-104100621.html",
-      "at": "2026-12-18T16:15:55.793Z"
-     }
-    }
-   }
-  },
   "bayern munich|werder bremen|2026-12-18": {
    "kickoff": "2026-12-18T19:30:00Z",
    "picks": {
@@ -397,5 +371,5 @@
  },
  "morningDay": "2026-12-21",
  "tries": {},
- "updatedAt": "2026-12-21T17:15:36.667Z"
+ "updatedAt": "2026-12-21T17:30:49.639Z"
 }

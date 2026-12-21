@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T22:45:44.219Z",
+  "updatedAt": "2026-12-21T23:00:52.026Z",
   "matches": [
     {
       "home": "Atalanta",
@@ -458,9 +458,9 @@
       "homeFull": "Athletic Club",
       "awayFull": "Real Betis Balompié",
       "competition": "Primera Division",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-21T20:00:00Z"
     },
     {
@@ -469,9 +469,9 @@
       "homeFull": "Chelsea FC",
       "awayFull": "Aston Villa FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 2,
       "utcDate": "2026-12-21T20:00:00Z"
     }
   ]

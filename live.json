@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T07:15:43.644Z",
+  "updatedAt": "2026-12-21T07:30:46.624Z",
   "matches": [
     {
       "home": "Atalanta",
@@ -288,17 +288,6 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Cagliari",
-      "homeFull": "Torino FC",
-      "awayFull": "Cagliari Calcio",
-      "competition": "Serie A",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Sunderland",
       "away": "Crystal Palace",
       "homeFull": "Sunderland AFC",
@@ -321,14 +310,14 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Everton",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
+      "home": "Torino",
+      "away": "Cagliari",
+      "homeFull": "Torino FC",
+      "awayFull": "Cagliari Calcio",
+      "competition": "Serie A",
       "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
+      "homeScore": 1,
+      "awayScore": 0,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -340,6 +329,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 2,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Nottingham",
+      "away": "Everton",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {

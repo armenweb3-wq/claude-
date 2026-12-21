@@ -182,7 +182,7 @@
       viewIdx = idx;
     }
     if (viewIdx >= attempts.length) viewIdx = attempts.length - 1;
-    const labels = displayLabels(attempts);
+    const labels = displayLabels(attempts).map((l, i) => ({ AI: "Small steps", AI2: "Double up", AI3: "Careful" })[attempts[i].owner] || l);
     const A = attempts[viewIdx];
     const Alabel = labels[viewIdx];
     const startBank = A.startingBankroll;
@@ -198,7 +198,6 @@
     else restoreBtn.style.display = "none";
 
     renderAttemptBar(attempts, labels);
-    renderRunList(attempts, labels);
 
     const flat = A.mode === "flat";
     const eff = (A.bets || []).map((b) => ({ bet: b, ...effectiveResult(b, lastMatches) }));
@@ -227,17 +226,17 @@
     const shareTag = (A.source === "local" ? " · 📱 on this phone only (tell AI to share)" : "") + runTag;
     $("legLabel").textContent = (flat
       ? Alabel + " · " + wins.length + "W " + losses.length + "L · flat " + Math.round((A.stakePct || 0.1) * 100) + "%/bet"
-      : (broken ? Alabel + " · streak broken" : Alabel + " · Leg " + currentLeg + " of " + tLegs + " (×" + tMult + ")")) + shareTag;
+      : (broken ? Alabel + " · run lost" : Alabel + " · bet " + currentLeg + " of " + tLegs)) + shareTag;
     const bankEl = $("bankroll"); bankEl.textContent = fmt(bankroll); bankEl.className = "bankroll " + (profit >= 0 ? "green" : "red");
     const profEl = $("profit"); profEl.textContent = (profit >= 0 ? "▲ +" : "▼ ") + fmt(Math.abs(profit)) + " from " + fmt(startBank); profEl.className = "profit " + (profit >= 0 ? "green" : "red");
     if (flat) {
-      $("pace").textContent = broken ? "Bankroll depleted" : "Flat staking · ROI " + roi.toFixed(1) + "% · survives variance";
+      $("pace").textContent = broken ? "Bankroll depleted" : "Bets 10% each time";
       $("progressBar").style.width = Math.min(Math.max(bankroll / (startBank * 2) * 100, 0), 100) + "%";
       $("progressLabel").textContent = settled.length + " bets settled · " + Math.round((A.stakePct || 0.1) * 100) + "% of bankroll staked each";
     } else {
-      $("pace").textContent = broken ? "Run ended — tap “New run” to start again" : bankroll >= targetNow ? "✓ On / ahead of pace (target " + fmt0(targetNow) + ")" : "Behind pace (target " + fmt0(targetNow) + ")";
+      $("pace").textContent = broken ? "Run ended — tap “New run” to start again" : "Every bet must win";
       $("progressBar").style.width = Math.min((wins.length / tLegs) * 100, 100) + "%";
-      $("progressLabel").textContent = wins.length + " / " + tLegs + " legs won · final target ≈ " + fmt0(startBank * Math.pow(tMult, tLegs));
+      $("progressLabel").textContent = wins.length + " of " + tLegs + " wins · all " + tLegs + " would make about " + fmt0(startBank * Math.pow(tMult, tLegs));
     }
 
     $("mini").innerHTML = `
@@ -293,6 +292,7 @@
     }
     $("streak").innerHTML = dots;
     renderOldRuns(A.owner === "AI" ? aiTrack : A.owner === "AI2" ? aiTrack2 : A.owner === "AI3" ? aiTrack3 : null);
+    renderRunList(attempts, labels);
     wireBoxes();
 
     // RESULTS
@@ -365,6 +365,7 @@
     render(lastMatches);
   }
   // The AI runs page: one short card per run; a tap opens that run alone.
+  let oldOpen = false;
   let openRun = null;   // null = the list, "pkg" = the package run, a number = that run
   function openCard(which) {
     openRun = which;
@@ -381,26 +382,57 @@
     $("pkgRun").hidden = openRun !== "pkg";
     $("runDetail").hidden = !detail;
     $("runBack").onclick = () => openCard(null);
-    const card = (id, name, money, start, line, next) => `<button class="run-card" data-run-open="${id}"><span class="rc-top"><b>${name}</b><em class="${money > start ? "up" : money < start ? "down" : ""}">${fmt(money)}</em></span><small>${line}</small>${next ? `<small>Now: ${next}</small>` : ""}<i>›</i></button>`;
-    const vs = (b) => b && (b.match || "").replace(" vs ", " v ");
-    let html = "";
-    if (pkgRun) {
-      let bank = pkgRun.start; pkgRun.bets.forEach((b) => { if (b.result === "won") bank = b.returnAmount; else if (b.result === "lost") bank = 0; });
-      const cur = pkgRun.bets.find((b) => b.result === "pending");
-      html += card("pkg", "AI package run", bank, pkgRun.start, `Several games together · ${pkgRun.bets.filter((b) => b.result === "won").length} of ${pkgRun.target} wins`, cur ? cur.selections.length + " games" : "");
-    }
+    // Plain words on every card: what it does, what it started with, what it has now, what it bets next.
+    const card = (id, name, how, start, now, status, next, boxes) => `<div class="run-card" role="button" tabindex="0" data-run-open="${id}"><span class="rc-top"><b>${name}</b><i>›</i></span><small>${how}</small>
+      <span class="rc-money"><span><u>Started with</u>${fmt(start)}</span><span><u>Has now</u><em class="${now > start ? "up" : now < start ? "down" : ""}">${fmt(now)}</em></span></span>
+      <small class="rc-state">${status}</small>${boxes || ""}${next ? `<small class="rc-next">${next}</small>` : ""}</div>`;
+    const times = (n) => n + " time" + (n === 1 ? "" : "s");
+    const nextLine = (b) => {
+      if (!b) return "No bet right now.";
+      const picks = (b.selections || []).map((s) => (typeof s === "string" ? s : plainOf(s)));
+      const kick = b.kickoff || ((b.selections || [])[0] || {}).kickoff;
+      return `<b>Next bet:</b> ${picks.length > 1 ? picks.length + " games together" : (b.match || "").replace(" vs ", " v ") + " · " + (picks[0] || "")}${kick ? " · " + fmtKick(kick) : ""}`;
+    };
+    // The boxes: one per bet, green won, red lost. A tap shows what was bet and the result.
+    const dot = (key, b, result, n) => { boxBets[key] = { bet: b, result }; return `<button class="dot ${result === "won" ? "won" : result === "lost" ? "lost" : "pending"}" data-box="${key}">${n}</button>`; };
+    const boxesOf = (i, eff, goal, flat, track) => {
+      let row = "";
+      if (flat) row = eff.slice(-20).map((e, k) => dot("c" + i + ":" + k, e.bet, e.result, eff.length - Math.min(20, eff.length) + k + 1)).join("");
+      else for (let n = 1; n <= goal; n++) { const e = eff.find((x) => x.bet.leg === n); row += e ? dot("c" + i + ":" + n, e.bet, e.result, n) : `<button class="dot" disabled>${n}</button>`; }
+      const past = ((track && track.history) || []).slice().reverse();
+      const runs = past.map((r) => { const lost = r.bets.find((b) => b.result === "lost"); return `<p>Run ${r.run} · ${r.wins} won${lost ? " · lost at bet " + lost.leg : ""}</p><div class="streak">${r.bets.map((b) => dot("p" + i + ":" + r.run + ":" + b.leg, b, b.result, b.leg)).join("")}</div>`; }).join("");
+      const id = "p" + i;
+      return `<div class="streak">${row || "<small>No bets yet.</small>"}</div>${flat && eff.length > 20 ? "<small>Last 20 bets. Tap the card for all.</small>" : ""}${past.length ? `<details class="rc-past" data-past="${id}" ${openRuns.has(id) ? "open" : ""}><summary>Earlier runs (${past.length})</summary>${runs}</details>` : ""}`;
+    };
+    let main = "", old = "";
     attempts.forEach((a, i) => {
       const eff = (a.bets || []).map((b) => ({ bet: b, ...effectiveResult(b, lastMatches) }));
-      const won = eff.filter((e) => e.result === "won"), lost = eff.filter((e) => e.result === "lost"), flat = a.mode === "flat";
+      const done = eff.filter((e) => e.result === "won" || e.result === "lost"), won = done.filter((e) => e.result === "won").length, flat = a.mode === "flat";
+      const cur = eff.find((e) => e.result === "pending"), auto = (a.owner || "").startsWith("AI");
       let bank = a.startingBankroll;
-      if (flat) bank = eff.reduce((n, e) => n + (e.result === "won" ? e.ret - e.bet.stake : e.result === "lost" ? -e.bet.stake : 0), bank);
-      else { const last = won.concat(lost).length ? eff.filter((e) => e.result === "won" || e.result === "lost").pop() : null; if (last) bank = last.result === "won" ? last.ret : 0; }
-      const line = flat ? `${won.length} won · ${lost.length} lost · small fixed share each bet` : lost.length ? "Run lost" : `${won.length} of ${a.targetLegs || D.targetLegs} wins`;
-      const cur = eff.find((e) => e.result === "pending");
-      html += card(i, labels[i], bank, a.startingBankroll, line, cur ? vs(cur.bet) : "");
+      if (flat) bank = done.reduce((n, e) => n + (e.result === "won" ? e.ret - e.bet.stake : -e.bet.stake), bank);
+      else if (done.length) { const last = done[done.length - 1]; bank = last.result === "won" ? last.ret : 0; }
+      const track = a.owner === "AI" ? aiTrack : a.owner === "AI2" ? aiTrack2 : null;
+      const failed = ((track && track.history) || []).length;
+      const goal = a.targetLegs || D.targetLegs, mult = a.targetMultiplierPerLeg || D.targetMultiplierPerLeg;
+      const name = a.owner === "AI" ? "Small steps" : a.owner === "AI2" ? "Double up" : a.owner === "AI3" ? "Careful" : labels[i];
+      const how = flat ? "Bets 10% of its money each time. One loss does not end it."
+        : `Puts everything on each bet (odds about ${mult}). One loss ends it. Aim: ${goal} wins in a row.`;
+      const status = flat ? `${won} won, ${done.length - won} lost` : done.length > won ? "Lost. This run is over." : `${won} of ${goal} wins so far${failed ? " · failed " + times(failed) + " before" : ""}`;
+      const html = card(i, name, how, a.startingBankroll, bank, status, !flat && done.length > won ? "" : nextLine(cur && cur.bet), boxesOf(i, eff, goal, flat, track));
+      if (auto) main += html; else old += html;
     });
-    list.innerHTML = `<p class="fine">Practice money. Tap a run to see it.</p>` + html;
-    list.querySelectorAll("[data-run-open]").forEach((x) => { x.onclick = () => openCard(x.dataset.runOpen === "pkg" ? "pkg" : +x.dataset.runOpen); });
+    if (pkgRun) {
+      let bank = pkgRun.start; pkgRun.bets.forEach((b) => { if (b.result === "won") bank = b.returnAmount; else if (b.result === "lost") bank = 0; });
+      const cur = pkgRun.bets.find((b) => b.result === "pending"), failed = (pkgRun.history || []).length;
+      const rounds = Array.from({ length: pkgRun.target }, (_, k) => { const b = pkgRun.bets.find((x) => x.leg === k + 1); return `<span class="dot ${b ? (b.result === "won" ? "won" : b.result === "lost" ? "lost" : "pending") : ""}">${k + 1}</span>`; }).join("");
+      main += card("pkg", "Several games", `Puts everything on 2 to 3 games together. One miss ends it. Aim: ${pkgRun.target} wins in a row.`, pkgRun.start, bank,
+        `${pkgRun.bets.filter((b) => b.result === "won").length} of ${pkgRun.target} wins so far${failed ? " · failed " + times(failed) + " before" : ""}`, nextLine(cur), `<div class="streak">${rounds}</div>`);
+    }
+    list.innerHTML = `<p class="fine"><b>This is practice money, not yours.</b> The AI tries different ways of betting so you can see which one holds up. Tap one for its bets.</p>${main}${old ? `<details class="backup" id="oldTests" ${oldOpen ? "open" : ""}><summary>Old tests from June</summary>${old}</details>` : ""}`;
+    const box = list.querySelector("#oldTests"); if (box) box.ontoggle = () => { oldOpen = box.open; };
+    list.querySelectorAll("[data-run-open]").forEach((x) => { x.onclick = (ev) => { if (ev.target.closest("[data-box], details")) return; openCard(x.dataset.runOpen === "pkg" ? "pkg" : +x.dataset.runOpen); }; });
+    list.querySelectorAll("[data-past]").forEach((d) => { d.ontoggle = () => { if (d.open) openRuns.add(d.dataset.past); else openRuns.delete(d.dataset.past); }; });
   }
 
   function renderAttemptBar(attempts, labels) {

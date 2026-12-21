@@ -4,7 +4,7 @@
   "targetLegs": 17,
   "targetMultiplierPerLeg": 1.4,
   "status": "active",
-  "updatedAt": "2026-12-20T22:00:49.812Z",
+  "updatedAt": "2026-12-21T22:15:37.669Z",
   "bets": [
     {
       "leg": 1,
@@ -61,8 +61,8 @@
       "stake": 980,
       "odds": 1.4,
       "oddsReal": false,
-      "result": "pending",
-      "returnAmount": 0,
+      "result": "won",
+      "returnAmount": 1372,
       "auto": true,
       "curated": false
     }

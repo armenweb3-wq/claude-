@@ -1,46 +1,5 @@
 {
  "games": {
-  "lecce|inter milan|2026-12-18": {
-   "kickoff": "2026-12-18T19:45:00Z",
-   "picks": {
-    "Over 2.5 goals": {
-     "sel": {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Lecce vs Inter Milan",
-      "kickoff": "2026-12-18T19:45:00Z"
-     },
-     "morning": {
-      "verdict": "keep",
-      "reason": "Current previews show no rotation or postponement, Inter's last game was 3-3 and Lecce concede often.",
-      "source": "https://thefootballfaithful.com/lecce-vs-inter-prediction-odds-18-12-2026/",
-      "at": "2026-12-18T13:53:22.478Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "No news against the bet and both sides are expected at full strength, though Lecce have scored only 14 goals in 15 league games.",
-      "source": "https://www.sportsgambler.com/betting-tips/football/lecce-vs-inter-milan-prediction-lineups-odds-2026-12-18/",
-      "at": "2026-12-18T18:31:05.723Z"
-     }
-    },
-    "Inter Milan to win": {
-     "sel": {
-      "label": "Inter Milan to win",
-      "type": "team_win",
-      "team": "Inter Milan",
-      "match": "Lecce vs Inter Milan",
-      "kickoff": "2026-12-18T19:45:00Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Previews show Inter at close to full strength with no injury, rotation or weather issues, and Inter sit 2nd against 15th-placed Lecce; confirmed line-ups were not out yet.",
-      "source": "https://thehardtackle.com/round-up/2026/12/17/lecce-vs-inter-milan-preview-prediction-probable-lineups-tactics-team-news-key-stats/",
-      "at": "2026-12-18T18:31:05.723Z"
-     }
-    }
-   }
-  },
   "bayer leverkusen|eintracht frankfurt|2026-12-19": {
    "kickoff": "2026-12-19T14:30:00Z",
    "picks": {
@@ -330,5 +289,5 @@
  },
  "morningDay": "2026-12-21",
  "tries": {},
- "updatedAt": "2026-12-21T19:30:50.079Z"
+ "updatedAt": "2026-12-21T19:45:36.372Z"
 }

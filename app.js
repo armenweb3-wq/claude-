@@ -1187,7 +1187,7 @@
   $("bkRestore").onclick = () => {
     let d;
     try { d = JSON.parse($("bkText").value.trim()); } catch { alert("That doesn't look like a Matchday backup. Paste the whole text."); return; }
-    if (!d || d.app !== "matchday" || (d.plans == null && d.runs == null)) { alert("That doesn't look like a Matchday backup."); return; }
+    if (!d || d.app !== "matchday" || (d.plans == null && d.runs == null && d.slips == null)) { alert("That doesn't look like a Matchday backup."); return; }
     if (!confirm("Replace the bets on this phone with this backup (saved " + new Date(d.savedAt).toLocaleString() + ")?")) return;
     if (d.plans != null) localStorage.setItem(PLAN_KEY, d.plans);
     if (d.runs != null) localStorage.setItem(LS_KEY, d.runs);

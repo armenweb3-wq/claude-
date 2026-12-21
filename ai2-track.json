@@ -3,50 +3,9 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "busted",
-  "updatedAt": "2026-12-21T22:15:37.671Z",
-  "bets": [
-    {
-      "leg": 1,
-      "date": "2026-12-20",
-      "match": "Atalanta vs Napoli",
-      "kickoff": "2026-12-20T19:45:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 500,
-      "odds": 1.47,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 735,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 2,
-      "date": "2026-12-21",
-      "match": "Chelsea vs Aston Villa",
-      "kickoff": "2026-12-21T20:00:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 735,
-      "odds": 1.51,
-      "oddsReal": true,
-      "result": "lost",
-      "returnAmount": 0,
-      "auto": true,
-      "curated": false
-    }
-  ],
+  "status": "active",
+  "updatedAt": "2026-12-21T22:31:01.018Z",
+  "bets": [],
   "history": [
     {
       "run": 1,
@@ -1350,9 +1309,56 @@
           "curated": false
         }
       ]
+    },
+    {
+      "run": 21,
+      "wins": 1,
+      "peak": 735,
+      "bets": [
+        {
+          "leg": 1,
+          "date": "2026-12-20",
+          "match": "Atalanta vs Napoli",
+          "kickoff": "2026-12-20T19:45:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 500,
+          "odds": 1.47,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 735,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 2,
+          "date": "2026-12-21",
+          "match": "Chelsea vs Aston Villa",
+          "kickoff": "2026-12-21T20:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 735,
+          "odds": 1.51,
+          "oddsReal": true,
+          "result": "lost",
+          "returnAmount": 0,
+          "auto": true,
+          "curated": false
+        }
+      ]
     }
   ],
-  "run": 21,
+  "run": 22,
   "voided": [
     {
       "leg": 2,

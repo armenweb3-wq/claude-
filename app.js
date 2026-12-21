@@ -105,6 +105,8 @@
   function effectiveResult(bet, matches) {
     if (bet.result === "won" || bet.result === "lost") return { result: bet.result, ret: bet.returnAmount, auto: false };
     const ev = evaluateBet(bet, matches);
+    // A scanned slip is worked out from the scores every time, never from an old verdict: a wrong one would stick.
+    if (bet.scanned) return ev.verdict === "pending" ? { result: "pending", ret: 0, auto: false, ev } : { result: ev.verdict, ret: ev.verdict === "won" ? bet.stake * bet.odds : 0, auto: true, ev };
     if (ev.verdict === "won" || ev.verdict === "lost") {
       const ret = ev.verdict === "won" ? bet.stake * bet.odds : 0;
       const c = loadSettle(); c[betKey(bet)] = { result: ev.verdict, ret }; saveSettle(c); // remember it
@@ -1166,7 +1168,19 @@
   }
   let liveNow = [], feed = [];
   const seenLegs = {};
-  const withLive = (m) => liveNow.concat(pastNow, m);
+  const withLive = (m) => liveNow.concat(pastNow, kept, m);
+  // Final scores of your slips' games stay on the phone, so they are there as soon as the app opens and never vanish.
+  const KEPT = "md_seen_v1";
+  let kept = [], ready = false;
+  try { kept = JSON.parse(localStorage.getItem(KEPT)) || []; } catch {}
+  function keep(matches) {
+    let slips = []; try { slips = JSON.parse(localStorage.getItem("md_slips_v1")) || []; } catch {}
+    const done = matches.filter((m) => m.status === "FINISHED" && !m.guess);
+    const have = new Map(kept.map((m) => [m.home + "|" + m.away + "|" + m.utcDate, m]));
+    const before = have.size;
+    slips.forEach((b) => (b.selections || []).forEach((s) => { const m = globalThis.Teams.findMatch(s.match, done, s.kickoff); if (m) have.set(m.home + "|" + m.away + "|" + m.utcDate, m); }));
+    if (have.size !== before) { kept = [...have.values()].slice(-200); localStorage.setItem(KEPT, JSON.stringify(kept)); }
+  }
   // Today's scores don't hold yesterday's games, so a scanned bet's earlier days are asked for as well.
   let pastNow = [];
   const pastDays = {};
@@ -1178,10 +1192,11 @@
     const now = Date.now(), from = Math.max(now - 10 * 86400000, Math.min(...open.map((b) => b.leg)) - 3 * 86400000);
     for (let t = from; dayId(new Date(t)) < dayId(new Date(now)); t += 86400000) {
       const day = dayId(new Date(t));
-      if (!pastDays[day]) { try { pastDays[day] = await globalThis.Live.read(null, day); } catch {} }
+      if (!pastDays[day] || pastDays[day].some((m) => m.status !== "FINISHED" && m.status !== "EXTRA")) { try { pastDays[day] = await globalThis.Live.read(null, day); } catch {} }
     }
     pastNow = Object.values(pastDays).flat();
     healKickoffs(slips);
+    keep(withLive(feed));
   }
   // A kick-off misread from the slip would leave a played game "not started": take the real one from the result.
   function healKickoffs(slips) {
@@ -1194,7 +1209,7 @@
     }));
     if (changed) localStorage.setItem("md_slips_v1", JSON.stringify(slips));
   }
-  async function refresh() { await loadAi(); const m = await loadLive(); if (m) feed = m; render(withLive(feed)); }
+  async function refresh() { await loadAi(); const m = await loadLive(); if (m) feed = m; keep(withLive(feed)); render(withLive(feed)); }
 
   // Every bet still open, from this phone: plan bets and scanned slips.
   function openBets() {
@@ -1210,6 +1225,8 @@
     if (!bets.length) return;
     try { liveNow = await globalThis.Live.read(); } catch { return; }
     await loadPast();
+    ready = true;
+    keep(withLive(feed));
     const all = withLive(feed);
     for (const b of bets) betView(b, all).forEach((v, i) => {
       const id = betKey(b) + "|" + i, after = { score: v.score, state: v.cls }, what = globalThis.Live.news(seenLegs[id], after);
@@ -1230,7 +1247,7 @@
     setTimeout(() => el.remove(), 30000);
   }
   setupMenu();
-  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, badge, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
+  if (globalThis.Slips && $("scanBtn")) globalThis.Slips.start({ ready: () => ready, effectiveResult: (b, extra) => effectiveResult(b, lastMatches.concat(extra || [])), betView: (b, extra) => betView(b, lastMatches.concat(extra || [])), legRows, badge, events: () => (odds && odds.sports && odds.sports.football) || [], planBets, plans: planSummaries, hand: handPlan, reset: resetPlan, choose: choosePlan });
   const markLook = () => document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", globalThis.MatchdayLook && b.dataset.look === globalThis.MatchdayLook.now()));
   document.querySelectorAll("[data-look]").forEach((b) => { b.onclick = () => { globalThis.MatchdayLook.choose(b.dataset.look); markLook(); }; });
   $("settingsBtn").onclick = () => { markLook(); showView("settings"); };

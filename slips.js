@@ -19,9 +19,9 @@
 
   // Scores looked up for this slip, shaped like the app's own results so one rule settles both.
   const extraOf = (b) => (b.scores || []).map((x, i) => {
-    if (!x) return null;
+    if (!x || Date.now() - new Date(b.selections[i].kickoff || b.leg).getTime() < 105 * 60000) return null;   // too early to be a final score
     const [home, away] = b.selections[i].match.split(" vs ");
-    return { home, away, status: "FINISHED", homeScore: x.home, awayScore: x.away, utcDate: b.selections[i].kickoff };
+    return { home, away, status: "FINISHED", guess: true, homeScore: x.home, awayScore: x.away, utcDate: b.selections[i].kickoff };
   }).filter(Boolean);
   const over = (s, b) => Date.now() - (s.kickoff ? new Date(s.kickoff).getTime() : b.leg) > 2.5 * 3600000;
   const unknown = (b) => app.betView(b, extraOf(b)).some((v, i) => !/hit|miss/.test(v.cls) && over(b.selections[i], b));
@@ -190,7 +190,7 @@
       render();
     });
     // finished games the app has no score for are looked up by itself: at most 3 times a slip, 3 hours apart
-    const due = get(KEY) && all.find((r) => r.slip && r.result === "pending" && !busy.has(r.slip.leg) && (r.slip.looks || 0) < 3 && Date.now() - (r.slip.lookedAt || 0) > 3 * 3600000 && unknown(r.slip));
+    const due = get(KEY) && app.ready() && all.find((r) => r.slip && r.result === "pending" && !busy.has(r.slip.leg) && (r.slip.looks || 0) < 3 && Date.now() - (r.slip.lookedAt || 0) > 3 * 3600000 && unknown(r.slip));
     if (due) setTimeout(() => lookUp(due.slip.leg), 0);
   }
 

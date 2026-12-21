@@ -5,7 +5,7 @@
   const load = () => { try { return JSON.parse(get(SLIPS)) || []; } catch { return []; } };
   const save = (list) => localStorage.setItem(SLIPS, JSON.stringify(list));
   const $ = (id) => document.getElementById(id);
-  const WHAT = { team_win: "A team wins", double_chance: "A team wins or draws", draw: "Draw", over_goals: "More goals than", under_goals: "Fewer goals than", btts: "Both teams score", other: "Something else (I mark it)" };
+  const WHAT = { team_win: "A team wins", double_chance: "A team wins or draws", draw: "Draw", over_goals: "More goals than", under_goals: "Fewer goals than", btts: "Both teams score", other: "Something else (I mark it)", corners_over: "Corners over", corners_under: "Corners under", cards_over: "Cards over", cards_under: "Cards under", yellows_over: "Yellow cards over", yellows_under: "Yellow cards under", scorer: "Player to score" };
   const busy = new Set(), failed = {};
   const SAY = { good: "✅ Looks good", doubt: "⚠️ A doubt", bad: "⛔ Looks bad" };
   const TONE = { good: "keep", doubt: "warn", bad: "skip" };
@@ -102,7 +102,7 @@
     const time = started && v.found ? `<small class="mb-when">Kick-off ${when(v.kick)}</small>` : "";
     const lost = r.result === "pending" && !v.found && (started || !v.kick) && still(v) ? `<small class="mb-when">No live score found for this game</small>` : "";
     const goals = v.goals.map((x) => `<small class="mb-goal">⚽ ${x.at} ${x.score.replace("-", "–")} ${x.who}</small>`).join("");
-    const under = !still(v) ? (v.cls === "hit" ? "Won" : "Lost") : r.result !== "pending" ? "" : kind === "man" ? v.chip : "Needs " + v.need;
+    const under = !still(v) ? (v.cls === "hit" ? "Won · " : "Lost · ") + v.label : r.result !== "pending" ? "" : kind === "man" ? v.chip : "Needs " + v.need;
     return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}${goals}${time}${lost}</span>${kind === "live" ? `<span class="mb-score"><i>${liveLabel(v)}</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
   }
 

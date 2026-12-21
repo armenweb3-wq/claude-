@@ -5,6 +5,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import "../lib/extras.js";
 
 export const SEASON = 2026;
 const LEAGUES = [39, 140, 78, 135, 2];   // England, Spain, Germany, Italy, Champions League
@@ -69,7 +70,9 @@ export async function buildNews({ get, now, old }) {
         const big = s.next.find((n) => EUROPE[n.league] && new Date(n.at) - kickoff > HOUR && new Date(n.at) - kickoff <= 4 * DAY);
         return { id: team.id, name: team.name, out, rested, eleven, ...(big ? { bigGame: `${EUROPE[big.league]} game ${Math.max(1, Math.round((new Date(big.at) - kickoff) / DAY))} days later` } : {}) };
       };
-      games.push({ id: f.fixture.id, kickoff: f.fixture.date, lineups: lineups.length > 0, home: await side(f.teams.home), away: await side(f.teams.away) });
+      let more = [];   // corners, cards, scorers: only for games of the next day and a half, one request each
+      if (kickoff - now <= 36 * HOUR) { try { more = globalThis.Extras.prices((await get(`/odds?fixture=${f.fixture.id}`)).response); } catch (e) { console.log("Extra prices not read: " + e.message); } }
+      games.push({ id: f.fixture.id, kickoff: f.fixture.date, lineups: lineups.length > 0, more, home: await side(f.teams.home), away: await side(f.teams.away) });
     }
   }
   for (const [id, s] of Object.entries(squads)) if (now - new Date(s.at) > 10 * DAY) delete squads[id];
@@ -104,7 +107,7 @@ export function elevenOf(lineup, last, roster, out) {
 }
 
 // Read again when it is two hours old, or a game without line-ups starts within 75 minutes.
-export const due = (old, now) => !old || old.games.some((g) => g.home.id === undefined) || now - new Date(old.updatedAt) > 2 * HOUR
+export const due = (old, now) => !old || old.games.some((g) => g.home.id === undefined || g.more === undefined) || now - new Date(old.updatedAt) > 2 * HOUR
   || old.games.some((g) => !g.lineups && new Date(g.kickoff) > now && new Date(g.kickoff) - now <= 75 * 60000);
 
 async function main() {
@@ -129,6 +132,7 @@ async function main() {
     writeFileSync("squads.json", JSON.stringify(squads) + "\n");
     writeFileSync("team-news.json", JSON.stringify(forApp) + "\n");
     console.log(`Team news: ${news.games.length} games, ${calls} requests.`);
+    for (const x of news.games) console.log(`Extra prices: ${(x.more || []).map((m) => m.title).join(", ") || "none"}`);
   } catch (e) { console.log("::error title=Team news not read::" + e.message); }
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

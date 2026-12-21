@@ -75,6 +75,7 @@
   function legState(sel, m) {
     if (!sel || typeof sel === "string") return "manual";
     if (sel.decided) return sel.decided === "won" ? "hit" : "miss";   // a pick the score alone can't settle, looked up
+    if (globalThis.Extras && globalThis.Extras.TYPES.includes(sel.type)) return globalThis.Extras.settle(sel, m);
     if (sel.manual || MANUAL_TYPES.includes(sel.type)) return "manual";
     if (!m) return "pending";
     const fin = m.status === "FINISHED", hs = m.homeScore, as = m.awayScore;
@@ -430,7 +431,7 @@
         `${pkgRun.bets.filter((b) => b.result === "won").length} of ${pkgRun.target} wins so far${failed ? " · failed " + times(failed) + " before" : ""}`, nextLine(cur), `<div class="streak">${rounds}</div>`);
     }
     list.innerHTML = `<p class="fine"><b>This is practice money, not yours.</b> The AI tries different ways of betting so you can see which one holds up. Tap one for its bets.</p>${main}${old ? `<details class="backup" id="oldTests" ${oldOpen ? "open" : ""}><summary>Old tests from June</summary>${old}</details>` : ""}`;
-    const box = list.querySelector("#oldTests"); if (box) box.ontoggle = () => { oldOpen = box.open; };
+    const box = list.querySelector && list.querySelector("#oldTests"); if (box) box.ontoggle = () => { oldOpen = box.open; };
     list.querySelectorAll("[data-run-open]").forEach((x) => { x.onclick = (ev) => { if (ev.target.closest("[data-box], details")) return; openCard(x.dataset.runOpen === "pkg" ? "pkg" : +x.dataset.runOpen); }; });
     list.querySelectorAll("[data-past]").forEach((d) => { d.ontoggle = () => { if (d.open) openRuns.add(d.dataset.past); else openRuns.delete(d.dataset.past); }; });
   }
@@ -554,6 +555,7 @@
       <p class="fine">Good and OK come from the table, form, goals and who is missing. They are not a promise.</p>
       ${tray}`;
     if (globalThis.Days) globalThis.Days.today(dayOff);
+    if (globalThis.Extras) globalThis.Extras.show(dayOff);
     $("runWarn").innerHTML = warnHtml(warnings().filter((w) => w.who === "AI run bet"));
     const box = $("pick");
     box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });
@@ -846,6 +848,9 @@
     if (sel.type === "draw") return "a draw";
     if (sel.type === "btts") return "both teams to score";
     if (sel.type === "no_draw") return "a winner, not a draw";
+    if (sel.type === "scorer") return sel.team + " to score";
+    const x = /^(corners|cards|yellows)_(over|under)$/.exec(sel.type || "");
+    if (x) return (x[2] === "over" ? "over " : "under ") + Number(sel.line) + " " + (x[1] === "yellows" ? "yellow cards" : x[1]) + (m && m.facts && m.facts[x[1]] != null ? " (now " + m.facts[x[1]] + ")" : "");
     if (sel.type === "over_goals") { const n = Math.floor(line) + 1 - (goals || 0); return goals == null ? n + " goals or more" : n + " more goal" + (n === 1 ? "" : "s"); }
     if (sel.type === "under_goals") { const n = Math.ceil(line) - 1 - (goals || 0); return goals == null ? n + " goals or fewer" : n > 0 ? "no more than " + n + " more goal" + (n === 1 ? "" : "s") : "no more goals"; }
     return plainOf(sel);
@@ -1241,7 +1246,7 @@
   }
   let liveNow = [], feed = [];
   const seenLegs = {};
-  const withLive = (m) => liveNow.concat(pastNow, kept, m);
+  const withLive = (m) => liveNow.concat(pastNow, kept, m).map((x) => (reports[x.id] && !x.facts ? Object.assign(x, { facts: reports[x.id] }) : x));
   // Final scores of your slips' games stay on the phone, so they are there as soon as the app opens and never vanish.
   const KEPT = "md_seen_v1";
   let kept = [], ready = false;
@@ -1272,6 +1277,21 @@
     keep(withLive(feed));
   }
   // A kick-off misread from the slip would leave a played game "not started": take the real one from the result.
+  const reports = {};   // match id -> what its report says
+  async function loadReports(matches) {
+    let slips = []; try { slips = JSON.parse(localStorage.getItem("md_slips_v1")) || []; } catch {}
+    const X = globalThis.Extras; if (!X) return;
+    for (const b of slips) for (const s of b.selections || []) {
+      if (!X.TYPES.includes(s.type) || b.result === "won" || b.result === "lost") continue;
+      const m = globalThis.Teams.findMatch(s.match, matches, s.kickoff);
+      if (!m || !m.id || m.status === "TIMED" || (m.facts && m.status === "FINISHED")) continue;
+      try {
+        const r = await fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=" + m.id, { cache: "no-store" });
+        if (r.ok) reports[m.id] = X.facts(await r.json());
+      } catch {}
+      if (reports[m.id]) m.facts = reports[m.id];
+    }
+  }
   function healKickoffs(slips) {
     const T = globalThis.Teams, games = liveNow.concat(pastNow).filter((m) => m.status === "FINISHED");
     let changed = false;
@@ -1298,6 +1318,7 @@
     if (!bets.length) return;
     try { liveNow = await globalThis.Live.read(); } catch { return; }
     await loadPast();
+    await loadReports(withLive(feed));
     ready = true;
     keep(withLive(feed));
     const all = withLive(feed);

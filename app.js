@@ -549,10 +549,11 @@
     $("pick").innerHTML = `${warnHtml(warnings())}
       <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
       ${planFor ? `<div class="hint">Adding to your <b>€${planFor} plan</b>. Tap one game, or several to play them together.</div>` : ""}
-      ${shown.length ? `<h3 class="mini-h">Pick of the day</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">Nothing worth betting on this day. Try another day.</div>`}
+      ${shown.length ? `<h3 class="mini-h">Pick of the day</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">No good bet on this day. The games are below, for watching, not as tips.</div>`}
       ${left.length ? `<h3 class="mini-h">Not recommended</h3><div class="leftbox">${left.map((c) => { const g = gameOf(c.e); return `<div class="left-row">${crest(g && g[sideOf(c)].id)}<div><b>${plainOf(c.sel)}</b><span>${c.e.home} v ${c.e.away}</span><span>${shortWhy(c)}</span></div><i>${c.price.toFixed(2)}</i></div>`; }).join("")}</div>` : ""}
       <p class="fine">Good and OK come from the table, form, goals and who is missing. They are not a promise.</p>
       ${tray}`;
+    if (globalThis.Days) globalThis.Days.today(dayOff);
     $("runWarn").innerHTML = warnHtml(warnings().filter((w) => w.who === "AI run bet"));
     const box = $("pick");
     box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });

@@ -17,9 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="Matchday" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=78" />
-  <link rel="stylesheet" href="theme.css?v=78" />
-  <script src="theme.js?v=78"></script>
+  <link rel="stylesheet" href="styles.css?v=79" />
+  <link rel="stylesheet" href="theme.css?v=79" />
+  <script src="theme.js?v=79"></script>
 </head>
 <body>
   <div id="updateBar" class="updatebar" hidden><span>A new version is ready.</span><button id="updateNow">Refresh</button></div>
@@ -68,7 +68,10 @@
     <!-- DASHBOARD -->
     <section class="view" id="view-home">
       <div id="runWarn"></div>
+      <div id="runList"></div>
+      <button id="runBack" class="mb-act" hidden>‹ All runs</button>
       <div id="pkgRun"></div>
+      <div id="runDetail">
       <div class="card hero">
         <div class="leg" id="legLabel">—</div>
         <div class="bankroll" id="bankroll">—</div>
@@ -90,6 +93,7 @@
       <div class="section">
         <h2>Balance vs. target</h2>
         <div class="chart-box"><canvas id="bankrollChart" height="200"></canvas></div>
+      </div>
       </div>
     </section>
 
@@ -243,20 +247,20 @@
   <div id="modal" class="modal" style="display:none"><div class="modal-card" id="modalCard"></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="lib/teams.js?v=78"></script>
-  <script src="lib/picks.js?v=78"></script>
-  <script src="lib/analysis.js?v=78"></script>
-  <script src="lib/news.js?v=78"></script>
-  <script src="lib/why.js?v=78"></script>
-  <script src="lib/check.js?v=78"></script>
-  <script src="lib/livescore.js?v=78"></script>
-  <script src="lib/match.js?v=78"></script>
-  <script src="lib/badges.js?v=78"></script>
-  <script src="lib/days.js?v=78"></script>
-  <script src="lib/money.js?v=78"></script>
-  <script src="lib/scan.js?v=78"></script>
-  <script src="slips.js?v=78"></script>
-  <script src="data.js?v=78"></script>
-  <script src="app.js?v=78"></script>
+  <script src="lib/teams.js?v=79"></script>
+  <script src="lib/picks.js?v=79"></script>
+  <script src="lib/analysis.js?v=79"></script>
+  <script src="lib/news.js?v=79"></script>
+  <script src="lib/why.js?v=79"></script>
+  <script src="lib/check.js?v=79"></script>
+  <script src="lib/livescore.js?v=79"></script>
+  <script src="lib/match.js?v=79"></script>
+  <script src="lib/badges.js?v=79"></script>
+  <script src="lib/days.js?v=79"></script>
+  <script src="lib/money.js?v=79"></script>
+  <script src="lib/scan.js?v=79"></script>
+  <script src="slips.js?v=79"></script>
+  <script src="data.js?v=79"></script>
+  <script src="app.js?v=79"></script>
 </body>
 </html>

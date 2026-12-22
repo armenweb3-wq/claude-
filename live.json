@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T06:45:50.886Z",
+  "updatedAt": "2026-12-22T07:00:53.915Z",
   "matches": [
     {
       "home": "Frosinone",
@@ -112,17 +112,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Leeds United",
-      "away": "Fulham",
-      "homeFull": "Leeds United FC",
-      "awayFull": "Fulham FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 0,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
       "home": "Bournemouth",
       "away": "Coventry City",
       "homeFull": "AFC Bournemouth",
@@ -142,6 +131,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-19T15:00:00Z"
+    },
+    {
+      "home": "Leeds United",
+      "away": "Fulham",
+      "homeFull": "Leeds United FC",
+      "awayFull": "Fulham FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 0,
       "utcDate": "2026-12-19T15:00:00Z"
     },
     {
@@ -266,17 +266,6 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Sunderland",
-      "away": "Crystal Palace",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Crystal Palace FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Brighton Hove",
       "away": "Ipswich Town",
       "homeFull": "Brighton & Hove Albion FC",
@@ -295,6 +284,17 @@
       "competition": "Serie A",
       "status": "FINISHED",
       "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Crystal Palace FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
       "awayScore": 2,
       "utcDate": "2026-12-20T14:00:00Z"
     },

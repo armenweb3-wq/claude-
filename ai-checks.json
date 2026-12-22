@@ -1,31 +1,5 @@
 {
  "games": {
-  "bayer leverkusen|eintracht frankfurt|2026-12-19": {
-   "kickoff": "2026-12-19T14:30:00Z",
-   "picks": {
-    "Over 2.5 goals": {
-     "sel": {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Bayer Leverkusen vs Eintracht Frankfurt",
-      "kickoff": "2026-12-19T14:30:00Z"
-     },
-     "morning": {
-      "verdict": "keep",
-      "reason": "Both teams have scored in eight straight matches and no injury news was found.",
-      "source": "https://sports.yahoo.com/soccer/articles/preview-bayer-leverkusen-vs-eintracht-133500037.html",
-      "at": "2026-12-19T07:00:46.080Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Current previews show both teams in form with only routine absences and nothing against goals; line-ups were not yet published.",
-      "source": "https://www.flashscore.com/match/football/bayer-leverkusen-4jcj2zMd/eintracht-frankfurt-8vndvXTk/",
-      "at": "2026-12-19T13:15:53.429Z"
-     }
-    }
-   }
-  },
   "manchester city|hull city|2026-12-19": {
    "kickoff": "2026-12-19T15:00:00Z",
    "picks": {
@@ -74,32 +48,6 @@
       "reason": "Today's previews show Barcelona top of the league and bringing back rested regulars, with no injury, weather or postponement problems found; official line-ups aren't out yet.",
       "source": "https://sports.yahoo.com/soccer/articles/barcelona-vs-real-sociedad-match-062700494.html",
       "at": "2026-12-19T18:45:54.730Z"
-     }
-    }
-   }
-  },
-  "augsburg|paderborn|2026-12-19": {
-   "kickoff": "2026-12-19T14:30:00Z",
-   "picks": {
-    "Over 2.5 goals": {
-     "sel": {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Augsburg vs SC Paderborn",
-      "kickoff": "2026-12-19T14:30:00Z"
-     },
-     "morning": {
-      "verdict": "warn",
-      "reason": "Paderborn failed to score in three of the last four meetings with Augsburg.",
-      "source": "https://www.whoscored.com/matches/1995550/preview/germany-bundesliga-2026-2027-augsburg-paderborn",
-      "at": "2026-12-19T07:00:46.080Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Current news shows Augsburg's defence weakened by Matsima's injury and Paderborn out of form, though Augsburg kept clean sheets in their last four home games against Paderborn; line-ups were not yet published.",
-      "source": "https://www.whoscored.com/matches/1995550/preview/germany-bundesliga-2026-2027-augsburg-paderborn",
-      "at": "2026-12-19T13:15:53.429Z"
      }
     }
    }
@@ -263,5 +211,5 @@
  },
  "morningDay": "2026-12-22",
  "tries": {},
- "updatedAt": "2026-12-22T14:15:42.054Z"
+ "updatedAt": "2026-12-22T14:30:52.605Z"
 }

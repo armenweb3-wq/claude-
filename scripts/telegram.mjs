@@ -118,6 +118,19 @@ export function buildReply(sig, result, matches) {
   return [`${icon} <b>${word}</b> · ${sig.legs.length} games together · odds ${sig.odds.toFixed(2)}`, ...sig.legs.map((l) => `\n${mark(l)} ${game(l)}`)].join("\n");
 }
 
+// What a goal means for a pick that is still open: plain words, or nothing when the score alone says nothing.
+export function goalNote(leg, m) {
+  const total = m.homeScore + m.awayScore, line = Number(leg.line);
+  if (leg.type === "over_goals") return total > line ? "✅ This pick is already done" : `Still needs ${Math.floor(line) + 1 - total} more goal${Math.floor(line) + 1 - total === 1 ? "" : "s"}`;
+  if (leg.type === "under_goals") return total > line ? "❌ Too many goals, this pick is lost" : `Still alive: room for ${Math.floor(line) - total} more goal${Math.floor(line) - total === 1 ? "" : "s"}`;
+  if (leg.type === "team_win" || leg.type === "double_chance") {
+    const s = T.side(m, leg.team); if (!s) return null;
+    const diff = s === "home" ? m.homeScore - m.awayScore : m.awayScore - m.homeScore;
+    return diff > 0 ? "👍 Your side is ahead" : diff === 0 ? (leg.type === "double_chance" ? "👍 Level, which is enough" : "Level, your side needs a goal") : (leg.type === "double_chance" ? "Behind, needs to level" : "Your side is behind");
+  }
+  return null;
+}
+
 const todays = (st, day) => Object.values(st.signals).filter((s) => s.id.startsWith(day));
 const count = (list) => ({ won: list.filter((s) => s.result === "won").length, lost: list.filter((s) => s.result === "lost").length, wait: list.filter((s) => !s.result).length });
 const nameOf = (s) => s.kind === "package" ? `${s.legs.length} games together` : `${s.legs[0].match.replace(" vs ", " v ")}: ${plain(s.legs[0])}`;
@@ -132,6 +145,26 @@ export async function run({ odds, matches, state, now, tz = "UTC", signalHour = 
     if (!st.hello) {
       await out("⚽ <b>Matchday is on.</b>\nEvery morning: the day's picks.\nWhen a game is finished, the result comes as a reply under the pick.\nIn the evening: a short summary.");
       st.hello = true;
+    }
+
+    // a goal in a game an open pick depends on: one short reply under that pick, with what it means
+    const told = new Set();   // a game in two picks is told once, under the first
+    for (const sig of Object.values(st.signals)) {
+      if (sig.result || !sig.msgId) continue;
+      sig.seen = sig.seen || {};
+      for (const l of sig.legs) {
+        const m = gameOf(l, matches), tag = l.match + "|" + l.label;
+        if (!m || !(m.status === "IN_PLAY" || m.status === "PAUSED") || m.homeScore == null || m.awayScore == null) continue;
+        const now_ = `${m.homeScore}-${m.awayScore}`, before = sig.seen[tag] || "0-0";
+        if (now_ === before) continue;
+        const was = before.split("-").reduce((a, b) => a + Number(b), 0);
+        sig.seen[tag] = now_;
+        if (m.homeScore + m.awayScore <= was) continue;   // a corrected score, not a goal
+        if (told.has(l.match + now_)) continue;
+        told.add(l.match + now_);
+        const note = goalNote(l, m);
+        await out([`⚽ <b>GOAL</b> · ${esc(m.home)} ${now_} ${esc(m.away)}`, `👉 ${esc(plain(l))}`, ...(note ? [esc(note)] : [])].join("\n"), sig.msgId);
+      }
     }
 
     // results first: one reply per decided bet, under the message that signalled it

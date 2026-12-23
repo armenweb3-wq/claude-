@@ -168,3 +168,18 @@ test("if sending breaks off after some signals, the next run sends only the rest
   assert.equal(f.sent.length, 3, "only the three signals that were not yet sent go out");
   assert.equal(b.state.lastSignalDay, "2026-12-17");
 });
+
+test("a goal in a game of an open pick is a reply under that pick, once, saying what it means", async () => {
+  const a = await morning(), id = Object.values(a.state.signals).find((s) => s.kind === "single" && s.legs[0].match.startsWith("Alpha"));
+  const live = (hs, as) => [{ home: "Alpha FC", away: "Beta FC", homeFull: "Alpha FC", awayFull: "Beta FC", status: "IN_PLAY", homeScore: hs, awayScore: as, utcDate: k(5) }];
+  const f = fake(), later = new Date(now.getTime() + 6 * 3600000);
+  const one = await run({ odds, matches: live(1, 0), state: a.state, now: later, send: f.send });
+  const goals = f.sent.filter((t) => /GOAL/.test(t));
+  assert.equal(goals.length, 1); assert.match(goals[0], /Alpha FC 1-0 Beta FC/); assert.equal(f.replies[f.sent.indexOf(goals[0])], id.msgId);
+  const f2 = fake();
+  await run({ odds, matches: live(1, 0), state: one.state, now: later, send: f2.send });
+  assert.equal(f2.sent.filter((t) => /GOAL/.test(t)).length, 0, "the same score is not sent twice");
+  const f3 = fake();
+  await run({ odds, matches: live(1, 1), state: one.state, now: later, send: f3.send });
+  assert.equal(f3.sent.filter((t) => /GOAL/.test(t)).length, 1);
+});

@@ -26,58 +26,6 @@
     }
    }
   },
-  "arsenal|manchester united|2026-12-20": {
-   "kickoff": "2026-12-20T16:30:00Z",
-   "picks": {
-    "Arsenal to win": {
-     "sel": {
-      "label": "Arsenal to win",
-      "type": "team_win",
-      "team": "Arsenal",
-      "match": "Arsenal vs Manchester United",
-      "kickoff": "2026-12-20T16:30:00Z"
-     },
-     "morning": {
-      "verdict": "warn",
-      "reason": "Arsenal are listed without Saka and Zubimendi, although they remain clear favourites.",
-      "source": "https://www.fotmob.com/matches/arsenal-vs-manchester-united/3c3mu0",
-      "at": "2026-12-20T07:00:49.161Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Arsenal are top and close to full strength, while bottom-three United have several injuries and doubts.",
-      "source": "https://www.aljazeera.com/sports/2026/12/19/arsenal-vs-manchester-united-premier-league-teams-prediction-lineups",
-      "at": "2026-12-20T15:15:42.417Z"
-     }
-    }
-   }
-  },
-  "union berlin|hoffenheim|2026-12-20": {
-   "kickoff": "2026-12-20T16:30:00Z",
-   "picks": {
-    "Over 2.5 goals": {
-     "sel": {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Union Berlin vs TSG Hoffenheim",
-      "kickoff": "2026-12-20T16:30:00Z"
-     },
-     "morning": {
-      "verdict": "keep",
-      "reason": "Several players on both sides are injured, but nothing found clearly points against goals.",
-      "source": "https://www.fotmob.com/matches/union-berlin-vs-hoffenheim/27txza",
-      "at": "2026-12-20T07:00:49.161Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Both teams often concede, Hoffenheim have had no away clean sheet in 13 games, and both sides have defenders suspended.",
-      "source": "https://www.flashscore.com/match/football/hoffenheim-hQAtP9Sl/union-berlin-pzHW4oaE/",
-      "at": "2026-12-20T15:15:42.417Z"
-     }
-    }
-   }
-  },
   "atalanta|napoli|2026-12-20": {
    "kickoff": "2026-12-20T19:45:00Z",
    "picks": {
@@ -108,5 +56,5 @@
  "morningDay": "2026-12-23",
  "tries": {},
  "spend": {},
- "updatedAt": "2026-12-23T16:15:36.268Z"
+ "updatedAt": "2026-12-23T16:30:45.929Z"
 }

@@ -386,7 +386,7 @@
     // Plain words on every card: what it does, what it started with, what it has now, what it bets next.
     const card = (id, name, how, start, now, status, next, boxes) => `<div class="run-card" role="button" tabindex="0" data-run-open="${id}"><span class="rc-top"><b>${name}</b><i>›</i></span><small>${how}</small>
       <span class="rc-money"><span><u>Started with</u>${fmt(start)}</span><span><u>Has now</u><em class="${now > start ? "up" : now < start ? "down" : ""}">${fmt(now)}</em></span></span>
-      <small class="rc-state">${status}</small>${boxes || ""}${next ? `<small class="rc-next">${next}</small>` : ""}</div>`;
+      <small class="rc-state">${status}</small></div>`;
     const times = (n) => n + " time" + (n === 1 ? "" : "s");
     const nextLine = (b) => {
       if (!b) return "No bet right now.";
@@ -430,7 +430,7 @@
       main += card("pkg", "Several games", `Puts everything on 2 to 3 games together. One miss ends it. Aim: ${pkgRun.target} wins in a row.`, pkgRun.start, bank,
         `${pkgRun.bets.filter((b) => b.result === "won").length} of ${pkgRun.target} wins so far${failed ? " · failed " + times(failed) + " before" : ""}`, nextLine(cur), `<div class="streak">${rounds}</div>`);
     }
-    list.innerHTML = `<p class="fine"><b>This is practice money, not yours.</b> The AI tries different ways of betting so you can see which one holds up. Tap one for its bets.</p>${main}${old ? `<details class="backup" id="oldTests" ${oldOpen ? "open" : ""}><summary>Old tests from June</summary>${old}</details>` : ""}`;
+    list.innerHTML = `<p class="fine"><b>Practice only. No real money.</b> Each card is a pretend account that follows the AI's picks, so you can see which way of betting holds up. Tap a card to see every bet it made.</p>${main}${old ? `<details class="backup" id="oldTests" ${oldOpen ? "open" : ""}><summary>Old tests from June</summary>${old}</details>` : ""}`;
     const box = list.querySelector && list.querySelector("#oldTests"); if (box) box.ontoggle = () => { oldOpen = box.open; };
     list.querySelectorAll("[data-run-open]").forEach((x) => { x.onclick = (ev) => { if (ev.target.closest("[data-box], details")) return; openCard(x.dataset.runOpen === "pkg" ? "pkg" : +x.dataset.runOpen); }; });
     list.querySelectorAll("[data-past]").forEach((d) => { d.ontoggle = () => { if (d.open) openRuns.add(d.dataset.past); else openRuns.delete(d.dataset.past); }; });
@@ -548,7 +548,7 @@
       <button class="link-btn" data-clear>Clear</button>
     </div>`;
     $("pick").innerHTML = `${warnHtml(warnings())}
-      <div class="daybar">${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
+      <div class="daybar"><button class="sporttab" data-earlier>Earlier days</button>${Array.from({ length: 7 }, (_, n) => `<button class="sporttab ${n === dayOff ? "active" : ""}" data-day="${n}">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : dayStart(n).toLocaleDateString([], { weekday: "short", day: "numeric" })}</button>`).join("")}</div>
       ${planFor ? `<div class="hint">Adding to your <b>€${planFor} plan</b>. Tap one game, or several to play them together.</div>` : ""}
       ${shown.length ? `<h3 class="mini-h">Pick of the day</h3>${card(shown[0], 0)}${shown.length > 1 ? `<h3 class="mini-h">More picks</h3>${shown.slice(1).map((c, i) => card(c, i + 1)).join("")}` : ""}` : `<div class="hint">No good bet on this day. The games are below, for watching, not as tips.</div>`}
       ${left.length ? `<h3 class="mini-h">Not recommended</h3><div class="leftbox">${left.map((c) => { const g = gameOf(c.e); return `<div class="left-row">${crest(g && g[sideOf(c)].id)}<div><b>${plainOf(c.sel)}</b><span>${c.e.home} v ${c.e.away}</span><span>${shortWhy(c)}</span></div><i>${c.price.toFixed(2)}</i></div>`; }).join("")}</div>` : ""}
@@ -559,6 +559,8 @@
     $("runWarn").innerHTML = warnHtml(warnings().filter((w) => w.who === "AI run bet"));
     const box = $("pick");
     box.querySelectorAll("[data-day]").forEach((x) => { x.onclick = () => { dayOff = +x.dataset.day; renderPicks(); }; });
+    box.querySelectorAll("[data-earlier]").forEach((x) => { x.onclick = () => { showView("days"); if (globalThis.Days && globalThis.Days.load) globalThis.Days.load(); }; });
+    if ($("daysBack")) $("daysBack").onclick = () => showView("picks");
     box.querySelectorAll("[data-why]").forEach((x) => { x.onclick = () => { whyC = shown[+x.dataset.why]; whyTeam = whyC.sel.type === "team_win" && globalThis.Teams.key(whyC.sel.team) === globalThis.Teams.key(whyC.e.away) ? "away" : "home"; renderWhy(); showView("why"); window.scrollTo(0, 0); }; });
     box.querySelectorAll("[data-idea]").forEach((x) => { x.onclick = () => { toggleSlip(shown[+x.dataset.idea]); renderPicks(); }; });
     box.querySelectorAll("[data-clear]").forEach((x) => { x.onclick = () => { slip = []; renderPicks(); }; });
@@ -974,7 +976,8 @@
     el.innerHTML = trackBox;
   }
   function showView(v) {
-    document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+    const tab = v === "days" || v === "why" ? "picks" : v;   // the earlier-days and why pages belong to Matches
+    document.querySelectorAll(".navitem, .tab").forEach((b) => b.classList.toggle("active", b.dataset.view === tab));
     document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
     window.scrollTo({ top: 0 });
   }

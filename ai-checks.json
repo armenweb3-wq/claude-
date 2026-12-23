@@ -25,36 +25,10 @@
      }
     }
    }
-  },
-  "atalanta|napoli|2026-12-20": {
-   "kickoff": "2026-12-20T19:45:00Z",
-   "picks": {
-    "Over 2.5 goals": {
-     "sel": {
-      "label": "Over 2.5 goals",
-      "type": "over_goals",
-      "line": 2.5,
-      "match": "Atalanta BC vs Napoli",
-      "kickoff": "2026-12-20T19:45:00Z"
-     },
-     "morning": {
-      "verdict": "keep",
-      "reason": "The game is confirmed for tonight, and only a minor Napoli injury was found.",
-      "source": "https://www.fotmob.com/matches/atalanta-vs-napoli/2ss9sz",
-      "at": "2026-12-20T07:00:49.161Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Current previews show near-full-strength attacks and a weakened Napoli defence, with no postponement or rotation news, but official line-ups were not out yet.",
-      "source": "https://www.whoscored.com/articles/JM2rlYEPBUm4iVTcaovZHA/show/cng111-20261220-atalanta-vs-napoli-prediction-1797767374",
-      "at": "2026-12-20T18:30:51.324Z"
-     }
-    }
-   }
   }
  },
  "morningDay": "2026-12-23",
  "tries": {},
  "spend": {},
- "updatedAt": "2026-12-23T19:30:48.503Z"
+ "updatedAt": "2026-12-23T19:45:36.140Z"
 }

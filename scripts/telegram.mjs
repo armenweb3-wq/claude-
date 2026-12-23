@@ -275,7 +275,7 @@ async function main() {
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
   const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), checks: read("ai-checks.json", null), state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
-  try { result.state.history = logHistory(result.state.history, { odds, analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), matches: live.matches || [], now: new Date() }); }
+  try { result.state.history = logHistory(result.state.history, { odds, analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), checks: read("ai-checks.json", null), matches: live.matches || [], now: new Date() }); }
   catch (e) { console.log("::warning title=History not saved::" + e.message); }
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);

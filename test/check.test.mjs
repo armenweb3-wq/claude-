@@ -30,6 +30,6 @@ test("the search is asked for with a limit, a paused answer is continued, and a 
   const bodies = [];
   const answers = [{ stop_reason: "pause_turn", content: [] }, { stop_reason: "end_turn", usage: { input_tokens: 1000000, server_tool_use: { web_search_requests: 2 } }, content: [{ type: "text", text: '[{"n":1,"verdict":"keep","reason":"ok","source":"https://e.com"}]' }] }];
   const out = await ask("k", [{ sel }], "morning", now, async (u, o) => { bodies.push(JSON.parse(o.body)); const j = answers.shift(); return { ok: true, json: async () => j }; });
-  assert.equal(bodies.length, 2); assert.equal(bodies[0].tools[0].max_uses, 4); assert.equal(out.results[0].verdict, "keep"); assert.ok(Math.abs(out.cost - 4.02) < 1e-9);
+  assert.equal(bodies.length, 2); assert.equal(bodies[0].tools[0].max_uses, 5); assert.equal(out.results[0].verdict, "keep"); assert.ok(Math.abs(out.cost - 4.02) < 1e-9);
   await assert.rejects(ask("k", [{ sel }], "final", now, async () => ({ ok: true, json: async () => ({ stop_reason: "refusal", content: [] }) })), /did not finish/);
 });

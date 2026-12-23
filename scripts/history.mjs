@@ -5,11 +5,13 @@
  */
 import "../lib/teams.js";
 import "../lib/news.js";
+import "../lib/check.js";
+import { legResult } from "../lib/engine.mjs";
 
 const T = globalThis.Teams, N = globalThis.News;
 const MAX_ROWS = 2500, LOOK_AHEAD = 48 * 3600000;
 
-export function logHistory(old, { odds, analysis, news, matches, now }) {
+export function logHistory(old, { odds, analysis, news, matches, checks, now }) {
   const rows = (old || []).map((r) => ({ ...r }));
   const byId = new Map(rows.map((r) => [r.i, r]));
   const team = (name) => { const k = T.key(name); return Object.values((analysis && analysis.teams) || {}).find((t) => t.domestic && [t.name, t.short].some((n) => n && T.key(n) === k)); };
@@ -27,10 +29,19 @@ export function logHistory(old, { odds, analysis, news, matches, now }) {
     Object.assign(row, { k: e.commence, l: e.sportKey, h: e.home, a: e.away, o: [price(e.home), price("Draw"), price(e.away)],
       t: tot ? [tot.over.price, tot.under.price] : [0, 0], f: [...form(h), ...form(a)], x: [oh[0], oa[0], oh[1], oa[1]] });
   }
+  // the AI's morning and last checks of the game's picks, kept for good (the check file forgets them after three days)
+  for (const r of rows) {
+    const g = checks && checks.games && checks.games[globalThis.Check.keyOf(r.h, r.a, r.k)];
+    if (!g || r.r) continue;
+    r.v = Object.values(g.picks).filter((p) => p.morning).map((p) => ({ l: p.sel.label, ty: p.sel.type, te: p.sel.team || "", li: p.sel.line == null ? 0 : p.sel.line, v: p.morning.verdict, f: p.final ? p.final.verdict : "" }));
+  }
   for (const r of rows) {
     if (r.r || now.getTime() < new Date(r.k).getTime() + 3 * 3600000) continue;
     const m = T.findMatch(r.h + " vs " + r.a, matches || [], r.k);
-    if (m && m.status === "FINISHED" && m.homeScore != null && m.awayScore != null) r.r = [m.homeScore, m.awayScore];
+    if (m && m.status === "FINISHED" && m.homeScore != null && m.awayScore != null) {
+      r.r = [m.homeScore, m.awayScore];
+      for (const x of r.v || []) { const w = legResult({ type: x.ty, team: x.te, line: x.li }, m); if (w !== null) x.w = w; }   // did the checked pick win
+    }
   }
   const keep = rows.filter((r) => now.getTime() - new Date(r.k).getTime() < 400 * 86400000 && (r.r || now.getTime() - new Date(r.k).getTime() < 5 * 86400000));   // an unresolved game is dropped after five days
   keep.sort((x, y) => new Date(x.k) - new Date(y.k));

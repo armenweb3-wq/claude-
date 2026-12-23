@@ -34,3 +34,14 @@ test("the report compares the price with what happened", () => {
   assert.ok(b && Math.abs(b.actual - 0.8) < 1e-9);
   assert.match(globalThis.Learn.view(rows), /Too few to trust/);
 });
+
+test("the AI's morning verdict is kept with the game and scored once the game is over", () => {
+  const sel = { match: "Alpha FC vs Beta FC", label: "Alpha FC to win", type: "team_win", team: "Alpha FC", kickoff: new Date(now.getTime() + 5 * 3600000).toISOString() };
+  const checks = { games: { [globalThis.Check.keyOf("Alpha FC", "Beta FC", sel.kickoff)]: { kickoff: sel.kickoff, picks: { [sel.label]: { sel, morning: { verdict: "keep" } } } } } };
+  let rows = logHistory([], { odds: odds(ev("a", "Alpha FC", "Beta FC", 5)), analysis, news, matches: [], checks, now });
+  assert.equal(rows[0].v[0].v, "keep");
+  const finished = [{ home: "Alpha FC", away: "Beta FC", homeFull: "Alpha FC", awayFull: "Beta FC", status: "FINISHED", homeScore: 1, awayScore: 0, utcDate: rows[0].k }];
+  rows = logHistory(rows, { odds: odds(), analysis, news, matches: finished, checks: { games: {} }, now: new Date(now.getTime() + 9 * 3600000) });
+  assert.equal(rows[0].v[0].w, true);
+  assert.match(globalThis.Learn.view(rows), /Kept: the pick won <b>100%/);
+});

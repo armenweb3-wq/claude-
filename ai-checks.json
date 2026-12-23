@@ -26,32 +26,6 @@
     }
    }
   },
-  "brighton hove albion|ipswich town|2026-12-20": {
-   "kickoff": "2026-12-20T14:00:00Z",
-   "picks": {
-    "Brighton and Hove Albion to win": {
-     "sel": {
-      "label": "Brighton and Hove Albion to win",
-      "type": "team_win",
-      "team": "Brighton and Hove Albion",
-      "match": "Brighton and Hove Albion vs Ipswich Town",
-      "kickoff": "2026-12-20T14:00:00Z"
-     },
-     "morning": {
-      "verdict": "keep",
-      "reason": "Current team news shows only minor injuries and Brighton have a full predicted lineup.",
-      "source": "https://www.fotmob.com/matches/ipswich-town-vs-brighton-hove-albion/3ccoit",
-      "at": "2026-12-20T07:00:49.161Z"
-     },
-     "final": {
-      "verdict": "warn",
-      "reason": "Brighton have scored in only one of their last five league games, played in Europe midweek and are without Dunk, and line-ups are not confirmed yet.",
-      "source": "https://www.flashscore.com/match/football/brighton-2XrRecc3/ipswich-thqhB2MB/",
-      "at": "2026-12-20T12:45:51.305Z"
-     }
-    }
-   }
-  },
   "arsenal|manchester united|2026-12-20": {
    "kickoff": "2026-12-20T16:30:00Z",
    "picks": {
@@ -133,5 +107,5 @@
  },
  "morningDay": "2026-12-23",
  "tries": {},
- "updatedAt": "2026-12-23T13:45:36.283Z"
+ "updatedAt": "2026-12-23T14:00:54.759Z"
 }

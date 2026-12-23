@@ -41,3 +41,9 @@ test("only a finished game gives a score, and money is never added across curren
   const t = Scan.totals([{ result: "won", bet: { stake: 10, odds: 2.5, currency: "EUR" } }, { result: "lost", bet: { stake: 5, odds: 2, currency: "USD" } }, { result: "pending", bet: {} }]);
   assert.deepEqual(t, { won: 1, lost: 1, running: 1, money: { EUR: 15, USD: -5 } });
 });
+
+test("the AI is given what the app already knows about each team", () => {
+  const data = { analysis: { teams: { 1: { name: "Club Brugge KV", short: "Club Brugge", position: 1, of: 16, form: ["W", "W", "D"], gfpg: 2.1, gapg: 0.8 } } }, news: { games: [{ home: { name: "Club Brugge KV", out: [{ name: "A. Out", doubt: false, key: true }], rested: [] }, away: { name: "Charleroi", out: [], rested: [] } }] } };
+  const text = Scan.factsFor({ selections: [{ match: "Club Brugge vs Charleroi" }] }, data);
+  assert.match(text, /place 1 of 16/); assert.match(text, /A\. Out \(key player\)/);
+});

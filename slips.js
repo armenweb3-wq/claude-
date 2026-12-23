@@ -46,7 +46,9 @@
     if (!get(KEY)) { note("Paste your key in Settings first."); return; }
     busy.add(id); delete failed[id]; render();
     try {
-      const found = await g.Scan.analyse(get(KEY), bet, new Date());
+      const read = async (u) => { try { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; } };
+      const [analysis, news] = await Promise.all([read("./analysis.json"), read("./team-news.json")]);
+      const found = await g.Scan.analyse(get(KEY), bet, new Date(), undefined, { analysis, news });
       save(load().map((b) => (b.leg === id ? { ...b, analysis: found } : b)));   // the list may have changed meanwhile
     } catch (e) { failed[id] = e.message; }
     busy.delete(id); render();

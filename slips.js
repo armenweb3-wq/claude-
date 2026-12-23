@@ -102,9 +102,9 @@
     const right = v.score ? `<em>${v.score.replace("-", " – ")}</em>` : soon ? `<em class="time">${when(v.kick)}</em>` : "";
     const started = v.kick && new Date(v.kick) <= Date.now();
     const time = started && v.found ? `<small class="mb-when">Kick-off ${when(v.kick)}</small>` : "";
-    const lost = r.result === "pending" && !v.found && (started || !v.kick) && still(v) ? `<small class="mb-when">No live score found for this game</small>` : "";
+    const lost = !v.found && (started || !v.kick) && still(v) ? `<small class="mb-when">No live score found for this game</small>` : "";
     const goals = v.goals.map((x) => `<small class="mb-goal">⚽ ${x.at} ${x.score.replace("-", "–")} ${x.who}</small>`).join("");
-    const under = !still(v) ? (v.cls === "hit" ? "Won · " : "Lost · ") + v.label : r.result !== "pending" ? "" : kind === "man" ? v.chip : "Needs " + v.need;
+    const under = !still(v) ? (v.cls === "hit" ? "Won · " : "Lost · ") + v.label : r.result !== "pending" ? (kind === "man" || kind === "wait" ? (v.found ? v.chip : "Result not found") : "") : kind === "man" ? v.chip : "Needs " + v.need;
     return `<button class="mb-game ${kind}" data-game="${r.id}|${v.i}"><span class="mb-mark">${mark}</span><span class="mb-teams"><b>${v.game}</b>${under ? `<small>${under}</small>` : ""}${goals}${time}${lost}</span>${kind === "live" ? `<span class="mb-score"><i>${liveLabel(v)}</i>${right}</span>` : `<span class="mb-score">${right}</span>`}</button>`;
   }
 
@@ -141,6 +141,10 @@
       const v = r.views[sheet.game], a = b.analysis && b.analysis.games[sheet.game];
       return `<h3>${v.game}</h3><p class="mb-logos">${(v.logos || []).map(app.badge).join("")}</p>
         <p>Your pick: <b>${v.label}</b></p><p>${v.chip}</p>${v.kick ? `<p>Kick-off ${when(v.kick)}</p>` : ""}${v.goals.map((x) => `<p>⚽ ${x.at} · ${x.score.replace("-", "–")} · ${x.who}</p>`).join("")}${still(v) && r.result === "pending" ? `<p>You need: <b>${v.need}</b></p>` : ""}
+        ${still(v) && !v.found && v.kick && new Date(v.kick).getTime() < Date.now() - 105 * 60000 ? `<p>No result found for this game. Look it up, or type the final score yourself:</p>
+          <p class="mb-score-in"><input id="scH" type="number" inputmode="numeric" min="0" max="30" placeholder="Home"> – <input id="scA" type="number" inputmode="numeric" min="0" max="30" placeholder="Away"></p>
+          <button class="mb-act" data-setscore="${r.bet.leg}|${sheet.game}">Save this score</button>
+          <button class="mb-act" data-res="${r.bet.leg}" ${busy.has(r.bet.leg) ? "disabled" : ""}>${busy.has(r.bet.leg) ? "Looking…" : "Look it up"}</button>` : ""}
         ${v.id ? `<button class="mb-act" data-match="${v.id}">📺 Follow this match</button>` : ""}
         ${a ? `<div class="ai-line ${TONE[a.verdict]}"><b>${SAY[a.verdict]}</b><span>For: ${a.for}</span><span>Against: ${a.against}</span>${a.source ? `<a href="${a.source}" target="_blank" rel="noopener">Source</a>` : ""}</div>` : ""}`;
     }
@@ -177,6 +181,12 @@
     pop.onclick = (e) => { if (e.target === pop) shut(); };
     on(pop, "[data-close]", shut);
     on(pop, "[data-res]", (x) => lookUp(+x.dataset.res));
+    on(pop, "[data-setscore]", (x) => {
+      const [leg, i] = x.dataset.setscore.split("|").map(Number), h = parseInt($("scH").value, 10), a = parseInt($("scA").value, 10);
+      if (!(h >= 0 && h < 30 && a >= 0 && a < 30)) { note("Type both scores, like 2 and 1."); return; }
+      save(load().map((b) => (b.leg === leg ? { ...b, scores: b.selections.map((_, k) => (k === i ? { home: h, away: a, pick: null, source: "" } : (b.scores || [])[k] || null)) } : b)));
+      shut();
+    });
     on(pop, "[data-ana]", (x) => analyse(+x.dataset.ana));
     on(pop, "[data-hide]", (x) => { const h = hidden(), id = x.dataset.hide; if (!h.delete(id)) h.add(id); setHidden(h); shut(); });
     on($("planBox"), "[data-plan]", (x) => {

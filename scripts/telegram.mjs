@@ -21,6 +21,7 @@ import "../lib/analysis.js";
 import "../lib/news.js";
 import "../lib/check.js";
 import { advancePackageRun } from "./package-run.mjs";
+import { logHistory } from "./history.mjs";
 
 const P = globalThis.Picks, T = globalThis.Teams;
 const STATE_FILE = new URL("../telegram-state.json", import.meta.url);
@@ -274,6 +275,8 @@ async function main() {
   };
   const tz = process.env.TELEGRAM_TZ || "UTC", signalHour = +(process.env.SIGNAL_HOUR_UTC || 7), recapHour = +(process.env.RECAP_HOUR_UTC || 21);
   const result = await run({ odds, matches: live.matches || [], analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), checks: read("ai-checks.json", null), state, now: new Date(), tz, signalHour, recapHour, packageRun: true, send });
+  try { result.state.history = logHistory(result.state.history, { odds, analysis: read("analysis.json", null) || live.analysis || null, news: read("team-news.json", null), matches: live.matches || [], now: new Date() }); }
+  catch (e) { console.log("::warning title=History not saved::" + e.message); }
   if (!dry) writeFileSync(STATE_FILE, JSON.stringify(result.state, null, 1) + "\n");
   console.log(dry ? `dry run: ${result.sent.length} message(s)` : `sent ${result.sent.length} message(s)`);
   // A failed send must not stop the job: the scores and the new data still have to be saved. It is tried again next run,

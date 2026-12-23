@@ -14,3 +14,9 @@ test("a lost compounding run costs its start, not every re-bet stake", () => {
   const r = globalThis.Money.run(t);
   assert.deepEqual([r.runs, r.lost, r.bank, Math.round(r.net)], [2, 1, 700, -300]);
 });
+
+test("the AI's verdicts are scored by how the games ended", () => {
+  const v = globalThis.Money.verdicts([{ verdict: "good", state: "hit" }, { verdict: "good", state: "miss" }, { verdict: "bad", state: "miss" }]);
+  assert.deepEqual(v.kinds.map((k) => [k.k, k.n, k.hit, k.rate]), [["good", 2, 1, 50], ["doubt", 0, 0, 0], ["bad", 1, 0, 0]]);
+  assert.match(v.html, /Only 3 games/);
+});

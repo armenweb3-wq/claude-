@@ -285,5 +285,21 @@
     $("aiSave2").onclick = () => { const v = $("aiKey2").value.trim(); if (!v) return; localStorage.setItem(KEY, v); $("aiKey2").value = ""; $("keyHere").hidden = true; state(); $("scanFile").value = ""; $("scanFile").click(); };
     state(); render();
   }
-  g.Slips = { start, render, onDay, all };
+  // Each game the AI judged before kick-off, with how it ended: [{verdict, state: "hit"|"miss"}], finished games only.
+  function verdictItems() {
+    if (!app) return [];
+    const out = [];
+    for (const b of load()) {
+      if (!b.analysis || !b.analysis.games) continue;
+      let views; try { views = app.betView(b, extraOf(b)); } catch { continue; }
+      views.forEach((v, i) => {
+        const a = b.analysis.games[i], sel = (b.selections || [])[i] || {};
+        const kick = new Date(v.kick || sel.kickoff || 0).getTime();
+        if (!a || v.live || (v.cls !== "hit" && v.cls !== "miss") || !(kick > new Date(b.analysis.at).getTime())) return;   // judged before the game, and the game is over
+        out.push({ verdict: a.verdict, state: v.cls });
+      });
+    }
+    return out;
+  }
+  g.Slips = { start, render, onDay, all, verdictItems };
 })(globalThis);

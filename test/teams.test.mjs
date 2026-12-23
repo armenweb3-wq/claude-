@@ -33,3 +33,8 @@ test("unknown names and other dates stay unsettled", () => {
   assert.equal(findMatch("Arsenal vs Liverpool", [match]), null);
   assert.equal(findMatch("Arsenal vs Chelsea", [match], "2027-03-01T15:00:00Z"), null);
 });
+
+test("Asteras Tripolis on a slip is Asteras Tripoli in the results", () => {
+  const m = [{ home: "Asteras Tripoli", away: "PAOK", homeFull: "Asteras Tripoli", awayFull: "PAOK", status: "FINISHED", homeScore: 1, awayScore: 0, utcDate: "2026-12-19T17:30:00Z" }];
+  assert.ok(globalThis.Teams.findMatch("Asteras Tripolis vs PAOK", m, "2026-12-19T17:30:00Z"));
+});

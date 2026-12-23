@@ -147,7 +147,7 @@
     const waiting = r.result === "pending", hid = hidden().has(r.id);
     return `<h3>${money(r.cur, b.stake)} at ${b.odds.toFixed(2)}</h3>
       ${r.slip && (waiting || b.analysis) ? analysisOf(b) : ""}
-      ${r.slip && waiting && unknown(b) ? `<button class="mb-act" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
+      ${r.slip && r.result !== "won" && unknown(b) ? `<button class="mb-act" data-res="${b.leg}" ${busy.has(b.leg) ? "disabled" : ""}>${busy.has(b.leg) ? "Looking…" : "Get the result"}</button>` : ""}
       ${waiting ? `<button class="mb-act" data-mark="${r.id}|won">I won</button><button class="mb-act" data-mark="${r.id}|lost">I lost</button>` : ""}
       <button class="mb-act" data-hide="${r.id}">${hid ? "Unhide" : "Hide"}</button><button class="mb-act red" data-mark="${r.id}|remove">Remove</button>`;
   }
@@ -195,7 +195,7 @@
       render();
     });
     // finished games the app has no score for are looked up by itself: at most 3 times a slip, 3 hours apart
-    const due = get(KEY) && app.ready() && all.find((r) => r.slip && r.result === "pending" && !busy.has(r.slip.leg) && (r.slip.looks || 0) < 3 && Date.now() - (r.slip.lookedAt || 0) > 3 * 3600000 && unknown(r.slip));
+    const due = get(KEY) && app.ready() && all.find((r) => r.slip && r.result !== "won" && !busy.has(r.slip.leg) && (r.slip.looks || 0) < 3 && Date.now() - (r.slip.lookedAt || 0) > 3 * 3600000 && unknown(r.slip));
     if (due) setTimeout(() => lookUp(due.slip.leg), 0);
   }
 

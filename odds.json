@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T22:28:50.283Z",
-  "remaining": "420",
+  "updatedAt": "2026-12-24T22:24:46.467Z",
+  "remaining": "410",
   "sports": {
     "football": [
       {
@@ -15,12 +15,12 @@
             "book": "1xBet"
           },
           "Leeds United": {
-            "price": 3.5,
+            "price": 3.65,
             "book": "Betfair"
           },
           "Draw": {
-            "price": 3.57,
-            "book": "1xBet"
+            "price": 3.6,
+            "book": "Unibet (NL)"
           }
         },
         "totals": {
@@ -30,7 +30,7 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.02,
+              "price": 2.04,
               "book": "Matchbook"
             }
           }
@@ -45,15 +45,15 @@
         "best": {
           "Bournemouth": {
             "price": 3.3,
-            "book": "Unibet (NL)"
+            "book": "Betfair"
           },
           "Tottenham Hotspur": {
-            "price": 2.36,
+            "price": 2.34,
             "book": "Betfair"
           },
           "Draw": {
-            "price": 3.8,
-            "book": "Unibet (NL)"
+            "price": 3.66,
+            "book": "1xBet"
           }
         },
         "totals": {
@@ -63,17 +63,17 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.2,
-              "book": "Matchbook"
+              "price": 2.15,
+              "book": "Tipico"
             }
           },
           "2.75": {
             "over": {
-              "price": 1.97,
+              "price": 1.94,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.92,
+              "price": 1.94,
               "book": "Pinnacle"
             }
           }
@@ -87,11 +87,11 @@
         "commence": "2026-12-26T15:00:00Z",
         "best": {
           "Brentford": {
-            "price": 1.77,
+            "price": 1.74,
             "book": "1xBet"
           },
           "Ipswich Town": {
-            "price": 5.1,
+            "price": 5,
             "book": "Betfair"
           },
           "Draw": {
@@ -103,31 +103,31 @@
           "3": {
             "over": {
               "price": 2.01,
-              "book": "BetAnything"
+              "book": "Coolbet"
             },
             "under": {
-              "price": 1.87,
-              "book": "Coolbet"
+              "price": 1.9,
+              "book": "Pinnacle"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.68,
+              "price": 1.65,
               "book": "1xBet"
             },
             "under": {
-              "price": 2.44,
-              "book": "Matchbook"
+              "price": 2.45,
+              "book": "1xBet"
             }
           },
-          "2.75": {
+          "3.5": {
             "over": {
-              "price": 1.78,
-              "book": "Pinnacle"
+              "price": 2.3,
+              "book": "Tipico"
             },
             "under": {
-              "price": 2.14,
-              "book": "Pinnacle"
+              "price": 1.55,
+              "book": "Tipico"
             }
           }
         }
@@ -148,15 +148,15 @@
             "book": "Betfair"
           },
           "Draw": {
-            "price": 3.85,
+            "price": 3.9,
             "book": "Betfair"
           }
         },
         "totals": {
           "2.5": {
             "over": {
-              "price": 1.89,
-              "book": "Matchbook"
+              "price": 1.84,
+              "book": "1xBet"
             },
             "under": {
               "price": 2.11,
@@ -165,11 +165,11 @@
           },
           "2.75": {
             "over": {
-              "price": 2.08,
+              "price": 2.11,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.82,
+              "price": 1.81,
               "book": "Pinnacle"
             }
           }
@@ -184,25 +184,25 @@
         "best": {
           "Everton": {
             "price": 1.93,
-            "book": "Betfair"
+            "book": "1xBet"
           },
           "Sunderland": {
             "price": 4.8,
-            "book": "Unibet (SE)"
+            "book": "Betfair"
           },
           "Draw": {
-            "price": 3.67,
-            "book": "1xBet"
+            "price": 3.65,
+            "book": "Unibet (SE)"
           }
         },
         "totals": {
           "2.5": {
             "over": {
-              "price": 2.26,
-              "book": "Matchbook"
+              "price": 2.23,
+              "book": "1xBet"
             },
             "under": {
-              "price": 1.81,
+              "price": 1.76,
               "book": "1xBet"
             }
           },
@@ -212,7 +212,7 @@
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.95,
+              "price": 1.96,
               "book": "Pinnacle"
             }
           }
@@ -226,16 +226,16 @@
         "commence": "2026-12-26T17:30:00Z",
         "best": {
           "Hull City": {
-            "price": 6.5,
-            "book": "Unibet (NL)"
+            "price": 6.4,
+            "book": "Betfair"
           },
           "Liverpool": {
-            "price": 1.59,
+            "price": 1.58,
             "book": "Betfair"
           },
           "Draw": {
-            "price": 4.8,
-            "book": "Unibet (NL)"
+            "price": 4.72,
+            "book": "1xBet"
           }
         },
         "totals": {
@@ -245,7 +245,7 @@
               "book": "BetAnything"
             },
             "under": {
-              "price": 1.92,
+              "price": 1.91,
               "book": "Pinnacle"
             }
           },
@@ -283,23 +283,23 @@
             "book": "1xBet"
           },
           "Newcastle United": {
-            "price": 4.1,
-            "book": "Unibet (NL)"
+            "price": 4,
+            "book": "Betfair"
           },
           "Draw": {
-            "price": 4.3,
-            "book": "Betfair"
+            "price": 4.26,
+            "book": "Coolbet"
           }
         },
         "totals": {
           "3": {
             "over": {
-              "price": 1.84,
-              "book": "Coolbet"
+              "price": 1.89,
+              "book": "Pinnacle"
             },
             "under": {
-              "price": 2.08,
-              "book": "Pinnacle"
+              "price": 2.04,
+              "book": "BetAnything"
             }
           },
           "3.5": {
@@ -314,12 +314,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.51,
-              "book": "Betsson"
+              "price": 1.55,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.6,
-              "book": "Betsson"
+              "price": 2.5,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -340,25 +340,25 @@
             "book": "Betfair"
           },
           "Draw": {
-            "price": 4.7,
+            "price": 4.6,
             "book": "Unibet (NL)"
           }
         },
         "totals": {
           "3": {
             "over": {
-              "price": 1.85,
+              "price": 1.9,
               "book": "Pinnacle"
             },
             "under": {
               "price": 2.04,
-              "book": "Pinnacle"
+              "book": "Coolbet"
             }
           },
           "3.5": {
             "over": {
-              "price": 2.41,
-              "book": "1xBet"
+              "price": 2.52,
+              "book": "Matchbook"
             },
             "under": {
               "price": 1.67,
@@ -367,12 +367,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.51,
-              "book": "Betsson"
+              "price": 1.55,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.6,
-              "book": "Betsson"
+              "price": 2.5,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -385,8 +385,8 @@
         "commence": "2026-12-27T16:30:00Z",
         "best": {
           "Manchester United": {
-            "price": 2.12,
-            "book": "Betfair"
+            "price": 2.17,
+            "book": "Unibet (NL)"
           },
           "Nottingham Forest": {
             "price": 3.65,
@@ -404,17 +404,17 @@
               "book": "Coolbet"
             },
             "under": {
-              "price": 1.78,
-              "book": "Coolbet"
+              "price": 1.79,
+              "book": "BetOnline.ag"
             }
           },
           "2.75": {
             "over": {
-              "price": 1.84,
+              "price": 1.81,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 2.06,
+              "price": 2.1,
               "book": "Pinnacle"
             }
           },
@@ -424,7 +424,7 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.4,
+              "price": 2.42,
               "book": "Matchbook"
             }
           }
@@ -442,11 +442,11 @@
             "book": "1xBet"
           },
           "Crystal Palace": {
-            "price": 8,
+            "price": 8.2,
             "book": "Betfair"
           },
           "Draw": {
-            "price": 5.1,
+            "price": 5.2,
             "book": "Betfair"
           }
         },
@@ -458,7 +458,7 @@
             },
             "under": {
               "price": 1.91,
-              "book": "BetOnline.ag"
+              "book": "Pinnacle"
             }
           },
           "2.5": {
@@ -467,7 +467,7 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.52,
+              "price": 2.56,
               "book": "Matchbook"
             }
           },
@@ -491,8 +491,8 @@
         "commence": "2026-12-29T19:30:00Z",
         "best": {
           "Brighton and Hove Albion": {
-            "price": 2.75,
-            "book": "Tipico"
+            "price": 2.76,
+            "book": "Betfair"
           },
           "Tottenham Hotspur": {
             "price": 2.73,
@@ -510,7 +510,7 @@
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.92,
+              "price": 1.9,
               "book": "BetOnline.ag"
             }
           },
@@ -520,7 +520,7 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.12,
+              "price": 2.14,
               "book": "Matchbook"
             }
           }
@@ -538,8 +538,8 @@
             "book": "1xBet"
           },
           "Leeds United": {
-            "price": 1.78,
-            "book": "1xBet"
+            "price": 1.8,
+            "book": "Betfair"
           },
           "Draw": {
             "price": 3.85,
@@ -553,7 +553,7 @@
               "book": "Pinnacle"
             },
             "under": {
-              "price": 2.05,
+              "price": 2.04,
               "book": "Pinnacle"
             }
           },
@@ -582,7 +582,7 @@
           },
           "Manchester City": {
             "price": 1.72,
-            "book": "Unibet (NL)"
+            "book": "Betfair"
           },
           "Draw": {
             "price": 4.37,
@@ -606,8 +606,8 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.36,
-              "book": "1xBet"
+              "price": 2.38,
+              "book": "Matchbook"
             }
           }
         }
@@ -704,8 +704,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 4.16,
-            "book": "1xBet"
+            "price": 4.2,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -739,7 +739,7 @@
         "commence": "2026-12-30T19:30:00Z",
         "best": {
           "Manchester United": {
-            "price": 1.7,
+            "price": 1.69,
             "book": "Betfair"
           },
           "Sunderland": {
@@ -747,8 +747,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 4.21,
-            "book": "1xBet"
+            "price": 4.3,
+            "book": "Tipico"
           }
         },
         "totals": {
@@ -815,7 +815,7 @@
         "commence": "2026-12-30T20:15:00Z",
         "best": {
           "Aston Villa": {
-            "price": 2.78,
+            "price": 2.82,
             "book": "Betfair"
           },
           "Liverpool": {
@@ -851,11 +851,11 @@
           "2.5": {
             "over": {
               "price": 1.43,
-              "book": "Betsson"
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.86,
-              "book": "Betsson"
+              "price": 2.85,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -872,12 +872,12 @@
             "book": "1xBet"
           },
           "Ipswich Town": {
-            "price": 4.82,
-            "book": "Betsson"
+            "price": 4.62,
+            "book": "1xBet"
           },
           "Draw": {
-            "price": 4.35,
-            "book": "Unibet (SE)"
+            "price": 4.4,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -903,11 +903,11 @@
           },
           "2.5": {
             "over": {
-              "price": 1.61,
+              "price": 1.62,
               "book": "Matchbook"
             },
             "under": {
-              "price": 2.48,
+              "price": 2.46,
               "book": "Matchbook"
             }
           }
@@ -946,12 +946,22 @@
           },
           "2.5": {
             "over": {
-              "price": 2.6,
-              "book": "Betsson"
+              "price": 2.56,
+              "book": "1xBet"
             },
             "under": {
               "price": 1.6,
               "book": "1xBet"
+            }
+          },
+          "1.5": {
+            "over": {
+              "price": 1.48,
+              "book": "MyBookie.ag"
+            },
+            "under": {
+              "price": 2.47,
+              "book": "MyBookie.ag"
             }
           }
         }
@@ -1007,7 +1017,7 @@
         "commence": "2027-01-02T14:00:00Z",
         "best": {
           "Fiorentina": {
-            "price": 3.7,
+            "price": 3.65,
             "book": "Betfair"
           },
           "Lazio": {
@@ -1022,8 +1032,8 @@
         "totals": {
           "3": {
             "over": {
-              "price": 2.03,
-              "book": "Coolbet"
+              "price": 1.99,
+              "book": "Pinnacle"
             },
             "under": {
               "price": 1.88,
@@ -1054,8 +1064,8 @@
             "book": "1xBet"
           },
           "Venezia": {
-            "price": 3.4,
-            "book": "Betfair"
+            "price": 3.36,
+            "book": "1xBet"
           },
           "Draw": {
             "price": 3.5,
@@ -1149,27 +1159,27 @@
         "commence": "2027-01-02T17:00:00Z",
         "best": {
           "AS Roma": {
-            "price": 1.46,
+            "price": 1.51,
             "book": "Betfair"
           },
           "Frosinone": {
-            "price": 7.33,
-            "book": "1xBet"
+            "price": 7,
+            "book": "Unibet (SE)"
           },
           "Draw": {
-            "price": 6,
-            "book": "Winamax (DE)"
+            "price": 5.8,
+            "book": "Unibet (SE)"
           }
         },
         "totals": {
           "4": {
             "over": {
-              "price": 1.92,
+              "price": 1.89,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.96,
-              "book": "Coolbet"
+              "price": 1.98,
+              "book": "Pinnacle"
             }
           },
           "3.5": {
@@ -1184,22 +1194,22 @@
           },
           "4.5": {
             "over": {
-              "price": 2.39,
+              "price": 2.37,
               "book": "1xBet"
             },
             "under": {
-              "price": 1.67,
+              "price": 1.69,
               "book": "1xBet"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.22,
-              "book": "Betsson"
+              "price": 1.21,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 4.37,
-              "book": "Betsson"
+              "price": 4.3,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -1212,11 +1222,11 @@
         "commence": "2027-01-02T17:30:00Z",
         "best": {
           "CA Osasuna": {
-            "price": 5,
+            "price": 5.1,
             "book": "Betfair"
           },
           "Real Sociedad": {
-            "price": 1.78,
+            "price": 1.74,
             "book": "1xBet"
           },
           "Draw": {
@@ -1237,11 +1247,11 @@
           },
           "2.5": {
             "over": {
-              "price": 1.73,
+              "price": 1.71,
               "book": "1xBet"
             },
             "under": {
-              "price": 2.28,
+              "price": 2.32,
               "book": "1xBet"
             }
           },
@@ -1251,7 +1261,7 @@
               "book": "Pinnacle"
             },
             "under": {
-              "price": 2.06,
+              "price": 2.07,
               "book": "Pinnacle"
             }
           }
@@ -1273,8 +1283,8 @@
             "book": "Unibet (SE)"
           },
           "Draw": {
-            "price": 4,
-            "book": "Unibet (SE)"
+            "price": 3.99,
+            "book": "1xBet"
           }
         },
         "totals": {
@@ -1308,37 +1318,37 @@
         "commence": "2027-01-02T20:00:00Z",
         "best": {
           "Barcelona": {
-            "price": 1.27,
+            "price": 1.26,
             "book": "1xBet"
           },
           "Espanyol": {
-            "price": 12.5,
+            "price": 14,
             "book": "Betfair"
           },
           "Draw": {
-            "price": 7.8,
+            "price": 8.8,
             "book": "Betfair"
           }
         },
         "totals": {
           "3.5": {
             "over": {
-              "price": 1.91,
+              "price": 1.84,
               "book": "1xBet"
             },
             "under": {
-              "price": 2.05,
-              "book": "Tipico"
+              "price": 2.12,
+              "book": "Pinnacle"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.32,
-              "book": "Betsson"
+              "price": 1.27,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.42,
-              "book": "Betsson"
+              "price": 3.65,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -1351,16 +1361,16 @@
         "commence": "2027-01-03T11:30:00Z",
         "best": {
           "Inter Milan": {
-            "price": 1.25,
-            "book": "1xBet"
+            "price": 1.27,
+            "book": "Betfair"
           },
           "Sassuolo": {
             "price": 12.5,
             "book": "Unibet (SE)"
           },
           "Draw": {
-            "price": 7.8,
-            "book": "Tipico"
+            "price": 7.6,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -1376,12 +1386,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.32,
-              "book": "Betsson"
+              "price": 1.31,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.45,
-              "book": "Betsson"
+              "price": 3.4,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -1409,11 +1419,11 @@
         "totals": {
           "3": {
             "over": {
-              "price": 1.98,
+              "price": 2.01,
               "book": "Coolbet"
             },
             "under": {
-              "price": 1.8,
+              "price": 1.78,
               "book": "Coolbet"
             }
           },
@@ -1447,15 +1457,15 @@
         "commence": "2027-01-03T14:00:00Z",
         "best": {
           "Atalanta BC": {
-            "price": 2.23,
-            "book": "Unibet (SE)"
+            "price": 2.16,
+            "book": "1xBet"
           },
           "Udinese": {
-            "price": 3.55,
-            "book": "Betfair"
+            "price": 3.5,
+            "book": "Tipico"
           },
           "Draw": {
-            "price": 3.9,
+            "price": 3.85,
             "book": "Betfair"
           }
         },
@@ -1545,12 +1555,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.49,
-              "book": "Betsson"
+              "price": 1.48,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.65,
-              "book": "Betsson"
+              "price": 2.62,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -1563,37 +1573,37 @@
         "commence": "2027-01-03T15:15:00Z",
         "best": {
           "Getafe": {
-            "price": 30,
+            "price": 28,
             "book": "1xBet"
           },
           "Real Madrid": {
-            "price": 1.12,
+            "price": 1.13,
             "book": "Betfair"
           },
           "Draw": {
-            "price": 13.5,
-            "book": "Betfair"
+            "price": 13,
+            "book": "Tipico"
           }
         },
         "totals": {
           "3.5": {
             "over": {
-              "price": 1.97,
+              "price": 1.89,
               "book": "1xBet"
             },
             "under": {
-              "price": 1.98,
-              "book": "Coolbet"
+              "price": 2.06,
+              "book": "1xBet"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.33,
-              "book": "Betsson"
+              "price": 1.32,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.37,
-              "book": "Betsson"
+              "price": 3.3,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -1614,8 +1624,8 @@
             "book": "Unibet (SE)"
           },
           "Draw": {
-            "price": 5.04,
-            "book": "1xBet"
+            "price": 5.1,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -1663,11 +1673,11 @@
             "book": "1xBet"
           },
           "Real Racing Club de Santander": {
-            "price": 4.2,
-            "book": "Tipico"
+            "price": 4.4,
+            "book": "Betfair"
           },
           "Draw": {
-            "price": 4.4,
+            "price": 4.6,
             "book": "Betfair"
           }
         },
@@ -1694,22 +1704,22 @@
           },
           "3.25": {
             "over": {
-              "price": 1.98,
+              "price": 1.96,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.89,
+              "price": 1.91,
               "book": "Pinnacle"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.49,
-              "book": "Betsson"
+              "price": 1.46,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.65,
-              "book": "Betsson"
+              "price": 2.68,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -1726,8 +1736,8 @@
             "book": "1xBet"
           },
           "Málaga": {
-            "price": 2.63,
-            "book": "Pinnacle"
+            "price": 2.66,
+            "book": "Betfair"
           },
           "Draw": {
             "price": 3.67,
@@ -1765,7 +1775,7 @@
         "commence": "2027-01-03T19:45:00Z",
         "best": {
           "Bologna": {
-            "price": 4,
+            "price": 3.95,
             "book": "Betfair"
           },
           "Juventus": {
@@ -1808,7 +1818,7 @@
         "commence": "2027-01-03T20:00:00Z",
         "best": {
           "Celta Vigo": {
-            "price": 1.95,
+            "price": 1.94,
             "book": "Betfair"
           },
           "Deportivo La Coruña": {
@@ -1923,8 +1933,8 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.4,
-              "book": "Betsson"
+              "price": 2.39,
+              "book": "1xBet"
             }
           },
           "3.5": {
@@ -2101,12 +2111,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.51,
-              "book": "Betsson"
+              "price": 1.49,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.61,
-              "book": "Betsson"
+              "price": 2.58,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2166,7 +2176,7 @@
             "book": "1xBet"
           },
           "Como": {
-            "price": 2.24,
+            "price": 2.26,
             "book": "Betfair"
           },
           "Draw": {
@@ -2197,12 +2207,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.47,
-              "book": "Betsson"
+              "price": 1.46,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.71,
-              "book": "Betsson"
+              "price": 2.68,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2215,47 +2225,47 @@
         "commence": "2027-01-06T19:45:00Z",
         "best": {
           "Inter Milan": {
-            "price": 2.16,
-            "book": "Betfair"
+            "price": 2.34,
+            "book": "Pinnacle"
           },
           "Lazio": {
-            "price": 3.45,
-            "book": "Unibet (SE)"
+            "price": 3.04,
+            "book": "1xBet"
           },
           "Draw": {
-            "price": 4,
+            "price": 3.9,
             "book": "1xBet"
           }
         },
         "totals": {
           "3": {
             "over": {
-              "price": 1.85,
+              "price": 1.93,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.99,
+              "price": 1.89,
               "book": "Pinnacle"
             }
           },
           "3.5": {
             "over": {
-              "price": 2.33,
+              "price": 2.41,
               "book": "1xBet"
             },
             "under": {
-              "price": 1.71,
+              "price": 1.67,
               "book": "1xBet"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.57,
+              "price": 1.6,
               "book": "Unibet (SE)"
             },
             "under": {
-              "price": 2.54,
-              "book": "Betsson"
+              "price": 2.38,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2352,8 +2362,8 @@
             "book": "Unibet (NL)"
           },
           "Draw": {
-            "price": 4.6,
-            "book": "Tipico"
+            "price": 4.49,
+            "book": "Pinnacle"
           }
         },
         "totals": {
@@ -2389,12 +2399,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.52,
-              "book": "Betsson"
+              "price": 1.5,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.56,
-              "book": "Betsson"
+              "price": 2.52,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2469,7 +2479,7 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 2.12,
+              "price": 2.15,
               "book": "Unibet (SE)"
             }
           },
@@ -2485,12 +2495,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.3,
-              "book": "Betsson"
+              "price": 1.28,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.63,
-              "book": "Betsson"
+              "price": 3.55,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2503,16 +2513,16 @@
         "commence": "2027-01-09T14:30:00Z",
         "best": {
           "1. FC Köln": {
-            "price": 3.25,
-            "book": "Unibet (SE)"
+            "price": 3.2,
+            "book": "Tipico"
           },
           "SC Freiburg": {
             "price": 2.36,
             "book": "1xBet"
           },
           "Draw": {
-            "price": 3.7,
-            "book": "Unibet (SE)"
+            "price": 3.67,
+            "book": "1xBet"
           }
         },
         "totals": {
@@ -2528,8 +2538,8 @@
           },
           "2.5": {
             "over": {
-              "price": 1.76,
-              "book": "Betsson"
+              "price": 1.75,
+              "book": "1xBet"
             },
             "under": {
               "price": 2.25,
@@ -2591,12 +2601,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.31,
-              "book": "Betsson"
+              "price": 1.3,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.51,
-              "book": "Betsson"
+              "price": 3.45,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2644,12 +2654,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.44,
-              "book": "Betsson"
+              "price": 1.43,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.83,
-              "book": "Betsson"
+              "price": 2.78,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2687,12 +2697,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.31,
-              "book": "Betsson"
+              "price": 1.3,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.51,
-              "book": "Betsson"
+              "price": 3.45,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2709,11 +2719,11 @@
             "book": "1xBet"
           },
           "SC Paderborn": {
-            "price": 5.2,
-            "book": "Tipico"
+            "price": 5.4,
+            "book": "Betfair"
           },
           "Draw": {
-            "price": 5.3,
+            "price": 5.7,
             "book": "Betfair"
           }
         },
@@ -2730,12 +2740,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.31,
-              "book": "Betsson"
+              "price": 1.29,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.51,
-              "book": "Betsson"
+              "price": 3.5,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2806,11 +2816,11 @@
           },
           "3.75": {
             "over": {
-              "price": 1.84,
+              "price": 1.85,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 2,
+              "price": 1.99,
               "book": "Pinnacle"
             }
           },
@@ -2826,12 +2836,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.26,
-              "book": "Betsson"
+              "price": 1.25,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.92,
-              "book": "Betsson"
+              "price": 3.85,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2844,11 +2854,11 @@
         "commence": "2027-01-09T20:00:00Z",
         "best": {
           "Levante": {
-            "price": 34,
-            "book": "Betsson"
+            "price": 33,
+            "book": "Nordic Bet"
           },
           "Real Madrid": {
-            "price": 1.09,
+            "price": 1.08,
             "book": "Unibet (SE)"
           },
           "Draw": {
@@ -2859,8 +2869,8 @@
         "totals": {
           "4.5": {
             "over": {
-              "price": 2.08,
-              "book": "Unibet (SE)"
+              "price": 2.03,
+              "book": "1xBet"
             },
             "under": {
               "price": 1.91,
@@ -2879,12 +2889,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.15,
-              "book": "Betsson"
+              "price": 1.14,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 5.58,
-              "book": "Betsson"
+              "price": 5.45,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -2938,8 +2948,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 4.8,
-            "book": "Tipico"
+            "price": 4.71,
+            "book": "Pinnacle"
           }
         },
         "totals": {
@@ -2965,12 +2975,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.52,
-              "book": "Betsson"
+              "price": 1.5,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.56,
-              "book": "Betsson"
+              "price": 2.48,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -3084,12 +3094,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.37,
-              "book": "Betsson"
+              "price": 1.36,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.15,
-              "book": "Betsson"
+              "price": 3.1,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -3145,37 +3155,37 @@
         "commence": "2027-01-10T20:00:00Z",
         "best": {
           "Barcelona": {
-            "price": 1.31,
-            "book": "1xBet"
-          },
-          "CA Osasuna": {
-            "price": 10,
+            "price": 1.3,
             "book": "Unibet (SE)"
           },
+          "CA Osasuna": {
+            "price": 10.3,
+            "book": "1xBet"
+          },
           "Draw": {
-            "price": 6.8,
+            "price": 7.2,
             "book": "Betfair"
           }
         },
         "totals": {
           "3.5": {
             "over": {
-              "price": 1.9,
+              "price": 1.89,
               "book": "1xBet"
             },
             "under": {
-              "price": 2.05,
+              "price": 2.06,
               "book": "1xBet"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.33,
-              "book": "Betsson"
+              "price": 1.32,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.37,
-              "book": "Betsson"
+              "price": 3.3,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -3231,8 +3241,8 @@
         "commence": "2027-01-12T17:30:00Z",
         "best": {
           "RB Leipzig": {
-            "price": 1.75,
-            "book": "1xBet"
+            "price": 1.77,
+            "book": "Unibet (NL)"
           },
           "VfB Stuttgart": {
             "price": 4.16,
@@ -3246,8 +3256,8 @@
         "totals": {
           "4": {
             "over": {
-              "price": 1.9,
-              "book": "Coolbet"
+              "price": 1.89,
+              "book": "Pinnacle"
             },
             "under": {
               "price": 1.94,
@@ -3284,12 +3294,12 @@
         "commence": "2027-01-12T19:30:00Z",
         "best": {
           "1. FC Köln": {
-            "price": 3.69,
-            "book": "1xBet"
+            "price": 3.85,
+            "book": "Unibet (NL)"
           },
           "Borussia Dortmund": {
-            "price": 1.98,
-            "book": "Coolbet"
+            "price": 1.99,
+            "book": "Betfair"
           },
           "Draw": {
             "price": 4.16,
@@ -3299,18 +3309,18 @@
         "totals": {
           "3": {
             "over": {
-              "price": 1.78,
+              "price": 1.76,
               "book": "Coolbet"
             },
             "under": {
-              "price": 2.01,
+              "price": 2.03,
               "book": "Coolbet"
             }
           },
           "3.5": {
             "over": {
-              "price": 2.22,
-              "book": "1xBet"
+              "price": 2.23,
+              "book": "Unibet (NL)"
             },
             "under": {
               "price": 1.77,
@@ -3388,8 +3398,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 3.92,
-            "book": "1xBet"
+            "price": 4,
+            "book": "Unibet (NL)"
           }
         },
         "totals": {
@@ -3437,12 +3447,12 @@
             "book": "1xBet"
           },
           "Elversberg": {
-            "price": 2.62,
-            "book": "1xBet"
+            "price": 2.63,
+            "book": "Unibet (SE)"
           },
           "Draw": {
-            "price": 4.09,
-            "book": "1xBet"
+            "price": 4.1,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -3466,27 +3476,27 @@
         "commence": "2027-01-13T19:30:00Z",
         "best": {
           "Bayer Leverkusen": {
-            "price": 4.26,
-            "book": "1xBet"
+            "price": 4.6,
+            "book": "Unibet (SE)"
           },
           "Bayern Munich": {
             "price": 1.74,
             "book": "1xBet"
           },
           "Draw": {
-            "price": 4.95,
+            "price": 5.06,
             "book": "Pinnacle"
           }
         },
         "totals": {
           "4": {
             "over": {
-              "price": 2.05,
+              "price": 2.03,
               "book": "Pinnacle"
             },
             "under": {
               "price": 1.82,
-              "book": "Coolbet"
+              "book": "Pinnacle"
             }
           },
           "3.5": {
@@ -3513,8 +3523,8 @@
             "book": "1xBet"
           },
           "SC Freiburg": {
-            "price": 1.47,
-            "book": "1xBet"
+            "price": 1.48,
+            "book": "Unibet (NL)"
           },
           "Draw": {
             "price": 5.2,
@@ -3562,8 +3572,8 @@
         "commence": "2027-01-13T19:30:00Z",
         "best": {
           "SC Paderborn": {
-            "price": 2.8,
-            "book": "Tipico"
+            "price": 2.95,
+            "book": "Unibet (NL)"
           },
           "Union Berlin": {
             "price": 2.54,
@@ -3577,11 +3587,11 @@
         "totals": {
           "3": {
             "over": {
-              "price": 2.01,
+              "price": 2.03,
               "book": "Coolbet"
             },
             "under": {
-              "price": 1.78,
+              "price": 1.76,
               "book": "Coolbet"
             }
           },
@@ -3625,8 +3635,8 @@
         "commence": "2027-01-14T19:30:00Z",
         "best": {
           "FC Schalke 04": {
-            "price": 2.53,
-            "book": "1xBet"
+            "price": 2.7,
+            "book": "Unibet (SE)"
           },
           "Werder Bremen": {
             "price": 2.77,
@@ -3677,7 +3687,7 @@
           },
           "Draw": {
             "price": 4.1,
-            "book": "Unibet (NL)"
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -3703,12 +3713,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.54,
-              "book": "Betsson"
+              "price": 1.52,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.51,
-              "book": "Betsson"
+              "price": 2.5,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -3756,12 +3766,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.41,
-              "book": "Betsson"
+              "price": 1.4,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.97,
-              "book": "Betsson"
+              "price": 2.95,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -3898,8 +3908,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 4.35,
-            "book": "Unibet (SE)"
+            "price": 4.4,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -3919,8 +3929,8 @@
               "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.37,
-              "book": "Betsson"
+              "price": 3.35,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -3933,7 +3943,7 @@
         "commence": "2027-01-19T20:00:00Z",
         "best": {
           "Inter Milan": {
-            "price": 2.6,
+            "price": 2.55,
             "book": "Unibet (NL)"
           },
           "Liverpool": {
@@ -3958,12 +3968,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.45,
-              "book": "Betsson"
+              "price": 1.44,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.8,
-              "book": "Betsson"
+              "price": 2.78,
+              "book": "Nordic Bet"
             }
           },
           "3.25": {
@@ -3994,39 +4004,39 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 13,
+            "price": 12.5,
             "book": "Betfair"
           }
         },
         "totals": {
           "4": {
             "over": {
-              "price": 1.87,
+              "price": 1.85,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.95,
-              "book": "Pinnacle"
-            }
-          },
-          "2.5": {
-            "over": {
-              "price": 1.2,
-              "book": "Betsson"
-            },
-            "under": {
-              "price": 4.64,
-              "book": "Betsson"
+              "price": 2.01,
+              "book": "Coolbet"
             }
           },
           "4.5": {
             "over": {
-              "price": 2.35,
+              "price": 2.33,
               "book": "1xBet"
             },
             "under": {
-              "price": 1.7,
+              "price": 1.71,
               "book": "1xBet"
+            }
+          },
+          "2.5": {
+            "over": {
+              "price": 1.19,
+              "book": "Nordic Bet"
+            },
+            "under": {
+              "price": 4.7,
+              "book": "Nordic Bet"
             }
           },
           "3.5": {
@@ -4050,11 +4060,11 @@
         "best": {
           "Lille": {
             "price": 1.15,
-            "book": "Unibet (NL)"
+            "book": "Coolbet"
           },
           "ŠK Slovan Bratislava": {
-            "price": 25,
-            "book": "Nordic Bet"
+            "price": 23,
+            "book": "1xBet"
           },
           "Draw": {
             "price": 10.3,
@@ -4078,18 +4088,18 @@
               "book": "1xBet"
             },
             "under": {
-              "price": 1.85,
-              "book": "Unibet (NL)"
+              "price": 1.84,
+              "book": "1xBet"
             }
           },
           "2.5": {
             "over": {
-              "price": 1.41,
-              "book": "Betsson"
+              "price": 1.4,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.97,
-              "book": "Betsson"
+              "price": 2.95,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4102,16 +4112,16 @@
         "commence": "2027-01-19T20:00:00Z",
         "best": {
           "Porto": {
-            "price": 1.62,
-            "book": "Unibet (SE)"
+            "price": 1.59,
+            "book": "1xBet"
           },
           "Slavia Praha": {
-            "price": 5.9,
-            "book": "Betfair"
+            "price": 5.85,
+            "book": "Nordic Bet"
           },
           "Draw": {
-            "price": 4.72,
-            "book": "1xBet"
+            "price": 4.75,
+            "book": "Coolbet"
           }
         },
         "totals": {
@@ -4137,12 +4147,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.57,
-              "book": "Betsson"
+              "price": 1.56,
+              "book": "Unibet (SE)"
             },
             "under": {
-              "price": 2.44,
-              "book": "Betsson"
+              "price": 2.42,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4155,8 +4165,8 @@
         "commence": "2027-01-20T17:45:00Z",
         "best": {
           "Fenerbahce": {
-            "price": 2.42,
-            "book": "1xBet"
+            "price": 2.45,
+            "book": "Unibet (NL)"
           },
           "Villarreal": {
             "price": 3.02,
@@ -4190,12 +4200,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.54,
-              "book": "Betsson"
+              "price": 1.52,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.51,
-              "book": "Betsson"
+              "price": 2.5,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4234,11 +4244,11 @@
           "2.5": {
             "over": {
               "price": 1.38,
-              "book": "Betsson"
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.08,
-              "book": "Betsson"
+              "price": 3.05,
+              "book": "Nordic Bet"
             }
           },
           "3.25": {
@@ -4329,12 +4339,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.32,
-              "book": "Betsson"
+              "price": 1.31,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.46,
-              "book": "Betsson"
+              "price": 3.45,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4355,8 +4365,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 4.3,
-            "book": "1xBet"
+            "price": 4.4,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -4372,12 +4382,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.32,
-              "book": "Betsson"
+              "price": 1.31,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.46,
-              "book": "Betsson"
+              "price": 3.45,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4390,7 +4400,7 @@
         "commence": "2027-01-20T20:00:00Z",
         "best": {
           "Como": {
-            "price": 3.41,
+            "price": 3.42,
             "book": "Pinnacle"
           },
           "Paris Saint Germain": {
@@ -4398,8 +4408,8 @@
             "book": "Unibet (SE)"
           },
           "Draw": {
-            "price": 3.88,
-            "book": "1xBet"
+            "price": 3.9,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -4415,11 +4425,11 @@
           },
           "3.25": {
             "over": {
-              "price": 2,
+              "price": 2.07,
               "book": "Pinnacle"
             },
             "under": {
-              "price": 1.84,
+              "price": 1.79,
               "book": "Pinnacle"
             }
           },
@@ -4435,12 +4445,12 @@
           },
           "2.5": {
             "over": {
-              "price": 1.51,
-              "book": "Betsson"
+              "price": 1.52,
+              "book": "Nordic Bet"
             },
             "under": {
-              "price": 2.6,
-              "book": "Betsson"
+              "price": 2.5,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4461,8 +4471,8 @@
             "book": "1xBet"
           },
           "Draw": {
-            "price": 5.65,
-            "book": "1xBet"
+            "price": 5.7,
+            "book": "Betfair"
           }
         },
         "totals": {
@@ -4482,8 +4492,8 @@
               "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.18,
-              "book": "Betsson"
+              "price": 3.15,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4525,8 +4535,8 @@
               "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.43,
-              "book": "Betsson"
+              "price": 3.4,
+              "book": "Nordic Bet"
             }
           }
         }
@@ -4578,8 +4588,8 @@
               "book": "Nordic Bet"
             },
             "under": {
-              "price": 3.08,
-              "book": "Betsson"
+              "price": 3.05,
+              "book": "Nordic Bet"
             }
           }
         }

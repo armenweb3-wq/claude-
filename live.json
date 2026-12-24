@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:45:37.705Z",
+  "updatedAt": "2026-12-24T02:54:46.051Z",
   "matches": [
     {
       "home": "Frosinone",
@@ -409,17 +409,6 @@
       "utcDate": "2026-12-20T20:00:00Z"
     },
     {
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "homeFull": "Chelsea FC",
-      "awayFull": "Aston Villa FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 2,
-      "utcDate": "2026-12-21T20:00:00Z"
-    },
-    {
       "home": "Athletic",
       "away": "Real Betis",
       "homeFull": "Athletic Club",
@@ -428,6 +417,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-21T20:00:00Z"
+    },
+    {
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "homeFull": "Chelsea FC",
+      "awayFull": "Aston Villa FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 2,
       "utcDate": "2026-12-21T20:00:00Z"
     },
     {

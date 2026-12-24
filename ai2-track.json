@@ -4,8 +4,29 @@
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
   "status": "active",
-  "updatedAt": "2026-12-21T22:31:01.018Z",
-  "bets": [],
+  "updatedAt": "2026-12-24T00:00:57.198Z",
+  "bets": [
+    {
+      "leg": 1,
+      "date": "2026-12-26",
+      "match": "Aston Villa vs Leeds United",
+      "kickoff": "2026-12-26T12:30:00Z",
+      "selections": [
+        {
+          "label": "Over 2.5 total goals",
+          "type": "over_goals",
+          "line": 2.5
+        }
+      ],
+      "stake": 500,
+      "odds": 1.95,
+      "oddsReal": true,
+      "result": "pending",
+      "returnAmount": 0,
+      "auto": true,
+      "curated": false
+    }
+  ],
   "history": [
     {
       "run": 1,

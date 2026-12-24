@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-21T22:15:37.681Z",
+  "updatedAt": "2026-12-24T00:00:57.207Z",
   "bets": [
     {
       "leg": 1,
@@ -1203,6 +1203,26 @@
       "oddsReal": false,
       "result": "won",
       "returnAmount": 175.49,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 61,
+      "date": "2026-12-26",
+      "match": "Aston Villa vs Leeds United",
+      "kickoff": "2026-12-26T12:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 130.36,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "pending",
+      "returnAmount": 0,
       "auto": true,
       "curated": false
     }

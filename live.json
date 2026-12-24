@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:30:44.587Z",
+  "updatedAt": "2026-12-24T08:45:37.636Z",
   "matches": [
     {
       "home": "Frosinone",
@@ -79,17 +79,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Augsburg",
-      "away": "SC Paderborn",
-      "homeFull": "FC Augsburg",
-      "awayFull": "SC Paderborn 07",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -109,6 +98,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 1,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
+      "home": "Augsburg",
+      "away": "SC Paderborn",
+      "homeFull": "FC Augsburg",
+      "awayFull": "SC Paderborn 07",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 2,
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
@@ -167,17 +167,6 @@
       "utcDate": "2026-12-19T17:00:00Z"
     },
     {
-      "home": "RB Leipzig",
-      "away": "Dortmund",
-      "homeFull": "RB Leipzig",
-      "awayFull": "Borussia Dortmund",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
-      "utcDate": "2026-12-19T17:30:00Z"
-    },
-    {
       "home": "Liverpool",
       "away": "Tottenham",
       "homeFull": "Liverpool FC",
@@ -186,6 +175,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-19T17:30:00Z"
+    },
+    {
+      "home": "RB Leipzig",
+      "away": "Dortmund",
+      "homeFull": "RB Leipzig",
+      "awayFull": "Borussia Dortmund",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
@@ -464,10 +464,10 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Everton",
-      "away": "Sunderland",
-      "homeFull": "Everton FC",
-      "awayFull": "Sunderland AFC",
+      "home": "Fulham",
+      "away": "Brighton Hove",
+      "homeFull": "Fulham FC",
+      "awayFull": "Brighton & Hove Albion FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -475,10 +475,10 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Fulham",
-      "away": "Brighton Hove",
-      "homeFull": "Fulham FC",
-      "awayFull": "Brighton & Hove Albion FC",
+      "home": "Everton",
+      "away": "Sunderland",
+      "homeFull": "Everton FC",
+      "awayFull": "Sunderland AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

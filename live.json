@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T22:00:50.607Z",
+  "updatedAt": "2026-12-25T22:15:50.188Z",
   "matches": [
     {
       "home": "Frosinone",
@@ -68,6 +68,17 @@
       "utcDate": "2026-12-19T14:00:00Z"
     },
     {
+      "home": "Mainz",
+      "away": "1. FC Köln",
+      "homeFull": "1. FSV Mainz 05",
+      "awayFull": "1. FC Köln",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
       "home": "Elversberg",
       "away": "HSV",
       "homeFull": "SV 07 Elversberg",
@@ -86,17 +97,6 @@
       "competition": "Bundesliga",
       "status": "FINISHED",
       "homeScore": 3,
-      "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
-      "home": "Mainz",
-      "away": "1. FC Köln",
-      "homeFull": "1. FSV Mainz 05",
-      "awayFull": "1. FC Köln",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 2,
       "awayScore": 2,
       "utcDate": "2026-12-19T14:30:00Z"
     },
@@ -266,6 +266,17 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Crystal Palace FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
       "home": "Brighton Hove",
       "away": "Ipswich Town",
       "homeFull": "Brighton & Hove Albion FC",
@@ -284,17 +295,6 @@
       "competition": "Serie A",
       "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 2,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
-      "home": "Sunderland",
-      "away": "Crystal Palace",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Crystal Palace FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
       "awayScore": 2,
       "utcDate": "2026-12-20T14:00:00Z"
     },

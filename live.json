@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:00:57.165Z",
+  "updatedAt": "2026-12-25T00:15:36.999Z",
   "matches": [
     {
       "home": "Frosinone",
@@ -79,6 +79,17 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
+      "home": "Augsburg",
+      "away": "SC Paderborn",
+      "homeFull": "FC Augsburg",
+      "awayFull": "SC Paderborn 07",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 2,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -98,17 +109,6 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 1,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
-      "home": "Augsburg",
-      "away": "SC Paderborn",
-      "homeFull": "FC Augsburg",
-      "awayFull": "SC Paderborn 07",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 2,
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
@@ -178,17 +178,6 @@
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
-      "home": "Osasuna",
-      "away": "Villarreal",
-      "homeFull": "CA Osasuna",
-      "awayFull": "Villarreal CF",
-      "competition": "Primera Division",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
-      "utcDate": "2026-12-19T17:30:00Z"
-    },
-    {
       "home": "Liverpool",
       "away": "Tottenham",
       "homeFull": "Liverpool FC",
@@ -197,6 +186,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-19T17:30:00Z"
+    },
+    {
+      "home": "Osasuna",
+      "away": "Villarreal",
+      "homeFull": "CA Osasuna",
+      "awayFull": "Villarreal CF",
+      "competition": "Primera Division",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 3,
       "utcDate": "2026-12-19T17:30:00Z"
     },
     {
@@ -321,17 +321,6 @@
       "utcDate": "2026-12-20T15:15:00Z"
     },
     {
-      "home": "Union Berlin",
-      "away": "Hoffenheim",
-      "homeFull": "1. FC Union Berlin",
-      "awayFull": "TSG 1899 Hoffenheim",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 5,
-      "utcDate": "2026-12-20T16:30:00Z"
-    },
-    {
       "home": "Arsenal",
       "away": "Man United",
       "homeFull": "Arsenal FC",
@@ -340,6 +329,17 @@
       "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 2,
+      "utcDate": "2026-12-20T16:30:00Z"
+    },
+    {
+      "home": "Union Berlin",
+      "away": "Hoffenheim",
+      "homeFull": "1. FC Union Berlin",
+      "awayFull": "TSG 1899 Hoffenheim",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 5,
       "utcDate": "2026-12-20T16:30:00Z"
     },
     {
@@ -442,6 +442,17 @@
       "utcDate": "2026-12-26T12:30:00Z"
     },
     {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
       "home": "Everton",
       "away": "Sunderland",
       "homeFull": "Everton FC",
@@ -457,17 +468,6 @@
       "away": "Brentford",
       "homeFull": "Ipswich Town FC",
       "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

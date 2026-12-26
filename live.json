@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:30:53.236Z",
+  "updatedAt": "2026-12-26T21:45:34.653Z",
   "matches": [
     {
       "home": "Brentford",
@@ -46,17 +46,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Augsburg",
-      "away": "SC Paderborn",
-      "homeFull": "FC Augsburg",
-      "awayFull": "SC Paderborn 07",
-      "competition": "Bundesliga",
-      "status": "FINISHED",
-      "homeScore": 3,
-      "awayScore": 2,
-      "utcDate": "2026-12-19T14:30:00Z"
-    },
-    {
       "home": "Mainz",
       "away": "1. FC Köln",
       "homeFull": "1. FSV Mainz 05",
@@ -76,6 +65,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 1,
+      "utcDate": "2026-12-19T14:30:00Z"
+    },
+    {
+      "home": "Augsburg",
+      "away": "SC Paderborn",
+      "homeFull": "FC Augsburg",
+      "awayFull": "SC Paderborn 07",
+      "competition": "Bundesliga",
+      "status": "FINISHED",
+      "homeScore": 3,
+      "awayScore": 2,
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
@@ -409,17 +409,6 @@
       "utcDate": "2026-12-26T12:30:00Z"
     },
     {
-      "home": "Ipswich Town",
-      "away": "Brentford",
-      "homeFull": "Ipswich Town FC",
-      "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
       "home": "Tottenham",
       "away": "Bournemouth",
       "homeFull": "Tottenham Hotspur FC",
@@ -439,6 +428,17 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 2,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "homeFull": "Ipswich Town FC",
+      "awayFull": "Brentford FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {

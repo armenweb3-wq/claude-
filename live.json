@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:15:34.422Z",
+  "updatedAt": "2026-12-26T15:30:47.970Z",
   "matches": [
     {
       "home": "Brentford",
@@ -403,9 +403,9 @@
       "homeFull": "Aston Villa FC",
       "awayFull": "Leeds United FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
     },
     {
@@ -414,9 +414,9 @@
       "homeFull": "Everton FC",
       "awayFull": "Sunderland AFC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -425,9 +425,9 @@
       "homeFull": "Ipswich Town FC",
       "awayFull": "Brentford FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -436,9 +436,9 @@
       "homeFull": "Tottenham Hotspur FC",
       "awayFull": "AFC Bournemouth",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 1,
+      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -447,9 +447,9 @@
       "homeFull": "Fulham FC",
       "awayFull": "Brighton & Hove Albion FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 1,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {

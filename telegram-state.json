@@ -1,6 +1,6 @@
 {
  "hello": true,
- "lastSignalDay": "2026-12-25",
+ "lastSignalDay": "2026-12-26",
  "lastRecapDay": "2026-12-25",
  "lastWeeklyDay": "2026-12-20",
  "tally": {
@@ -510,6 +510,24 @@
     "Deportivo La Coruña vs Real Madrid|Real Madrid to win"
    ],
    "warned": true
+  },
+  "2026-12-26-s1.4-1": {
+   "id": "2026-12-26-s1.4-1",
+   "kind": "single",
+   "odds": 1.46,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Crystal Palace vs Arsenal",
+     "kickoff": "2026-12-27T19:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-26T07:01:01.581Z",
+   "msgId": 103,
+   "result": null
   }
  },
  "packageRun": {

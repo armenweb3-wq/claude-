@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:30:47.328Z",
+  "updatedAt": "2026-12-26T07:45:37.208Z",
   "matches": [
     {
       "home": "Brentford",
@@ -244,17 +244,6 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Everton",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Everton FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Torino",
       "away": "Cagliari",
       "homeFull": "Torino FC",
@@ -263,6 +252,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 0,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Nottingham",
+      "away": "Everton",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Everton FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {

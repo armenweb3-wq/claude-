@@ -4,7 +4,7 @@
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
   "status": "active",
-  "updatedAt": "2026-12-26T14:45:38.220Z",
+  "updatedAt": "2026-12-26T17:00:49.054Z",
   "bets": [
     {
       "leg": 1,
@@ -20,6 +20,26 @@
       ],
       "stake": 500,
       "odds": 1.84,
+      "oddsReal": true,
+      "result": "won",
+      "returnAmount": 920,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 2,
+      "date": "2026-12-26",
+      "match": "Hull City vs Liverpool",
+      "kickoff": "2026-12-26T17:30:00Z",
+      "selections": [
+        {
+          "label": "Over 2.5 total goals",
+          "type": "over_goals",
+          "line": 2.5
+        }
+      ],
+      "stake": 920,
+      "odds": 1.56,
       "oddsReal": true,
       "result": "pending",
       "returnAmount": 0,

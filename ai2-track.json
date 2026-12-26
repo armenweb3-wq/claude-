@@ -3,8 +3,8 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "active",
-  "updatedAt": "2026-12-24T00:00:57.198Z",
+  "status": "busted",
+  "updatedAt": "2026-12-26T14:31:00.170Z",
   "bets": [
     {
       "leg": 1,
@@ -21,7 +21,7 @@
       "stake": 500,
       "odds": 1.95,
       "oddsReal": true,
-      "result": "pending",
+      "result": "lost",
       "returnAmount": 0,
       "auto": true,
       "curated": false

@@ -3,14 +3,14 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "busted",
-  "updatedAt": "2026-12-26T19:30:46.673Z",
+  "status": "active",
+  "updatedAt": "2026-12-26T19:45:35.959Z",
   "bets": [
     {
       "leg": 1,
       "date": "2026-12-26",
-      "match": "Fulham vs Brighton Hove",
-      "kickoff": "2026-12-26T15:00:00Z",
+      "match": "Newcastle vs Man City",
+      "kickoff": "2026-12-26T20:00:00Z",
       "selections": [
         {
           "label": "Over 2.5 total goals",
@@ -19,29 +19,9 @@
         }
       ],
       "stake": 500,
-      "odds": 1.84,
+      "odds": 1.55,
       "oddsReal": true,
-      "result": "won",
-      "returnAmount": 920,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 2,
-      "date": "2026-12-26",
-      "match": "Hull City vs Liverpool",
-      "kickoff": "2026-12-26T17:30:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 920,
-      "odds": 1.56,
-      "oddsReal": true,
-      "result": "lost",
+      "result": "pending",
       "returnAmount": 0,
       "auto": true,
       "curated": false
@@ -1424,9 +1404,56 @@
           "curated": false
         }
       ]
+    },
+    {
+      "run": 23,
+      "wins": 1,
+      "peak": 920,
+      "bets": [
+        {
+          "leg": 1,
+          "date": "2026-12-26",
+          "match": "Fulham vs Brighton Hove",
+          "kickoff": "2026-12-26T15:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 500,
+          "odds": 1.84,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 920,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 2,
+          "date": "2026-12-26",
+          "match": "Hull City vs Liverpool",
+          "kickoff": "2026-12-26T17:30:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 920,
+          "odds": 1.56,
+          "oddsReal": true,
+          "result": "lost",
+          "returnAmount": 0,
+          "auto": true,
+          "curated": false
+        }
+      ]
     }
   ],
-  "run": 23,
+  "run": 24,
   "voided": [
     {
       "leg": 2,

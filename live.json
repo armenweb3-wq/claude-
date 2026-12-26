@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T01:30:47.349Z",
+  "updatedAt": "2026-12-26T01:45:35.976Z",
   "matches": [
     {
       "home": "Brentford",
@@ -79,17 +79,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Man City",
-      "away": "Hull City",
-      "homeFull": "Manchester City FC",
-      "awayFull": "Hull City AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
       "home": "Leeds United",
       "away": "Fulham",
       "homeFull": "Leeds United FC",
@@ -108,6 +97,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 1,
+      "awayScore": 1,
+      "utcDate": "2026-12-19T15:00:00Z"
+    },
+    {
+      "home": "Man City",
+      "away": "Hull City",
+      "homeFull": "Manchester City FC",
+      "awayFull": "Hull City AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
       "awayScore": 1,
       "utcDate": "2026-12-19T15:00:00Z"
     },
@@ -211,17 +211,6 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Cagliari",
-      "homeFull": "Torino FC",
-      "awayFull": "Cagliari Calcio",
-      "competition": "Serie A",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Nottingham",
       "away": "Everton",
       "homeFull": "Nottingham Forest FC",
@@ -233,14 +222,14 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Venezia FC",
-      "away": "Monza",
-      "homeFull": "Venezia FC",
-      "awayFull": "AC Monza",
+      "home": "Torino",
+      "away": "Cagliari",
+      "homeFull": "Torino FC",
+      "awayFull": "Cagliari Calcio",
       "competition": "Serie A",
       "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 2,
+      "awayScore": 0,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -263,6 +252,17 @@
       "status": "FINISHED",
       "homeScore": 4,
       "awayScore": 0,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Venezia FC",
+      "away": "Monza",
+      "homeFull": "Venezia FC",
+      "awayFull": "AC Monza",
+      "competition": "Serie A",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 2,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {

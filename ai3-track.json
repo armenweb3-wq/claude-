@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-26T17:00:49.064Z",
+  "updatedAt": "2026-12-26T19:30:46.683Z",
   "bets": [
     {
       "leg": 1,
@@ -1259,6 +1259,26 @@
         }
       ],
       "stake": 122.02,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 170.83,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 64,
+      "date": "2026-12-26",
+      "match": "Newcastle vs Man City",
+      "kickoff": "2026-12-26T20:00:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 126.9,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

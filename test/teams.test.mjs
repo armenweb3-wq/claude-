@@ -38,3 +38,15 @@ test("Asteras Tripolis on a slip is Asteras Tripoli in the results", () => {
   const m = [{ home: "Asteras Tripoli", away: "PAOK", homeFull: "Asteras Tripoli", awayFull: "PAOK", status: "FINISHED", homeScore: 1, awayScore: 0, utcDate: "2026-12-19T17:30:00Z" }];
   assert.ok(globalThis.Teams.findMatch("Asteras Tripolis vs PAOK", m, "2026-12-19T17:30:00Z"));
 });
+
+test("Belgian names: ESPN's long form matches the short form on a slip", async () => {
+  await import("../lib/teams.js");
+  const T = globalThis.Teams;
+  const m = (home, away) => ({ home, away, homeFull: home, awayFull: away, utcDate: "2026-12-26T12:30:00Z" });
+  assert.ok(T.findMatch("Club Brugge vs Charleroi", [m("Club Brugge", "Royal Charleroi SC")], "2026-12-26T12:30:00Z"));
+  assert.ok(T.findMatch("Cercle Brugge vs Kortrijk", [m("Cercle Brugge KSV", "KV Kortrijk")], "2026-12-26T15:00:00Z"));
+  assert.ok(T.findMatch("Westerlo vs OH Leuven", [m("KVC Westerlo", "Oud-Heverlee Leuven")], "2026-12-26T17:15:00Z"));
+  assert.ok(T.findMatch("Union SG vs Standard Liege", [m("Union St.-Gilloise", "Standard Liege")], "2026-12-26T19:45:00Z"));
+  // Club Brugge and Cercle Brugge are different clubs
+  assert.equal(T.findMatch("Club Brugge vs Charleroi", [m("Cercle Brugge KSV", "Royal Charleroi SC")], "2026-12-26T12:30:00Z"), null);
+});

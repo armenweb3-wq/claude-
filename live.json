@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:30:42.308Z",
+  "updatedAt": "2026-12-26T10:45:38.250Z",
   "matches": [
     {
       "home": "Brentford",
@@ -79,17 +79,6 @@
       "utcDate": "2026-12-19T14:30:00Z"
     },
     {
-      "home": "Bournemouth",
-      "away": "Coventry City",
-      "homeFull": "AFC Bournemouth",
-      "awayFull": "Coventry City FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 1,
-      "utcDate": "2026-12-19T15:00:00Z"
-    },
-    {
       "home": "Man City",
       "away": "Hull City",
       "homeFull": "Manchester City FC",
@@ -109,6 +98,17 @@
       "status": "FINISHED",
       "homeScore": 3,
       "awayScore": 0,
+      "utcDate": "2026-12-19T15:00:00Z"
+    },
+    {
+      "home": "Bournemouth",
+      "away": "Coventry City",
+      "homeFull": "AFC Bournemouth",
+      "awayFull": "Coventry City FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 1,
       "utcDate": "2026-12-19T15:00:00Z"
     },
     {

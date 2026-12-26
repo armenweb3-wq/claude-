@@ -3,14 +3,14 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "busted",
-  "updatedAt": "2026-12-26T14:31:00.170Z",
+  "status": "active",
+  "updatedAt": "2026-12-26T14:45:38.220Z",
   "bets": [
     {
       "leg": 1,
       "date": "2026-12-26",
-      "match": "Aston Villa vs Leeds United",
-      "kickoff": "2026-12-26T12:30:00Z",
+      "match": "Fulham vs Brighton Hove",
+      "kickoff": "2026-12-26T15:00:00Z",
       "selections": [
         {
           "label": "Over 2.5 total goals",
@@ -19,9 +19,9 @@
         }
       ],
       "stake": 500,
-      "odds": 1.95,
+      "odds": 1.84,
       "oddsReal": true,
-      "result": "lost",
+      "result": "pending",
       "returnAmount": 0,
       "auto": true,
       "curated": false
@@ -1377,9 +1377,36 @@
           "curated": false
         }
       ]
+    },
+    {
+      "run": 22,
+      "wins": 0,
+      "peak": 500,
+      "bets": [
+        {
+          "leg": 1,
+          "date": "2026-12-26",
+          "match": "Aston Villa vs Leeds United",
+          "kickoff": "2026-12-26T12:30:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 500,
+          "odds": 1.95,
+          "oddsReal": true,
+          "result": "lost",
+          "returnAmount": 0,
+          "auto": true,
+          "curated": false
+        }
+      ]
     }
   ],
-  "run": 22,
+  "run": 23,
   "voided": [
     {
       "leg": 2,

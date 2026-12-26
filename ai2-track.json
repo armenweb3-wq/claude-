@@ -4,7 +4,7 @@
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
   "status": "active",
-  "updatedAt": "2026-12-26T19:45:35.959Z",
+  "updatedAt": "2026-12-26T22:15:44.069Z",
   "bets": [
     {
       "leg": 1,
@@ -20,6 +20,26 @@
       ],
       "stake": 500,
       "odds": 1.55,
+      "oddsReal": true,
+      "result": "won",
+      "returnAmount": 775,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 2,
+      "date": "2026-12-27",
+      "match": "Coventry City vs Chelsea",
+      "kickoff": "2026-12-27T14:00:00Z",
+      "selections": [
+        {
+          "label": "Over 2.5 total goals",
+          "type": "over_goals",
+          "line": 2.5
+        }
+      ],
+      "stake": 775,
+      "odds": 1.64,
       "oddsReal": true,
       "result": "pending",
       "returnAmount": 0,

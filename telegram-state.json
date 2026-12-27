@@ -1,8 +1,8 @@
 {
  "hello": true,
  "lastSignalDay": "2026-12-27",
- "lastRecapDay": "2026-12-26",
- "lastWeeklyDay": "2026-12-20",
+ "lastRecapDay": "2026-12-27",
+ "lastWeeklyDay": "2026-12-27",
  "tally": {
   "won": 19,
   "lost": 2

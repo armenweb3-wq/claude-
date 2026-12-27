@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T23:30:51.451Z",
+  "updatedAt": "2026-12-27T23:45:37.426Z",
   "matches": [
     {
       "home": "Fiorentina",
@@ -46,17 +46,6 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Sunderland",
-      "away": "Crystal Palace",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Crystal Palace FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Torino",
       "away": "Cagliari",
       "homeFull": "Torino FC",
@@ -76,6 +65,17 @@
       "status": "FINISHED",
       "homeScore": 4,
       "awayScore": 0,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Crystal Palace FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
@@ -233,17 +233,6 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
       "home": "Everton",
       "away": "Sunderland",
       "homeFull": "Everton FC",
@@ -262,6 +251,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
@@ -293,9 +293,9 @@
       "homeFull": "Coventry City FC",
       "awayFull": "Chelsea FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T14:00:00Z"
     },
     {
@@ -304,9 +304,9 @@
       "homeFull": "Manchester United FC",
       "awayFull": "Nottingham Forest FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T16:30:00Z"
     },
     {
@@ -315,9 +315,9 @@
       "homeFull": "Crystal Palace FC",
       "awayFull": "Arsenal FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 1,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T19:00:00Z"
     },
     {

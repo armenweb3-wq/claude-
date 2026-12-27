@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:00:56.655Z",
+  "updatedAt": "2026-12-27T15:15:37.479Z",
   "matches": [
     {
       "home": "Fiorentina",
@@ -24,6 +24,17 @@
       "utcDate": "2026-12-20T13:00:00Z"
     },
     {
+      "home": "Brighton Hove",
+      "away": "Ipswich Town",
+      "homeFull": "Brighton & Hove Albion FC",
+      "awayFull": "Ipswich Town FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 4,
+      "awayScore": 0,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
       "home": "Sunderland",
       "away": "Crystal Palace",
       "homeFull": "Sunderland AFC",
@@ -42,17 +53,6 @@
       "competition": "Serie A",
       "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
-      "home": "Brighton Hove",
-      "away": "Ipswich Town",
-      "homeFull": "Brighton & Hove Albion FC",
-      "awayFull": "Ipswich Town FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 4,
       "awayScore": 0,
       "utcDate": "2026-12-20T14:00:00Z"
     },

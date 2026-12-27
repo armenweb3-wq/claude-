@@ -16,6 +16,12 @@
       "reason": "Arsenal's only absentee is Saka and nobody is suspended, while Palace are missing Mateta, Strand Larsen, Sarr, Timber and others.",
       "source": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html",
       "at": "2026-12-27T07:00:52.269Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Arsenal top the league against 19th-placed Palace, who are missing several players including doubtful striker Mateta, and nothing current points against an Arsenal win, though official line-ups are not out yet.",
+      "source": "https://athlonsports.com/soccer/lineups-confirmed-team-news-for-premier-league-match",
+      "at": "2026-12-27T17:45:42.619Z"
      }
     }
    }
@@ -23,10 +29,11 @@
  },
  "morningDay": "2026-12-27",
  "tries": {
-  "2026-12-27|morning|": 1
+  "2026-12-27|morning|": 1,
+  "2026-12-27|final|Crystal Palace vs Arsenal": 1
  },
  "spend": {
-  "2026-12-27": 0.264116
+  "2026-12-27": 0.3829
  },
- "updatedAt": "2026-12-27T17:30:49.236Z"
+ "updatedAt": "2026-12-27T17:45:42.619Z"
 }

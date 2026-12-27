@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:15:38.288Z",
+  "updatedAt": "2026-12-27T20:30:53.546Z",
   "matches": [
     {
       "home": "Fiorentina",
@@ -46,17 +46,6 @@
       "utcDate": "2026-12-20T14:00:00Z"
     },
     {
-      "home": "Brighton Hove",
-      "away": "Ipswich Town",
-      "homeFull": "Brighton & Hove Albion FC",
-      "awayFull": "Ipswich Town FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 4,
-      "awayScore": 0,
-      "utcDate": "2026-12-20T14:00:00Z"
-    },
-    {
       "home": "Sunderland",
       "away": "Crystal Palace",
       "homeFull": "Sunderland AFC",
@@ -75,6 +64,17 @@
       "competition": "Serie A",
       "status": "FINISHED",
       "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2026-12-20T14:00:00Z"
+    },
+    {
+      "home": "Brighton Hove",
+      "away": "Ipswich Town",
+      "homeFull": "Brighton & Hove Albion FC",
+      "awayFull": "Ipswich Town FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 4,
       "awayScore": 0,
       "utcDate": "2026-12-20T14:00:00Z"
     },
@@ -293,9 +293,9 @@
       "homeFull": "Coventry City FC",
       "awayFull": "Chelsea FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T14:00:00Z"
     },
     {
@@ -304,9 +304,9 @@
       "homeFull": "Manchester United FC",
       "awayFull": "Nottingham Forest FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T16:30:00Z"
     },
     {
@@ -315,9 +315,9 @@
       "homeFull": "Crystal Palace FC",
       "awayFull": "Arsenal FC",
       "competition": "Premier League",
-      "status": "IN_PLAY",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T19:00:00Z"
     },
     {

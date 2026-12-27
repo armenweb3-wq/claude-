@@ -531,7 +531,8 @@
    "seen": {},
    "confirmed": [
     "Crystal Palace vs Arsenal|Arsenal to win"
-   ]
+   ],
+   "warned": true
   },
   "2026-12-27-s1.4-1": {
    "id": "2026-12-27-s1.4-1",
@@ -553,7 +554,8 @@
    "seen": {},
    "confirmed": [
     "Crystal Palace vs Arsenal|Arsenal to win"
-   ]
+   ],
+   "warned": true
   }
  },
  "packageRun": {
@@ -996,8 +998,8 @@
    "x": [
     2,
     1,
-    0,
-    0
+    1,
+    2
    ],
    "v": [
     {

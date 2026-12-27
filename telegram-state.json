@@ -1,6 +1,6 @@
 {
  "hello": true,
- "lastSignalDay": "2026-12-26",
+ "lastSignalDay": "2026-12-27",
  "lastRecapDay": "2026-12-26",
  "lastWeeklyDay": "2026-12-20",
  "tally": {
@@ -529,6 +529,24 @@
    "msgId": 103,
    "result": null,
    "seen": {}
+  },
+  "2026-12-27-s1.4-1": {
+   "id": "2026-12-27-s1.4-1",
+   "kind": "single",
+   "odds": 1.46,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Crystal Palace vs Arsenal",
+     "kickoff": "2026-12-27T19:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2026-12-27T07:01:12.136Z",
+   "msgId": 105,
+   "result": null
   }
  },
  "packageRun": {
@@ -969,6 +987,16 @@
     1,
     0,
     0
+   ],
+   "v": [
+    {
+     "l": "Arsenal to win",
+     "ty": "team_win",
+     "te": "Arsenal",
+     "li": 0,
+     "v": "keep",
+     "f": ""
+    }
    ]
   }
  ]

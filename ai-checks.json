@@ -1,7 +1,32 @@
 {
- "games": {},
- "morningDay": "2026-12-26",
- "tries": {},
- "spend": {},
- "updatedAt": "2026-12-27T06:45:32.477Z"
+ "games": {
+  "crystal palace|arsenal|2026-12-27": {
+   "kickoff": "2026-12-27T19:00:00Z",
+   "picks": {
+    "Arsenal to win": {
+     "sel": {
+      "label": "Arsenal to win",
+      "type": "team_win",
+      "team": "Arsenal",
+      "match": "Crystal Palace vs Arsenal",
+      "kickoff": "2026-12-27T19:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Arsenal's only absentee is Saka and nobody is suspended, while Palace are missing Mateta, Strand Larsen, Sarr, Timber and others.",
+      "source": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html",
+      "at": "2026-12-27T07:00:52.269Z"
+     }
+    }
+   }
+  }
+ },
+ "morningDay": "2026-12-27",
+ "tries": {
+  "2026-12-27|morning|": 1
+ },
+ "spend": {
+  "2026-12-27": 0.264116
+ },
+ "updatedAt": "2026-12-27T07:00:52.269Z"
 }

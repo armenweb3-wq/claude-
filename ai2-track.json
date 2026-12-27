@@ -3,14 +3,14 @@
   "startingBankroll": 500,
   "targetLegs": 10,
   "targetMultiplierPerLeg": 2,
-  "status": "busted",
-  "updatedAt": "2026-12-27T18:30:47.223Z",
+  "status": "active",
+  "updatedAt": "2026-12-27T18:45:39.926Z",
   "bets": [
     {
       "leg": 1,
-      "date": "2026-12-26",
-      "match": "Newcastle vs Man City",
-      "kickoff": "2026-12-26T20:00:00Z",
+      "date": "2026-12-27",
+      "match": "Crystal Palace vs Arsenal",
+      "kickoff": "2026-12-27T19:00:00Z",
       "selections": [
         {
           "label": "Over 2.5 total goals",
@@ -19,49 +19,9 @@
         }
       ],
       "stake": 500,
-      "odds": 1.55,
-      "oddsReal": true,
-      "result": "won",
-      "returnAmount": 775,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 2,
-      "date": "2026-12-27",
-      "match": "Coventry City vs Chelsea",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 775,
       "odds": 1.64,
       "oddsReal": true,
-      "result": "won",
-      "returnAmount": 1271,
-      "auto": true,
-      "curated": false
-    },
-    {
-      "leg": 3,
-      "date": "2026-12-27",
-      "match": "Man United vs Nottingham",
-      "kickoff": "2026-12-27T16:30:00Z",
-      "selections": [
-        {
-          "label": "Over 2.5 total goals",
-          "type": "over_goals",
-          "line": 2.5
-        }
-      ],
-      "stake": 1271,
-      "odds": 1.66,
-      "oddsReal": true,
-      "result": "lost",
+      "result": "pending",
       "returnAmount": 0,
       "auto": true,
       "curated": false
@@ -1491,9 +1451,76 @@
           "curated": false
         }
       ]
+    },
+    {
+      "run": 24,
+      "wins": 2,
+      "peak": 1271,
+      "bets": [
+        {
+          "leg": 1,
+          "date": "2026-12-26",
+          "match": "Newcastle vs Man City",
+          "kickoff": "2026-12-26T20:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 500,
+          "odds": 1.55,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 775,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 2,
+          "date": "2026-12-27",
+          "match": "Coventry City vs Chelsea",
+          "kickoff": "2026-12-27T14:00:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 775,
+          "odds": 1.64,
+          "oddsReal": true,
+          "result": "won",
+          "returnAmount": 1271,
+          "auto": true,
+          "curated": false
+        },
+        {
+          "leg": 3,
+          "date": "2026-12-27",
+          "match": "Man United vs Nottingham",
+          "kickoff": "2026-12-27T16:30:00Z",
+          "selections": [
+            {
+              "label": "Over 2.5 total goals",
+              "type": "over_goals",
+              "line": 2.5
+            }
+          ],
+          "stake": 1271,
+          "odds": 1.66,
+          "oddsReal": true,
+          "result": "lost",
+          "returnAmount": 0,
+          "auto": true,
+          "curated": false
+        }
+      ]
     }
   ],
-  "run": 24,
+  "run": 25,
   "voided": [
     {
       "leg": 2,

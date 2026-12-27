@@ -546,7 +546,8 @@
    "level": "ok",
    "sent": "2026-12-27T07:01:12.136Z",
    "msgId": 105,
-   "result": null
+   "result": null,
+   "seen": {}
   }
  },
  "packageRun": {

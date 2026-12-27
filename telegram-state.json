@@ -5,7 +5,7 @@
  "lastWeeklyDay": "2026-12-27",
  "tally": {
   "won": 19,
-  "lost": 2
+  "lost": 4
  },
  "record": {
   "since": "2026-12-18",
@@ -15,7 +15,7 @@
   },
   "ok": {
    "won": 8,
-   "lost": 1
+   "lost": 3
   },
   "risky": {
    "won": 1,
@@ -527,7 +527,7 @@
    "level": "ok",
    "sent": "2026-12-26T07:01:01.581Z",
    "msgId": 103,
-   "result": null,
+   "result": "lost",
    "seen": {
     "Crystal Palace vs Arsenal|Arsenal to win": "1-1"
    },
@@ -552,7 +552,7 @@
    "level": "ok",
    "sent": "2026-12-27T07:01:12.136Z",
    "msgId": 105,
-   "result": null,
+   "result": "lost",
    "seen": {
     "Crystal Palace vs Arsenal|Arsenal to win": "1-1"
    },

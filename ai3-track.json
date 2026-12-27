@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-26T22:15:44.079Z",
+  "updatedAt": "2026-12-27T16:02:44.625Z",
   "bets": [
     {
       "leg": 1,
@@ -1299,6 +1299,26 @@
         }
       ],
       "stake": 131.97,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 184.76,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 66,
+      "date": "2026-12-27",
+      "match": "Man United vs Nottingham",
+      "kickoff": "2026-12-27T16:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 137.25,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

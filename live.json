@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:15:40.151Z",
+  "updatedAt": "2026-12-28T09:45:37.644Z",
   "matches": [
     {
       "home": "Athletic",
@@ -35,6 +35,17 @@
       "utcDate": "2026-12-26T12:30:00Z"
     },
     {
+      "home": "Fulham",
+      "away": "Brighton Hove",
+      "homeFull": "Fulham FC",
+      "awayFull": "Brighton & Hove Albion FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 4,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
       "home": "Tottenham",
       "away": "Bournemouth",
       "homeFull": "Tottenham Hotspur FC",
@@ -68,17 +79,6 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Fulham",
-      "away": "Brighton Hove",
-      "homeFull": "Fulham FC",
-      "awayFull": "Brighton & Hove Albion FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 4,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
       "home": "Hull City",
       "away": "Liverpool",
       "homeFull": "Hull City AFC",
@@ -106,9 +106,9 @@
       "homeFull": "Coventry City FC",
       "awayFull": "Chelsea FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 3,
       "utcDate": "2026-12-27T14:00:00Z"
     },
     {
@@ -117,9 +117,9 @@
       "homeFull": "Manchester United FC",
       "awayFull": "Nottingham Forest FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
       "utcDate": "2026-12-27T16:30:00Z"
     },
     {
@@ -128,16 +128,16 @@
       "homeFull": "Crystal Palace FC",
       "awayFull": "Arsenal FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 1,
       "utcDate": "2026-12-27T19:00:00Z"
     },
     {
-      "home": "Tottenham",
-      "away": "Brighton Hove",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "Brighton & Hove Albion FC",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "homeFull": "Hull City AFC",
+      "awayFull": "Leeds United FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -145,10 +145,10 @@
       "utcDate": "2026-12-29T19:30:00Z"
     },
     {
-      "home": "Hull City",
-      "away": "Leeds United",
-      "homeFull": "Hull City AFC",
-      "awayFull": "Leeds United FC",
+      "home": "Tottenham",
+      "away": "Brighton Hove",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "Brighton & Hove Albion FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -167,10 +167,10 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
-      "home": "Man United",
-      "away": "Sunderland",
-      "homeFull": "Manchester United FC",
-      "awayFull": "Sunderland AFC",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "homeFull": "Fulham FC",
+      "awayFull": "Arsenal FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -211,10 +211,10 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Fulham",
-      "away": "Arsenal",
-      "homeFull": "Fulham FC",
-      "awayFull": "Arsenal FC",
+      "home": "Man United",
+      "away": "Sunderland",
+      "homeFull": "Manchester United FC",
+      "awayFull": "Sunderland AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

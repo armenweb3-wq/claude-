@@ -1,17 +1,6 @@
 {
-  "updatedAt": "2026-12-28T11:15:37.496Z",
+  "updatedAt": "2026-12-28T11:30:46.739Z",
   "matches": [
-    {
-      "home": "Athletic",
-      "away": "Real Betis",
-      "homeFull": "Athletic Club",
-      "awayFull": "Real Betis Balompié",
-      "competition": "Primera Division",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2026-12-21T20:00:00Z"
-    },
     {
       "home": "Chelsea",
       "away": "Aston Villa",
@@ -24,6 +13,17 @@
       "utcDate": "2026-12-21T20:00:00Z"
     },
     {
+      "home": "Athletic",
+      "away": "Real Betis",
+      "homeFull": "Athletic Club",
+      "awayFull": "Real Betis Balompié",
+      "competition": "Primera Division",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 1,
+      "utcDate": "2026-12-21T20:00:00Z"
+    },
+    {
       "home": "Aston Villa",
       "away": "Leeds United",
       "homeFull": "Aston Villa FC",
@@ -33,6 +33,17 @@
       "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
+    },
+    {
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "homeFull": "Ipswich Town FC",
+      "awayFull": "Brentford FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
     },
     {
       "home": "Tottenham",
@@ -54,17 +65,6 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 2,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
-      "home": "Ipswich Town",
-      "away": "Brentford",
-      "homeFull": "Ipswich Town FC",
-      "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -222,10 +222,10 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Aston Villa",
-      "away": "Liverpool",
-      "homeFull": "Aston Villa FC",
-      "awayFull": "Liverpool FC",
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "homeFull": "Ipswich Town FC",
+      "awayFull": "Chelsea FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -233,10 +233,10 @@
       "utcDate": "2026-12-30T20:15:00Z"
     },
     {
-      "home": "Ipswich Town",
-      "away": "Chelsea",
-      "homeFull": "Ipswich Town FC",
-      "awayFull": "Chelsea FC",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "homeFull": "Aston Villa FC",
+      "awayFull": "Liverpool FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

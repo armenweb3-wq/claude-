@@ -1,17 +1,6 @@
 {
-  "updatedAt": "2026-12-28T07:15:48.217Z",
+  "updatedAt": "2026-12-28T07:30:45.226Z",
   "matches": [
-    {
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "homeFull": "Chelsea FC",
-      "awayFull": "Aston Villa FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 2,
-      "utcDate": "2026-12-21T20:00:00Z"
-    },
     {
       "home": "Athletic",
       "away": "Real Betis",
@@ -21,6 +10,17 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 1,
+      "utcDate": "2026-12-21T20:00:00Z"
+    },
+    {
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "homeFull": "Chelsea FC",
+      "awayFull": "Aston Villa FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 2,
       "utcDate": "2026-12-21T20:00:00Z"
     },
     {
@@ -46,6 +46,17 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
       "home": "Everton",
       "away": "Sunderland",
       "homeFull": "Everton FC",
@@ -64,17 +75,6 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },

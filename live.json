@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:00:54.610Z",
+  "updatedAt": "2026-12-28T01:15:39.262Z",
   "matches": [
     {
       "home": "Athletic",
@@ -106,9 +106,9 @@
       "homeFull": "Coventry City FC",
       "awayFull": "Chelsea FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T14:00:00Z"
     },
     {
@@ -117,9 +117,9 @@
       "homeFull": "Manchester United FC",
       "awayFull": "Nottingham Forest FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T16:30:00Z"
     },
     {
@@ -128,9 +128,9 @@
       "homeFull": "Crystal Palace FC",
       "awayFull": "Arsenal FC",
       "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 1,
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
       "utcDate": "2026-12-27T19:00:00Z"
     },
     {
@@ -167,17 +167,6 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
-      "home": "Man United",
-      "away": "Sunderland",
-      "homeFull": "Manchester United FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Coventry City",
       "away": "Brentford",
       "homeFull": "Coventry City FC",
@@ -204,6 +193,17 @@
       "away": "Bournemouth",
       "homeFull": "Crystal Palace FC",
       "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Man United",
+      "away": "Sunderland",
+      "homeFull": "Manchester United FC",
+      "awayFull": "Sunderland AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

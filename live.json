@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:01:07.406Z",
+  "updatedAt": "2026-12-28T15:15:38.304Z",
   "matches": [
     {
       "home": "Chelsea",
@@ -35,6 +35,17 @@
       "utcDate": "2026-12-26T12:30:00Z"
     },
     {
+      "home": "Everton",
+      "away": "Sunderland",
+      "homeFull": "Everton FC",
+      "awayFull": "Sunderland AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
       "home": "Ipswich Town",
       "away": "Brentford",
       "homeFull": "Ipswich Town FC",
@@ -54,17 +65,6 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
-      "home": "Everton",
-      "away": "Sunderland",
-      "homeFull": "Everton FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 2,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {

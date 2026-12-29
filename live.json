@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:45:37.518Z",
+  "updatedAt": "2026-12-29T23:01:09.872Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -24,17 +24,6 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
       "home": "Everton",
       "away": "Sunderland",
       "homeFull": "Everton FC",
@@ -53,6 +42,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
@@ -156,28 +156,6 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Man United",
-      "away": "Sunderland",
-      "homeFull": "Manchester United FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
-      "home": "Coventry City",
-      "away": "Brentford",
-      "homeFull": "Coventry City FC",
-      "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Newcastle",
       "away": "Nottingham",
       "homeFull": "Newcastle United FC",
@@ -193,6 +171,28 @@
       "away": "Bournemouth",
       "homeFull": "Crystal Palace FC",
       "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Man United",
+      "away": "Sunderland",
+      "homeFull": "Manchester United FC",
+      "awayFull": "Sunderland AFC",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Coventry City",
+      "away": "Brentford",
+      "homeFull": "Coventry City FC",
+      "awayFull": "Brentford FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

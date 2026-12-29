@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-27T21:15:33.398Z",
+  "updatedAt": "2026-12-29T21:30:48.351Z",
   "bets": [
     {
       "leg": 1,
@@ -1359,6 +1359,26 @@
         }
       ],
       "stake": 148.45,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 207.83,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 69,
+      "date": "2026-12-30",
+      "match": "Fulham vs Arsenal",
+      "kickoff": "2026-12-30T19:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 154.39,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

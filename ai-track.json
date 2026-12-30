@@ -4,7 +4,7 @@
   "targetLegs": 17,
   "targetMultiplierPerLeg": 1.4,
   "status": "active",
-  "updatedAt": "2026-12-29T21:30:48.342Z",
+  "updatedAt": "2026-12-30T21:30:47.005Z",
   "bets": [
     {
       "leg": 1,
@@ -139,6 +139,26 @@
         }
       ],
       "stake": 3764.77,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 5270.68,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 8,
+      "date": "2027-01-01",
+      "match": "Leeds United vs Everton",
+      "kickoff": "2027-01-01T20:00:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 5270.68,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

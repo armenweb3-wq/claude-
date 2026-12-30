@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:45:47.161Z",
+  "updatedAt": "2026-12-30T02:57:45.787Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -11,17 +11,6 @@
       "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
-    },
-    {
-      "home": "Fulham",
-      "away": "Brighton Hove",
-      "homeFull": "Fulham FC",
-      "awayFull": "Brighton & Hove Albion FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 4,
-      "utcDate": "2026-12-26T15:00:00Z"
     },
     {
       "home": "Tottenham",
@@ -54,6 +43,17 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Fulham",
+      "away": "Brighton Hove",
+      "homeFull": "Fulham FC",
+      "awayFull": "Brighton & Hove Albion FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 4,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -112,17 +112,6 @@
       "utcDate": "2026-12-27T19:00:00Z"
     },
     {
-      "home": "Hull City",
-      "away": "Leeds United",
-      "homeFull": "Hull City AFC",
-      "awayFull": "Leeds United FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 5,
-      "utcDate": "2026-12-29T19:30:00Z"
-    },
-    {
       "home": "Tottenham",
       "away": "Brighton Hove",
       "homeFull": "Tottenham Hotspur FC",
@@ -131,6 +120,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 1,
+      "utcDate": "2026-12-29T19:30:00Z"
+    },
+    {
+      "home": "Hull City",
+      "away": "Leeds United",
+      "homeFull": "Hull City AFC",
+      "awayFull": "Leeds United FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 5,
       "utcDate": "2026-12-29T19:30:00Z"
     },
     {
@@ -143,17 +143,6 @@
       "homeScore": 0,
       "awayScore": 0,
       "utcDate": "2026-12-29T20:15:00Z"
-    },
-    {
-      "home": "Fulham",
-      "away": "Arsenal",
-      "homeFull": "Fulham FC",
-      "awayFull": "Arsenal FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-30T19:30:00Z"
     },
     {
       "home": "Crystal Palace",
@@ -193,6 +182,17 @@
       "away": "Nottingham",
       "homeFull": "Newcastle United FC",
       "awayFull": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Fulham",
+      "away": "Arsenal",
+      "homeFull": "Fulham FC",
+      "awayFull": "Arsenal FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

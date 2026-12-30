@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:57:45.787Z",
+  "updatedAt": "2026-12-30T03:00:52.720Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -145,6 +145,17 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
+      "home": "Newcastle",
+      "away": "Nottingham",
+      "homeFull": "Newcastle United FC",
+      "awayFull": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
       "home": "Crystal Palace",
       "away": "Bournemouth",
       "homeFull": "Crystal Palace FC",
@@ -178,17 +189,6 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Newcastle",
-      "away": "Nottingham",
-      "homeFull": "Newcastle United FC",
-      "awayFull": "Nottingham Forest FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Fulham",
       "away": "Arsenal",
       "homeFull": "Fulham FC",
@@ -200,10 +200,10 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Ipswich Town",
-      "away": "Chelsea",
-      "homeFull": "Ipswich Town FC",
-      "awayFull": "Chelsea FC",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "homeFull": "Aston Villa FC",
+      "awayFull": "Liverpool FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -211,10 +211,10 @@
       "utcDate": "2026-12-30T20:15:00Z"
     },
     {
-      "home": "Aston Villa",
-      "away": "Liverpool",
-      "homeFull": "Aston Villa FC",
-      "awayFull": "Liverpool FC",
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "homeFull": "Ipswich Town FC",
+      "awayFull": "Chelsea FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

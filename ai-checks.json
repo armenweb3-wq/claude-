@@ -25,12 +25,35 @@
      }
     }
    }
+  },
+  "aston villa|liverpool|2026-12-30": {
+   "kickoff": "2026-12-30T20:15:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "Aston Villa vs Liverpool",
+      "kickoff": "2026-12-30T20:15:00Z"
+     },
+     "morning": {
+      "verdict": "warn",
+      "reason": "Liverpool's attack is weakened by illness and they have struggled to score, while Villa have kept three clean sheets in a row, which goes against over 2.5 goals even though Liverpool's defence is also short of players.",
+      "source": "https://gbnews.com/sport/football/liverpool-sickness-aston-villa-andoni-iraola",
+      "at": "2026-12-30T07:00:55.771Z"
+     }
+    }
+   }
   }
  },
- "morningDay": "2026-12-29",
- "tries": {},
- "spend": {
-  "2026-12-27": 0.3829
+ "morningDay": "2026-12-30",
+ "tries": {
+  "2026-12-30|morning|": 1
  },
- "updatedAt": "2026-12-30T06:45:37.247Z"
+ "spend": {
+  "2026-12-27": 0.3829,
+  "2026-12-30": 0.429784
+ },
+ "updatedAt": "2026-12-30T07:00:55.771Z"
 }

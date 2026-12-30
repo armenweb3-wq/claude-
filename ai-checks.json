@@ -1,31 +1,5 @@
 {
  "games": {
-  "crystal palace|arsenal|2026-12-27": {
-   "kickoff": "2026-12-27T19:00:00Z",
-   "picks": {
-    "Arsenal to win": {
-     "sel": {
-      "label": "Arsenal to win",
-      "type": "team_win",
-      "team": "Arsenal",
-      "match": "Crystal Palace vs Arsenal",
-      "kickoff": "2026-12-27T19:00:00Z"
-     },
-     "morning": {
-      "verdict": "keep",
-      "reason": "Arsenal's only absentee is Saka and nobody is suspended, while Palace are missing Mateta, Strand Larsen, Sarr, Timber and others.",
-      "source": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/crystal-palace-vs-arsenal-injury-suspension-list-predicted-xis_611817.html",
-      "at": "2026-12-27T07:00:52.269Z"
-     },
-     "final": {
-      "verdict": "keep",
-      "reason": "Arsenal top the league against 19th-placed Palace, who are missing several players including doubtful striker Mateta, and nothing current points against an Arsenal win, though official line-ups are not out yet.",
-      "source": "https://athlonsports.com/soccer/lineups-confirmed-team-news-for-premier-league-match",
-      "at": "2026-12-27T17:45:42.619Z"
-     }
-    }
-   }
-  },
   "aston villa|liverpool|2026-12-30": {
    "kickoff": "2026-12-30T20:15:00Z",
    "picks": {
@@ -42,6 +16,12 @@
       "reason": "Liverpool's attack is weakened by illness and they have struggled to score, while Villa have kept three clean sheets in a row, which goes against over 2.5 goals even though Liverpool's defence is also short of players.",
       "source": "https://gbnews.com/sport/football/liverpool-sickness-aston-villa-andoni-iraola",
       "at": "2026-12-30T07:00:55.771Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Game confirmed for tonight with no postponement or rotation news; Villa are missing Onana and Goretzka and Liverpool's defence is reshuffled, but confirmed line-ups weren't out yet and Villa have three clean sheets in a ",
+      "source": "https://khelnow.com/football/aston-villa-vs-liverpool-preview-premier-league-202612",
+      "at": "2026-12-30T19:01:07.809Z"
      }
     }
    }
@@ -49,11 +29,12 @@
  },
  "morningDay": "2026-12-30",
  "tries": {
-  "2026-12-30|morning|": 1
+  "2026-12-30|morning|": 1,
+  "2026-12-30|final|Aston Villa vs Liverpool": 1
  },
  "spend": {
   "2026-12-27": 0.3829,
-  "2026-12-30": 0.429784
+  "2026-12-30": 0.597084
  },
- "updatedAt": "2026-12-30T18:45:46.149Z"
+ "updatedAt": "2026-12-30T19:01:07.809Z"
 }

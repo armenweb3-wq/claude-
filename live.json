@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:45:38.988Z",
+  "updatedAt": "2026-12-30T21:00:57.380Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -11,6 +11,17 @@
       "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
+    },
+    {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
     },
     {
       "home": "Everton",
@@ -31,17 +42,6 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
@@ -145,6 +145,17 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
+      "home": "Coventry City",
+      "away": "Brentford",
+      "homeFull": "Coventry City FC",
+      "awayFull": "Brentford FC",
+      "competition": "Premier League",
+      "status": "IN_PLAY",
+      "homeScore": 1,
+      "awayScore": 2,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
       "home": "Newcastle",
       "away": "Nottingham",
       "homeFull": "Newcastle United FC",
@@ -152,7 +163,7 @@
       "competition": "Premier League",
       "status": "IN_PLAY",
       "homeScore": 2,
-      "awayScore": 1,
+      "awayScore": 2,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
@@ -178,17 +189,6 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Coventry City",
-      "away": "Brentford",
-      "homeFull": "Coventry City FC",
-      "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "IN_PLAY",
-      "homeScore": 1,
-      "awayScore": 2,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Fulham",
       "away": "Arsenal",
       "homeFull": "Fulham FC",
@@ -207,7 +207,7 @@
       "competition": "Premier League",
       "status": "IN_PLAY",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 1,
       "utcDate": "2026-12-30T20:15:00Z"
     },
     {
@@ -217,7 +217,7 @@
       "awayFull": "Liverpool FC",
       "competition": "Premier League",
       "status": "IN_PLAY",
-      "homeScore": 1,
+      "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-30T20:15:00Z"
     },

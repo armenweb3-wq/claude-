@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:15:44.349Z",
+  "updatedAt": "2026-12-31T06:30:44.123Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -11,17 +11,6 @@
       "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
-    },
-    {
-      "home": "Ipswich Town",
-      "away": "Brentford",
-      "homeFull": "Ipswich Town FC",
-      "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
     },
     {
       "home": "Tottenham",
@@ -43,6 +32,17 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 2,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "homeFull": "Ipswich Town FC",
+      "awayFull": "Brentford FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -145,17 +145,6 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
-      "home": "Crystal Palace",
-      "away": "Bournemouth",
-      "homeFull": "Crystal Palace FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 2,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Man United",
       "away": "Sunderland",
       "homeFull": "Manchester United FC",
@@ -185,6 +174,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 2,
+      "awayScore": 2,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "homeFull": "Crystal Palace FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
       "awayScore": 2,
       "utcDate": "2026-12-30T19:30:00Z"
     },
@@ -266,10 +266,10 @@
       "utcDate": "2027-01-02T13:00:00Z"
     },
     {
-      "home": "Fiorentina",
-      "away": "Lazio",
-      "homeFull": "ACF Fiorentina",
-      "awayFull": "SS Lazio",
+      "home": "Torino",
+      "away": "Venezia FC",
+      "homeFull": "Torino FC",
+      "awayFull": "Venezia FC",
       "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,
@@ -277,10 +277,10 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Venezia FC",
-      "homeFull": "Torino FC",
-      "awayFull": "Venezia FC",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "homeFull": "ACF Fiorentina",
+      "awayFull": "SS Lazio",
       "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,

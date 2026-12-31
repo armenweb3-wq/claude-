@@ -608,6 +608,34 @@
     ],
     "warned": true,
     "settled": "2026-12-20T22:00:52.512Z"
+   },
+   {
+    "leg": 2,
+    "date": "2026-12-31",
+    "package": true,
+    "match": "Package: Arsenal v Ipswich Town + AS Roma v Frosinone",
+    "kickoff": "2027-01-02T17:00:00Z",
+    "selections": [
+     {
+      "label": "Arsenal to win",
+      "type": "team_win",
+      "team": "Arsenal",
+      "match": "Arsenal vs Ipswich Town",
+      "kickoff": "2027-01-02T15:00:00Z"
+     },
+     {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "AS Roma vs Frosinone",
+      "kickoff": "2027-01-02T17:00:00Z"
+     }
+    ],
+    "stake": 177,
+    "odds": 1.46,
+    "result": "pending",
+    "returnAmount": 0,
+    "msgId": 119
    }
   ],
   "history": [

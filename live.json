@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T20:00:47.905Z",
+  "updatedAt": "2026-12-31T20:15:38.639Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -11,17 +11,6 @@
       "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
-    },
-    {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
     },
     {
       "home": "Everton",
@@ -42,6 +31,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
@@ -200,17 +200,6 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Aston Villa",
-      "away": "Liverpool",
-      "homeFull": "Aston Villa FC",
-      "awayFull": "Liverpool FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 5,
-      "utcDate": "2026-12-30T20:15:00Z"
-    },
-    {
       "home": "Ipswich Town",
       "away": "Chelsea",
       "homeFull": "Ipswich Town FC",
@@ -219,6 +208,17 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 4,
+      "utcDate": "2026-12-30T20:15:00Z"
+    },
+    {
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "homeFull": "Aston Villa FC",
+      "awayFull": "Liverpool FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 5,
       "utcDate": "2026-12-30T20:15:00Z"
     },
     {
@@ -266,10 +266,10 @@
       "utcDate": "2027-01-02T13:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Venezia FC",
-      "homeFull": "Torino FC",
-      "awayFull": "Venezia FC",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "homeFull": "ACF Fiorentina",
+      "awayFull": "SS Lazio",
       "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,
@@ -277,10 +277,10 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
-      "home": "Fiorentina",
-      "away": "Lazio",
-      "homeFull": "ACF Fiorentina",
-      "awayFull": "SS Lazio",
+      "home": "Torino",
+      "away": "Venezia FC",
+      "homeFull": "Torino FC",
+      "awayFull": "Venezia FC",
       "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,

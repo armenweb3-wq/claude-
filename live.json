@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:45:32.331Z",
+  "updatedAt": "2026-12-31T07:01:04.549Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -24,17 +24,6 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Everton",
-      "away": "Sunderland",
-      "homeFull": "Everton FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 2,
-      "utcDate": "2026-12-26T15:00:00Z"
-    },
-    {
       "home": "Ipswich Town",
       "away": "Brentford",
       "homeFull": "Ipswich Town FC",
@@ -54,6 +43,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Everton",
+      "away": "Sunderland",
+      "homeFull": "Everton FC",
+      "awayFull": "Sunderland AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 2,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -156,17 +156,6 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Newcastle",
-      "away": "Nottingham",
-      "homeFull": "Newcastle United FC",
-      "awayFull": "Nottingham Forest FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Crystal Palace",
       "away": "Bournemouth",
       "homeFull": "Crystal Palace FC",
@@ -197,6 +186,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 3,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Newcastle",
+      "away": "Nottingham",
+      "homeFull": "Newcastle United FC",
+      "awayFull": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {

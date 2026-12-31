@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T01:45:33.660Z",
+  "updatedAt": "2026-12-31T02:00:55.014Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -288,6 +288,17 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "homeFull": "Liverpool FC",
+      "awayFull": "Coventry City FC",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2027-01-02T15:00:00Z"
+    },
+    {
       "home": "Brentford",
       "away": "Crystal Palace",
       "homeFull": "Brentford FC",
@@ -303,17 +314,6 @@
       "away": "Ipswich Town",
       "homeFull": "Arsenal FC",
       "awayFull": "Ipswich Town FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2027-01-02T15:00:00Z"
-    },
-    {
-      "home": "Liverpool",
-      "away": "Coventry City",
-      "homeFull": "Liverpool FC",
-      "awayFull": "Coventry City FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T20:45:35.505Z",
+  "updatedAt": "2026-12-31T21:00:45.174Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -156,6 +156,17 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "homeFull": "Crystal Palace FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 2,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
       "home": "Man United",
       "away": "Sunderland",
       "homeFull": "Manchester United FC",
@@ -185,17 +196,6 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
-      "home": "Crystal Palace",
-      "away": "Bournemouth",
-      "homeFull": "Crystal Palace FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
       "awayScore": 2,
       "utcDate": "2026-12-30T19:30:00Z"
     },
@@ -288,10 +288,10 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Fulham",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Fulham FC",
+      "home": "Sunderland",
+      "away": "Hull City",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Hull City AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -299,10 +299,10 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Sunderland",
-      "away": "Hull City",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Hull City AFC",
+      "home": "Nottingham",
+      "away": "Fulham",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Fulham FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

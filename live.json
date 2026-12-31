@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:01:02.248Z",
+  "updatedAt": "2026-12-31T00:15:39.111Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -13,14 +13,14 @@
       "utcDate": "2026-12-26T12:30:00Z"
     },
     {
-      "home": "Fulham",
-      "away": "Brighton Hove",
-      "homeFull": "Fulham FC",
-      "awayFull": "Brighton & Hove Albion FC",
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
       "competition": "Premier League",
       "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 4,
+      "homeScore": 1,
+      "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -46,14 +46,14 @@
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
+      "home": "Fulham",
+      "away": "Brighton Hove",
+      "homeFull": "Fulham FC",
+      "awayFull": "Brighton & Hove Albion FC",
       "competition": "Premier League",
       "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
+      "homeScore": 0,
+      "awayScore": 4,
       "utcDate": "2026-12-26T15:00:00Z"
     },
     {
@@ -112,17 +112,6 @@
       "utcDate": "2026-12-27T19:00:00Z"
     },
     {
-      "home": "Hull City",
-      "away": "Leeds United",
-      "homeFull": "Hull City AFC",
-      "awayFull": "Leeds United FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 0,
-      "awayScore": 5,
-      "utcDate": "2026-12-29T19:30:00Z"
-    },
-    {
       "home": "Tottenham",
       "away": "Brighton Hove",
       "homeFull": "Tottenham Hotspur FC",
@@ -131,6 +120,17 @@
       "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 1,
+      "utcDate": "2026-12-29T19:30:00Z"
+    },
+    {
+      "home": "Hull City",
+      "away": "Leeds United",
+      "homeFull": "Hull City AFC",
+      "awayFull": "Leeds United FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 0,
+      "awayScore": 5,
       "utcDate": "2026-12-29T19:30:00Z"
     },
     {
@@ -145,14 +145,25 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
-      "home": "Fulham",
-      "away": "Arsenal",
-      "homeFull": "Fulham FC",
-      "awayFull": "Arsenal FC",
+      "home": "Man United",
+      "away": "Sunderland",
+      "homeFull": "Manchester United FC",
+      "awayFull": "Sunderland AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Coventry City",
+      "away": "Brentford",
+      "homeFull": "Coventry City FC",
+      "awayFull": "Brentford FC",
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 2,
+      "awayScore": 3,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
@@ -178,25 +189,14 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Man United",
-      "away": "Sunderland",
-      "homeFull": "Manchester United FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
-      "home": "Coventry City",
-      "away": "Brentford",
-      "homeFull": "Coventry City FC",
-      "awayFull": "Brentford FC",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "homeFull": "Fulham FC",
+      "awayFull": "Arsenal FC",
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 1,
-      "awayScore": 3,
+      "awayScore": 2,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
@@ -266,17 +266,6 @@
       "utcDate": "2027-01-02T13:00:00Z"
     },
     {
-      "home": "Fiorentina",
-      "away": "Lazio",
-      "homeFull": "ACF Fiorentina",
-      "awayFull": "SS Lazio",
-      "competition": "Serie A",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2027-01-02T14:00:00Z"
-    },
-    {
       "home": "Torino",
       "away": "Venezia FC",
       "homeFull": "Torino FC",
@@ -288,10 +277,21 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
-      "home": "Sunderland",
-      "away": "Hull City",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Hull City AFC",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "homeFull": "ACF Fiorentina",
+      "awayFull": "SS Lazio",
+      "competition": "Serie A",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2027-01-02T14:00:00Z"
+    },
+    {
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "homeFull": "Liverpool FC",
+      "awayFull": "Coventry City FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -299,10 +299,10 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Fulham",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Fulham FC",
+      "home": "Brentford",
+      "away": "Crystal Palace",
+      "homeFull": "Brentford FC",
+      "awayFull": "Crystal Palace FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -321,10 +321,10 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Liverpool",
-      "away": "Coventry City",
-      "homeFull": "Liverpool FC",
-      "awayFull": "Coventry City FC",
+      "home": "Nottingham",
+      "away": "Fulham",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Fulham FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -332,10 +332,10 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Brentford",
-      "away": "Crystal Palace",
-      "homeFull": "Brentford FC",
-      "awayFull": "Crystal Palace FC",
+      "home": "Sunderland",
+      "away": "Hull City",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Hull City AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

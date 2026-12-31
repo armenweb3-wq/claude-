@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:00:53.632Z",
+  "updatedAt": "2026-12-31T03:15:36.069Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -145,17 +145,6 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
-      "home": "Man United",
-      "away": "Sunderland",
-      "homeFull": "Manchester United FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Coventry City",
       "away": "Brentford",
       "homeFull": "Coventry City FC",
@@ -186,6 +175,17 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 2,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Man United",
+      "away": "Sunderland",
+      "homeFull": "Manchester United FC",
+      "awayFull": "Sunderland AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
@@ -288,17 +288,6 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
-      "home": "Liverpool",
-      "away": "Coventry City",
-      "homeFull": "Liverpool FC",
-      "awayFull": "Coventry City FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2027-01-02T15:00:00Z"
-    },
-    {
       "home": "Brentford",
       "away": "Crystal Palace",
       "homeFull": "Brentford FC",
@@ -314,6 +303,17 @@
       "away": "Ipswich Town",
       "homeFull": "Arsenal FC",
       "awayFull": "Ipswich Town FC",
+      "competition": "Premier League",
+      "status": "TIMED",
+      "homeScore": null,
+      "awayScore": null,
+      "utcDate": "2027-01-02T15:00:00Z"
+    },
+    {
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "homeFull": "Liverpool FC",
+      "awayFull": "Coventry City FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

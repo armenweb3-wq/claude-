@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T02:00:55.014Z",
+  "updatedAt": "2026-12-31T02:15:39.343Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -145,28 +145,6 @@
       "utcDate": "2026-12-29T20:15:00Z"
     },
     {
-      "home": "Coventry City",
-      "away": "Brentford",
-      "homeFull": "Coventry City FC",
-      "awayFull": "Brentford FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 3,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
-      "home": "Newcastle",
-      "away": "Nottingham",
-      "homeFull": "Newcastle United FC",
-      "awayFull": "Nottingham Forest FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 2,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
       "home": "Crystal Palace",
       "away": "Bournemouth",
       "homeFull": "Crystal Palace FC",
@@ -186,6 +164,28 @@
       "status": "FINISHED",
       "homeScore": 2,
       "awayScore": 0,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Coventry City",
+      "away": "Brentford",
+      "homeFull": "Coventry City FC",
+      "awayFull": "Brentford FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
+      "awayScore": 3,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
+      "home": "Newcastle",
+      "away": "Nottingham",
+      "homeFull": "Newcastle United FC",
+      "awayFull": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 2,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
@@ -321,10 +321,10 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Nottingham",
-      "away": "Fulham",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Fulham FC",
+      "home": "Sunderland",
+      "away": "Hull City",
+      "homeFull": "Sunderland AFC",
+      "awayFull": "Hull City AFC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,
@@ -332,10 +332,10 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Sunderland",
-      "away": "Hull City",
-      "homeFull": "Sunderland AFC",
-      "awayFull": "Hull City AFC",
+      "home": "Nottingham",
+      "away": "Fulham",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Fulham FC",
       "competition": "Premier League",
       "status": "TIMED",
       "homeScore": null,

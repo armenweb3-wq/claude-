@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:00:49.099Z",
+  "updatedAt": "2027-01-01T08:01:39.090Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -11,17 +11,6 @@
       "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2026-12-26T12:30:00Z"
-    },
-    {
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "homeFull": "Tottenham Hotspur FC",
-      "awayFull": "AFC Bournemouth",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 1,
-      "awayScore": 0,
-      "utcDate": "2026-12-26T15:00:00Z"
     },
     {
       "home": "Everton",
@@ -42,6 +31,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
+      "awayScore": 0,
+      "utcDate": "2026-12-26T15:00:00Z"
+    },
+    {
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "homeFull": "Tottenham Hotspur FC",
+      "awayFull": "AFC Bournemouth",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 1,
       "awayScore": 0,
       "utcDate": "2026-12-26T15:00:00Z"
     },

@@ -1,6 +1,6 @@
 {
  "hello": true,
- "lastSignalDay": "2026-12-31",
+ "lastSignalDay": "2027-01-01",
  "lastRecapDay": "2026-12-31",
  "lastWeeklyDay": "2026-12-27",
  "tally": {
@@ -560,6 +560,91 @@
     "Crystal Palace vs Arsenal|Arsenal to win"
    ],
    "warned": true
+  },
+  "2027-01-01-s1.2-1": {
+   "id": "2027-01-01-s1.2-1",
+   "kind": "single",
+   "odds": 1.19,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Arsenal vs Ipswich Town",
+     "kickoff": "2027-01-02T15:00:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2027-01-01T07:00:45.218Z",
+   "msgId": 121,
+   "result": null
+  },
+  "2027-01-01-s1.2-2": {
+   "id": "2027-01-01-s1.2-2",
+   "kind": "single",
+   "odds": 1.28,
+   "legs": [
+    {
+     "label": "Liverpool to win",
+     "type": "team_win",
+     "team": "Liverpool",
+     "match": "Liverpool vs Coventry City",
+     "kickoff": "2027-01-02T15:00:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2027-01-01T07:00:45.218Z",
+   "msgId": 122,
+   "result": null
+  },
+  "2027-01-01-s1.2-3": {
+   "id": "2027-01-01-s1.2-3",
+   "kind": "single",
+   "odds": 1.21,
+   "legs": [
+    {
+     "label": "Over 2.5 goals",
+     "type": "over_goals",
+     "line": 2.5,
+     "match": "AS Roma vs Frosinone",
+     "kickoff": "2027-01-02T17:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2027-01-01T07:00:45.218Z",
+   "msgId": 123,
+   "result": null
+  },
+  "2027-01-01-pkg-1": {
+   "id": "2027-01-01-pkg-1",
+   "kind": "package",
+   "odds": 1.84,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Arsenal vs Ipswich Town",
+     "kickoff": "2027-01-02T15:00:00Z"
+    },
+    {
+     "label": "Liverpool to win",
+     "type": "team_win",
+     "team": "Liverpool",
+     "match": "Liverpool vs Coventry City",
+     "kickoff": "2027-01-02T15:00:00Z"
+    },
+    {
+     "label": "Over 2.5 goals",
+     "type": "over_goals",
+     "line": 2.5,
+     "match": "AS Roma vs Frosinone",
+     "kickoff": "2027-01-02T17:00:00Z"
+    }
+   ],
+   "sent": "2027-01-01T07:00:45.218Z",
+   "msgId": 124,
+   "result": null
   }
  },
  "packageRun": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T17:30:43.177Z",
+  "updatedAt": "2027-01-02T17:45:32.420Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -156,6 +156,17 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
+      "home": "Man United",
+      "away": "Sunderland",
+      "homeFull": "Manchester United FC",
+      "awayFull": "Sunderland AFC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 0,
+      "utcDate": "2026-12-30T19:30:00Z"
+    },
+    {
       "home": "Coventry City",
       "away": "Brentford",
       "homeFull": "Coventry City FC",
@@ -186,17 +197,6 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 2,
-      "utcDate": "2026-12-30T19:30:00Z"
-    },
-    {
-      "home": "Man United",
-      "away": "Sunderland",
-      "homeFull": "Manchester United FC",
-      "awayFull": "Sunderland AFC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 0,
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
@@ -266,17 +266,6 @@
       "utcDate": "2027-01-02T13:00:00Z"
     },
     {
-      "home": "Fiorentina",
-      "away": "Lazio",
-      "homeFull": "ACF Fiorentina",
-      "awayFull": "SS Lazio",
-      "competition": "Serie A",
-      "status": "FINISHED",
-      "homeScore": 5,
-      "awayScore": 2,
-      "utcDate": "2027-01-02T14:00:00Z"
-    },
-    {
       "home": "Torino",
       "away": "Venezia FC",
       "homeFull": "Torino FC",
@@ -288,6 +277,17 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "homeFull": "ACF Fiorentina",
+      "awayFull": "SS Lazio",
+      "competition": "Serie A",
+      "status": "FINISHED",
+      "homeScore": 5,
+      "awayScore": 2,
+      "utcDate": "2027-01-02T14:00:00Z"
+    },
+    {
       "home": "Sunderland",
       "away": "Hull City",
       "homeFull": "Sunderland AFC",
@@ -295,6 +295,17 @@
       "competition": "Premier League",
       "status": "FINISHED",
       "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2027-01-02T15:00:00Z"
+    },
+    {
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "homeFull": "Liverpool FC",
+      "awayFull": "Coventry City FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
       "awayScore": 1,
       "utcDate": "2027-01-02T15:00:00Z"
     },
@@ -332,17 +343,6 @@
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
-      "home": "Liverpool",
-      "away": "Coventry City",
-      "homeFull": "Liverpool FC",
-      "awayFull": "Coventry City FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 1,
-      "utcDate": "2027-01-02T15:00:00Z"
-    },
-    {
       "home": "Levante",
       "away": "Valencia",
       "homeFull": "Levante UD",
@@ -370,9 +370,9 @@
       "homeFull": "AFC Bournemouth",
       "awayFull": "Aston Villa FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2027-01-02T17:30:00Z"
     },
     {
@@ -381,9 +381,9 @@
       "homeFull": "Real Sociedad de Fútbol",
       "awayFull": "CA Osasuna",
       "competition": "Primera Division",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2027-01-02T17:30:00Z"
     },
     {

@@ -94,6 +94,12 @@
       "reason": "Frosinone score and concede a lot, Roma have scored at least twice in all six meetings, and Roma's missing defenders make goals more likely.",
       "source": "https://cultofcalcio.com/serie-a-preview-roma-vs-frosinone-team-news-lineups-prediction/",
       "at": "2027-01-02T07:00:46.517Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "Predicted line-ups show Roma starting their full attack, and I found no injury, rotation, postponement or weather news, though confirmed line-ups were not out yet.",
+      "source": "https://www.fotmob.com/matches/roma-vs-frosinone/2uqt4s",
+      "at": "2027-01-02T15:46:08.044Z"
      }
     }
    }
@@ -122,12 +128,13 @@
  "morningDay": "2027-01-02",
  "tries": {
   "2027-01-02|morning|": 1,
-  "2027-01-02|final|Arsenal vs Ipswich Town,Liverpool vs Coventry City": 1
+  "2027-01-02|final|Arsenal vs Ipswich Town,Liverpool vs Coventry City": 1,
+  "2027-01-02|final|AS Roma vs Frosinone": 1
  },
  "spend": {
   "2026-12-27": 0.3829,
   "2026-12-30": 0.597084,
-  "2027-01-02": 1.8045319999999998
+  "2027-01-02": 1.9124199999999998
  },
- "updatedAt": "2027-01-02T15:30:41.545Z"
+ "updatedAt": "2027-01-02T15:46:08.044Z"
 }

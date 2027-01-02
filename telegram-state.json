@@ -624,7 +624,10 @@
    "msgId": 123,
    "result": null,
    "seen": {},
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "AS Roma vs Frosinone|Over 2.5 goals"
+   ]
   },
   "2027-01-01-pkg-1": {
    "id": "2027-01-01-pkg-1",
@@ -660,7 +663,8 @@
    "warned": true,
    "confirmed": [
     "Arsenal vs Ipswich Town|Arsenal to win",
-    "Liverpool vs Coventry City|Liverpool to win"
+    "Liverpool vs Coventry City|Liverpool to win",
+    "AS Roma vs Frosinone|Over 2.5 goals"
    ]
   },
   "2027-01-02-s1.2-1": {
@@ -841,7 +845,8 @@
     "msgId": 119,
     "warned": true,
     "confirmed": [
-     "Arsenal vs Ipswich Town|Arsenal to win"
+     "Arsenal vs Ipswich Town|Arsenal to win",
+     "AS Roma vs Frosinone|Over 2.5 goals"
     ]
    }
   ],
@@ -2085,7 +2090,7 @@
      "te": "",
      "li": 2.5,
      "v": "keep",
-     "f": ""
+     "f": "keep"
     }
    ]
   },

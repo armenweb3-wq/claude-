@@ -628,7 +628,7 @@
    "msgId": 123,
    "result": null,
    "seen": {
-    "AS Roma vs Frosinone|Over 2.5 goals": "0-1"
+    "AS Roma vs Frosinone|Over 2.5 goals": "1-1"
    },
    "warned": true,
    "confirmed": [
@@ -668,7 +668,7 @@
    "seen": {
     "Liverpool vs Coventry City|Liverpool to win": "1-1",
     "Arsenal vs Ipswich Town|Arsenal to win": "1-0",
-    "AS Roma vs Frosinone|Over 2.5 goals": "0-1"
+    "AS Roma vs Frosinone|Over 2.5 goals": "1-1"
    },
    "warned": true,
    "confirmed": [
@@ -2101,6 +2101,10 @@
     1,
     2,
     3
+   ],
+   "r": [
+    0,
+    0
    ]
   },
   {

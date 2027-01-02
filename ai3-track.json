@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2027-01-02T13:45:32.536Z",
+  "updatedAt": "2027-01-02T16:15:41.427Z",
   "bets": [
     {
       "leg": 1,
@@ -1439,6 +1439,26 @@
         }
       ],
       "stake": 173.67,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 243.14,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 73,
+      "date": "2027-01-02",
+      "match": "Roma vs Frosinone",
+      "kickoff": "2027-01-02T17:00:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 180.61,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

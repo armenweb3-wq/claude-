@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:00:44.088Z",
+  "updatedAt": "2027-01-02T06:15:33.829Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -266,10 +266,10 @@
       "utcDate": "2027-01-02T13:00:00Z"
     },
     {
-      "home": "Torino",
-      "away": "Venezia FC",
-      "homeFull": "Torino FC",
-      "awayFull": "Venezia FC",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "homeFull": "ACF Fiorentina",
+      "awayFull": "SS Lazio",
       "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,
@@ -277,10 +277,10 @@
       "utcDate": "2027-01-02T14:00:00Z"
     },
     {
-      "home": "Fiorentina",
-      "away": "Lazio",
-      "homeFull": "ACF Fiorentina",
-      "awayFull": "SS Lazio",
+      "home": "Torino",
+      "away": "Venezia FC",
+      "homeFull": "Torino FC",
+      "awayFull": "Venezia FC",
       "competition": "Serie A",
       "status": "TIMED",
       "homeScore": null,

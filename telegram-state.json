@@ -578,7 +578,9 @@
    "sent": "2027-01-01T07:00:45.218Z",
    "msgId": 121,
    "result": null,
-   "seen": {},
+   "seen": {
+    "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
+   },
    "confirmed": [
     "Arsenal vs Ipswich Town|Arsenal to win"
    ],
@@ -662,7 +664,8 @@
    "msgId": 124,
    "result": null,
    "seen": {
-    "Liverpool vs Coventry City|Liverpool to win": "0-1"
+    "Liverpool vs Coventry City|Liverpool to win": "0-1",
+    "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
    },
    "warned": true,
    "confirmed": [
@@ -688,7 +691,9 @@
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 129,
    "result": null,
-   "seen": {},
+   "seen": {
+    "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
+   },
    "confirmed": [
     "Arsenal vs Ipswich Town|Arsenal to win"
    ],
@@ -768,7 +773,8 @@
    "msgId": 132,
    "result": null,
    "seen": {
-    "Liverpool vs Coventry City|Liverpool to win": "0-1"
+    "Liverpool vs Coventry City|Liverpool to win": "0-1",
+    "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
    },
    "confirmed": [
     "Arsenal vs Ipswich Town|Arsenal to win",
@@ -2092,8 +2098,8 @@
    "x": [
     3,
     1,
-    0,
-    0
+    3,
+    2
    ],
    "v": [
     {
@@ -2132,7 +2138,7 @@
     1.6
    ],
    "x": [
-    1,
+    0,
     0,
     0,
     0

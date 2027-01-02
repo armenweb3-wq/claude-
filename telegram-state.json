@@ -4,13 +4,13 @@
  "lastRecapDay": "2027-01-01",
  "lastWeeklyDay": "2026-12-27",
  "tally": {
-  "won": 19,
+  "won": 23,
   "lost": 4
  },
  "record": {
   "since": "2026-12-18",
   "good": {
-   "won": 8,
+   "won": 12,
    "lost": 1
   },
   "ok": {
@@ -577,7 +577,7 @@
    "level": "good",
    "sent": "2027-01-01T07:00:45.218Z",
    "msgId": 121,
-   "result": null,
+   "result": "won",
    "seen": {
     "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
    },
@@ -602,7 +602,7 @@
    "level": "good",
    "sent": "2027-01-01T07:00:45.218Z",
    "msgId": 122,
-   "result": null,
+   "result": "won",
    "seen": {
     "Liverpool vs Coventry City|Liverpool to win": "1-1"
    },
@@ -690,7 +690,7 @@
    "level": "good",
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 129,
-   "result": null,
+   "result": "won",
    "seen": {
     "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
    },
@@ -715,7 +715,7 @@
    "level": "good",
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 130,
-   "result": null,
+   "result": "won",
    "seen": {
     "Liverpool vs Coventry City|Liverpool to win": "1-1"
    },
@@ -1824,6 +1824,10 @@
     0,
     2,
     0
+   ],
+   "r": [
+    5,
+    2
    ]
   },
   {
@@ -1854,6 +1858,10 @@
    "x": [
     2,
     2,
+    2,
+    1
+   ],
+   "r": [
     2,
     1
    ]
@@ -2140,8 +2148,8 @@
    "x": [
     0,
     0,
-    0,
-    0
+    2,
+    3
    ]
   },
   {
@@ -2172,8 +2180,8 @@
    "x": [
     1,
     2,
-    0,
-    0
+    3,
+    4
    ]
   },
   {

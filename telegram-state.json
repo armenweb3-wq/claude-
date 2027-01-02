@@ -578,7 +578,10 @@
    "sent": "2027-01-01T07:00:45.218Z",
    "msgId": 121,
    "result": null,
-   "seen": {}
+   "seen": {},
+   "confirmed": [
+    "Arsenal vs Ipswich Town|Arsenal to win"
+   ]
   },
   "2027-01-01-s1.2-2": {
    "id": "2027-01-01-s1.2-2",
@@ -597,7 +600,10 @@
    "sent": "2027-01-01T07:00:45.218Z",
    "msgId": 122,
    "result": null,
-   "seen": {}
+   "seen": {},
+   "confirmed": [
+    "Liverpool vs Coventry City|Liverpool to win"
+   ]
   },
   "2027-01-01-s1.2-3": {
    "id": "2027-01-01-s1.2-3",
@@ -650,7 +656,11 @@
    "msgId": 124,
    "result": null,
    "seen": {},
-   "warned": true
+   "warned": true,
+   "confirmed": [
+    "Arsenal vs Ipswich Town|Arsenal to win",
+    "Liverpool vs Coventry City|Liverpool to win"
+   ]
   },
   "2027-01-02-s1.2-1": {
    "id": "2027-01-02-s1.2-1",
@@ -669,7 +679,10 @@
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 129,
    "result": null,
-   "seen": {}
+   "seen": {},
+   "confirmed": [
+    "Arsenal vs Ipswich Town|Arsenal to win"
+   ]
   },
   "2027-01-02-s1.2-2": {
    "id": "2027-01-02-s1.2-2",
@@ -688,7 +701,10 @@
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 130,
    "result": null,
-   "seen": {}
+   "seen": {},
+   "confirmed": [
+    "Liverpool vs Coventry City|Liverpool to win"
+   ]
   },
   "2027-01-02-s1.2-3": {
    "id": "2027-01-02-s1.2-3",
@@ -739,7 +755,11 @@
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 132,
    "result": null,
-   "seen": {}
+   "seen": {},
+   "confirmed": [
+    "Arsenal vs Ipswich Town|Arsenal to win",
+    "Liverpool vs Coventry City|Liverpool to win"
+   ]
   }
  },
  "packageRun": {
@@ -816,7 +836,10 @@
     "result": "pending",
     "returnAmount": 0,
     "msgId": 119,
-    "warned": true
+    "warned": true,
+    "confirmed": [
+     "Arsenal vs Ipswich Town|Arsenal to win"
+    ]
    }
   ],
   "history": [
@@ -1839,7 +1862,7 @@
      "te": "Arsenal",
      "li": 0,
      "v": "keep",
-     "f": ""
+     "f": "keep"
     }
    ]
   },
@@ -1913,7 +1936,7 @@
      "te": "Liverpool",
      "li": 0,
      "v": "keep",
-     "f": ""
+     "f": "warn"
     }
    ]
   },

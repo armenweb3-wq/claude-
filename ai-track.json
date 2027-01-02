@@ -4,7 +4,7 @@
   "targetLegs": 17,
   "targetMultiplierPerLeg": 1.4,
   "status": "active",
-  "updatedAt": "2027-01-02T01:15:34.406Z",
+  "updatedAt": "2027-01-02T13:45:32.505Z",
   "bets": [
     {
       "leg": 1,
@@ -179,6 +179,26 @@
         }
       ],
       "stake": 7378.95,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 10330.53,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 10,
+      "date": "2027-01-02",
+      "match": "Fiorentina vs Lazio",
+      "kickoff": "2027-01-02T14:00:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 10330.53,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

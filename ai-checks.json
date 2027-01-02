@@ -42,6 +42,12 @@
       "reason": "Arsenal's only doubt is Saka, bottom club Ipswich have three players out and no permanent manager, and there is no weather warning for the Emirates on matchday.",
       "source": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-ipswich-injury-suspension-list-predicted-xis_612167.html",
       "at": "2027-01-02T07:00:46.517Z"
+     },
+     "final": {
+      "verdict": "keep",
+      "reason": "League leaders Arsenal are near full strength at home against bottom club Ipswich, who are in a winless run and have injury problems.",
+      "source": "https://www.nbcsports.com/soccer/news/how-to-watch-arsenal-vs-ipswich-live-stream-tv-team-news-prediction",
+      "at": "2027-01-02T13:45:57.536Z"
      }
     }
    }
@@ -62,6 +68,12 @@
       "reason": "Liverpool have several doubts including Van Dijk, but Coventry are winless in five with four men out, and Storm Eric is not expected to stop the game.",
       "source": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/liverpool-vs-coventry-injury-suspension-list-predicted-xis_612266.html",
       "at": "2027-01-02T07:00:46.517Z"
+     },
+     "final": {
+      "verdict": "warn",
+      "reason": "Liverpool are missing Van Dijk, Gravenberch, Bradley, Ekitike and Endo, have several doubts and an illness scare, and official line-ups were not out yet.",
+      "source": "https://www.thisisanfield.com/2027/01/liverpool-vs-coventry-city-team-news-likely-lineups-tv-info/",
+      "at": "2027-01-02T13:45:57.536Z"
      }
     }
    }
@@ -109,12 +121,13 @@
  },
  "morningDay": "2027-01-02",
  "tries": {
-  "2027-01-02|morning|": 1
+  "2027-01-02|morning|": 1,
+  "2027-01-02|final|Arsenal vs Ipswich Town,Liverpool vs Coventry City": 1
  },
  "spend": {
   "2026-12-27": 0.3829,
   "2026-12-30": 0.597084,
-  "2027-01-02": 1.6215519999999999
+  "2027-01-02": 1.8045319999999998
  },
- "updatedAt": "2027-01-02T13:31:10.953Z"
+ "updatedAt": "2027-01-02T13:45:57.536Z"
 }

@@ -4,7 +4,7 @@
   "mode": "flat",
   "stakePct": 0.1,
   "status": "active",
-  "updatedAt": "2026-12-30T21:30:47.018Z",
+  "updatedAt": "2027-01-02T01:15:34.430Z",
   "bets": [
     {
       "leg": 1,
@@ -1399,6 +1399,26 @@
         }
       ],
       "stake": 160.57,
+      "odds": 1.4,
+      "oddsReal": false,
+      "result": "won",
+      "returnAmount": 224.8,
+      "auto": true,
+      "curated": false
+    },
+    {
+      "leg": 71,
+      "date": "2027-01-02",
+      "match": "Cagliari vs Genoa",
+      "kickoff": "2027-01-02T11:30:00Z",
+      "selections": [
+        {
+          "label": "Over 1.5 total goals",
+          "type": "over_goals",
+          "line": 1.5
+        }
+      ],
+      "stake": 166.99,
       "odds": 1.4,
       "oddsReal": false,
       "result": "pending",

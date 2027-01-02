@@ -668,7 +668,8 @@
    "level": "good",
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 129,
-   "result": null
+   "result": null,
+   "seen": {}
   },
   "2027-01-02-s1.2-2": {
    "id": "2027-01-02-s1.2-2",
@@ -686,7 +687,8 @@
    "level": "good",
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 130,
-   "result": null
+   "result": null,
+   "seen": {}
   },
   "2027-01-02-s1.2-3": {
    "id": "2027-01-02-s1.2-3",
@@ -704,7 +706,8 @@
    "level": "ok",
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 131,
-   "result": null
+   "result": null,
+   "seen": {}
   },
   "2027-01-02-pkg-1": {
    "id": "2027-01-02-pkg-1",
@@ -735,7 +738,8 @@
    ],
    "sent": "2027-01-02T07:01:41.853Z",
    "msgId": 132,
-   "result": null
+   "result": null,
+   "seen": {}
   }
  },
  "packageRun": {

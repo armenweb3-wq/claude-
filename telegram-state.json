@@ -1,6 +1,6 @@
 {
  "hello": true,
- "lastSignalDay": "2027-01-01",
+ "lastSignalDay": "2027-01-02",
  "lastRecapDay": "2027-01-01",
  "lastWeeklyDay": "2026-12-27",
  "tally": {
@@ -651,6 +651,91 @@
    "result": null,
    "seen": {},
    "warned": true
+  },
+  "2027-01-02-s1.2-1": {
+   "id": "2027-01-02-s1.2-1",
+   "kind": "single",
+   "odds": 1.17,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Arsenal vs Ipswich Town",
+     "kickoff": "2027-01-02T15:00:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2027-01-02T07:01:41.853Z",
+   "msgId": 129,
+   "result": null
+  },
+  "2027-01-02-s1.2-2": {
+   "id": "2027-01-02-s1.2-2",
+   "kind": "single",
+   "odds": 1.28,
+   "legs": [
+    {
+     "label": "Liverpool to win",
+     "type": "team_win",
+     "team": "Liverpool",
+     "match": "Liverpool vs Coventry City",
+     "kickoff": "2027-01-02T15:00:00Z"
+    }
+   ],
+   "level": "good",
+   "sent": "2027-01-02T07:01:41.853Z",
+   "msgId": 130,
+   "result": null
+  },
+  "2027-01-02-s1.2-3": {
+   "id": "2027-01-02-s1.2-3",
+   "kind": "single",
+   "odds": 1.19,
+   "legs": [
+    {
+     "label": "Barcelona to win",
+     "type": "team_win",
+     "team": "Barcelona",
+     "match": "Espanyol vs Barcelona",
+     "kickoff": "2027-01-02T20:00:00Z"
+    }
+   ],
+   "level": "ok",
+   "sent": "2027-01-02T07:01:41.853Z",
+   "msgId": 131,
+   "result": null
+  },
+  "2027-01-02-pkg-1": {
+   "id": "2027-01-02-pkg-1",
+   "kind": "package",
+   "odds": 1.93,
+   "legs": [
+    {
+     "label": "Arsenal to win",
+     "type": "team_win",
+     "team": "Arsenal",
+     "match": "Arsenal vs Ipswich Town",
+     "kickoff": "2027-01-02T15:00:00Z"
+    },
+    {
+     "label": "Liverpool to win",
+     "type": "team_win",
+     "team": "Liverpool",
+     "match": "Liverpool vs Coventry City",
+     "kickoff": "2027-01-02T15:00:00Z"
+    },
+    {
+     "label": "Como to win",
+     "type": "team_win",
+     "team": "Como",
+     "match": "Como vs Lecce",
+     "kickoff": "2027-01-03T14:00:00Z"
+    }
+   ],
+   "sent": "2027-01-02T07:01:41.853Z",
+   "msgId": 132,
+   "result": null
   }
  },
  "packageRun": {
@@ -1742,6 +1827,16 @@
     0,
     0,
     0
+   ],
+   "v": [
+    {
+     "l": "Arsenal to win",
+     "ty": "team_win",
+     "te": "Arsenal",
+     "li": 0,
+     "v": "keep",
+     "f": ""
+    }
    ]
   },
   {
@@ -1806,6 +1901,16 @@
     1,
     0,
     0
+   ],
+   "v": [
+    {
+     "l": "Liverpool to win",
+     "ty": "team_win",
+     "te": "Liverpool",
+     "li": 0,
+     "v": "keep",
+     "f": ""
+    }
    ]
   },
   {
@@ -1934,6 +2039,16 @@
     1,
     0,
     0
+   ],
+   "v": [
+    {
+     "l": "Over 2.5 goals",
+     "ty": "over_goals",
+     "te": "",
+     "li": 2.5,
+     "v": "keep",
+     "f": ""
+    }
    ]
   },
   {
@@ -2062,6 +2177,16 @@
     1,
     0,
     0
+   ],
+   "v": [
+    {
+     "l": "Barcelona to win",
+     "ty": "team_win",
+     "te": "Barcelona",
+     "li": 0,
+     "v": "keep",
+     "f": ""
+    }
    ]
   },
   {

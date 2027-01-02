@@ -25,13 +25,96 @@
      }
     }
    }
+  },
+  "arsenal|ipswich town|2027-01-02": {
+   "kickoff": "2027-01-02T15:00:00Z",
+   "picks": {
+    "Arsenal to win": {
+     "sel": {
+      "label": "Arsenal to win",
+      "type": "team_win",
+      "team": "Arsenal",
+      "match": "Arsenal vs Ipswich Town",
+      "kickoff": "2027-01-02T15:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Arsenal's only doubt is Saka, bottom club Ipswich have three players out and no permanent manager, and there is no weather warning for the Emirates on matchday.",
+      "source": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-ipswich-injury-suspension-list-predicted-xis_612167.html",
+      "at": "2027-01-02T07:00:46.517Z"
+     }
+    }
+   }
+  },
+  "liverpool|coventry city|2027-01-02": {
+   "kickoff": "2027-01-02T15:00:00Z",
+   "picks": {
+    "Liverpool to win": {
+     "sel": {
+      "label": "Liverpool to win",
+      "type": "team_win",
+      "team": "Liverpool",
+      "match": "Liverpool vs Coventry City",
+      "kickoff": "2027-01-02T15:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Liverpool have several doubts including Van Dijk, but Coventry are winless in five with four men out, and Storm Eric is not expected to stop the game.",
+      "source": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/liverpool-vs-coventry-injury-suspension-list-predicted-xis_612266.html",
+      "at": "2027-01-02T07:00:46.517Z"
+     }
+    }
+   }
+  },
+  "roma|frosinone|2027-01-02": {
+   "kickoff": "2027-01-02T17:00:00Z",
+   "picks": {
+    "Over 2.5 goals": {
+     "sel": {
+      "label": "Over 2.5 goals",
+      "type": "over_goals",
+      "line": 2.5,
+      "match": "AS Roma vs Frosinone",
+      "kickoff": "2027-01-02T17:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Frosinone score and concede a lot, Roma have scored at least twice in all six meetings, and Roma's missing defenders make goals more likely.",
+      "source": "https://cultofcalcio.com/serie-a-preview-roma-vs-frosinone-team-news-lineups-prediction/",
+      "at": "2027-01-02T07:00:46.517Z"
+     }
+    }
+   }
+  },
+  "espanyol|barcelona|2027-01-02": {
+   "kickoff": "2027-01-02T20:00:00Z",
+   "picks": {
+    "Barcelona to win": {
+     "sel": {
+      "label": "Barcelona to win",
+      "type": "team_win",
+      "team": "Barcelona",
+      "match": "Espanyol vs Barcelona",
+      "kickoff": "2027-01-02T20:00:00Z"
+     },
+     "morning": {
+      "verdict": "keep",
+      "reason": "Barcelona lead La Liga and are unbeaten in 17 away league trips to Espanyol, despite missing de Jong, Christensen and the suspended Martin; the app's Barcelona table data looks wrong.",
+      "source": "https://jadwallive.com/en/news/24134",
+      "at": "2027-01-02T07:00:46.517Z"
+     }
+    }
+   }
   }
  },
- "morningDay": "2027-01-01",
- "tries": {},
+ "morningDay": "2027-01-02",
+ "tries": {
+  "2027-01-02|morning|": 1
+ },
  "spend": {
   "2026-12-27": 0.3829,
-  "2026-12-30": 0.597084
+  "2026-12-30": 0.597084,
+  "2027-01-02": 1.6215519999999999
  },
- "updatedAt": "2027-01-02T06:45:33.488Z"
+ "updatedAt": "2027-01-02T07:00:46.517Z"
 }

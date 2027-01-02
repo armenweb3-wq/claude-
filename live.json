@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T15:00:58.333Z",
+  "updatedAt": "2027-01-02T15:15:31.981Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -200,17 +200,6 @@
       "utcDate": "2026-12-30T19:30:00Z"
     },
     {
-      "home": "Aston Villa",
-      "away": "Liverpool",
-      "homeFull": "Aston Villa FC",
-      "awayFull": "Liverpool FC",
-      "competition": "Premier League",
-      "status": "FINISHED",
-      "homeScore": 2,
-      "awayScore": 5,
-      "utcDate": "2026-12-30T20:15:00Z"
-    },
-    {
       "home": "Ipswich Town",
       "away": "Chelsea",
       "homeFull": "Ipswich Town FC",
@@ -219,6 +208,17 @@
       "status": "FINISHED",
       "homeScore": 0,
       "awayScore": 4,
+      "utcDate": "2026-12-30T20:15:00Z"
+    },
+    {
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "homeFull": "Aston Villa FC",
+      "awayFull": "Liverpool FC",
+      "competition": "Premier League",
+      "status": "FINISHED",
+      "homeScore": 2,
+      "awayScore": 5,
       "utcDate": "2026-12-30T20:15:00Z"
     },
     {
@@ -260,7 +260,7 @@
       "homeFull": "Rayo Vallecano de Madrid",
       "awayFull": "Club Atlético de Madrid",
       "competition": "Primera Division",
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "homeScore": 1,
       "awayScore": 2,
       "utcDate": "2027-01-02T13:00:00Z"
@@ -293,20 +293,9 @@
       "homeFull": "Sunderland AFC",
       "awayFull": "Hull City AFC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
-      "utcDate": "2027-01-02T15:00:00Z"
-    },
-    {
-      "home": "Nottingham",
-      "away": "Fulham",
-      "homeFull": "Nottingham Forest FC",
-      "awayFull": "Fulham FC",
-      "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
@@ -315,9 +304,9 @@
       "homeFull": "Arsenal FC",
       "awayFull": "Ipswich Town FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
@@ -326,9 +315,9 @@
       "homeFull": "Liverpool FC",
       "awayFull": "Coventry City FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {
@@ -337,9 +326,20 @@
       "homeFull": "Brentford FC",
       "awayFull": "Crystal Palace FC",
       "competition": "Premier League",
-      "status": "TIMED",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 1,
+      "utcDate": "2027-01-02T15:00:00Z"
+    },
+    {
+      "home": "Nottingham",
+      "away": "Fulham",
+      "homeFull": "Nottingham Forest FC",
+      "awayFull": "Fulham FC",
+      "competition": "Premier League",
+      "status": "IN_PLAY",
+      "homeScore": 0,
+      "awayScore": 0,
       "utcDate": "2027-01-02T15:00:00Z"
     },
     {

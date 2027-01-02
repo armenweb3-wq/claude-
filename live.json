@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T14:15:31.246Z",
+  "updatedAt": "2027-01-02T14:30:46.348Z",
   "matches": [
     {
       "home": "Aston Villa",
@@ -249,8 +249,8 @@
       "homeFull": "Brighton & Hove Albion FC",
       "awayFull": "Manchester United FC",
       "competition": "Premier League",
-      "status": "IN_PLAY",
-      "homeScore": 3,
+      "status": "FINISHED",
+      "homeScore": 4,
       "awayScore": 2,
       "utcDate": "2027-01-02T12:30:00Z"
     },
@@ -283,7 +283,7 @@
       "awayFull": "SS Lazio",
       "competition": "Serie A",
       "status": "IN_PLAY",
-      "homeScore": 1,
+      "homeScore": 2,
       "awayScore": 0,
       "utcDate": "2027-01-02T14:00:00Z"
     },

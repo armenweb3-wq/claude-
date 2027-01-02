@@ -627,7 +627,9 @@
    "sent": "2027-01-01T07:00:45.218Z",
    "msgId": 123,
    "result": null,
-   "seen": {},
+   "seen": {
+    "AS Roma vs Frosinone|Over 2.5 goals": "0-1"
+   },
    "warned": true,
    "confirmed": [
     "AS Roma vs Frosinone|Over 2.5 goals"
@@ -665,7 +667,8 @@
    "result": null,
    "seen": {
     "Liverpool vs Coventry City|Liverpool to win": "1-1",
-    "Arsenal vs Ipswich Town|Arsenal to win": "1-0"
+    "Arsenal vs Ipswich Town|Arsenal to win": "1-0",
+    "AS Roma vs Frosinone|Over 2.5 goals": "0-1"
    },
    "warned": true,
    "confirmed": [
